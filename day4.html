@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 - Advanced Array Problems in Java</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202b3c;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(120deg, #142b59, #2457c5);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 5px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid #dce2ec;
+}
+
+h2 {
+    color: #2457c5;
+    border-bottom: 2px solid #e5eaf5;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #173b83;
+}
+
+pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #dce2ec;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #eaf0ff;
+}
+
+.example {
+    background: #f0f4ff;
+    padding: 12px;
+    border-left: 4px solid #2457c5;
+    margin: 12px 0;
+}
+
+.output {
+    background: #e9f8ef;
+    padding: 12px;
+    border-left: 4px solid #219653;
+    border-radius: 5px;
+}
+
+.note {
+    background: #fff8e5;
+    padding: 12px;
+    border-left: 4px solid #e5a000;
+    margin: 12px 0;
+}
+
+.complexity {
+    color: #555;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    pre {
+        font-size: 12px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Day 4 – Advanced Array Problems in Java</h1>
+    <p>Cognizant Cluster 1 | Java + Data Structures and Algorithms</p>
+    <p>Duration: 2 Hours | Intermediate Level</p>
+</header>
+
+<div class="container">
+
+<!-- LEARNING OBJECTIVES -->
+<section class="card">
+<h2>1. Learning Objectives</h2>
+
+<p>By the end of this session, students should be able to:</p>
+
+<ul>
+    <li>Find second-largest and third-largest distinct elements.</li>
+    <li>Find repeating and non-repeating elements.</li>
+    <li>Calculate duplicate element frequencies.</li>
+    <li>Move zeros to the end of an array.</li>
+    <li>Rotate an array by K positions.</li>
+    <li>Find the intersection of two arrays.</li>
+    <li>Solve the Two Sum problem.</li>
+    <li>Remove duplicate elements.</li>
+</ul>
+</section>
+
+<!-- ARRAY REVISION -->
+<section class="card">
+<h2>2. Quick Revision – Arrays</h2>
+
+<p>An array is a collection of elements of the same data type stored under a single variable name.</p>
+
+<h3>Declaration and Initialization</h3>
+
+<pre>
+int[] arr = new int[5];
+
+int[] numbers = {10, 20, 30, 40, 50};
+</pre>
+
+<h3>Array Traversal</h3>
+
+<pre>
+for (int i = 0; i < numbers.length; i++) {
+    System.out.println(numbers[i]);
+}
+</pre>
+
+<h3>Important Concepts</h3>
+
+<ul>
+    <li><b>arr.length:</b> Returns the size of an array.</li>
+    <li><b>arr[i]:</b> Accesses the element at index i.</li>
+    <li><b>Index:</b> Array indexing starts from zero.</li>
+</ul>
+</section>
+
+<!-- PROGRAM 1 -->
+<section class="card">
+<h2>3. Find the Second-Largest Distinct Element</h2>
+
+<h3>Problem Definition</h3>
+<p>Write a Java program to find the second-largest distinct element in an array. Duplicate values should not be considered separate elements.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 30 40 40 50<br>
+<b>Output:</b> Second Largest = 40
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Initialize largest and second with Integer.MIN_VALUE.</li>
+    <li>Traverse the array.</li>
+    <li>If the current element is greater than largest, update both variables.</li>
+    <li>Otherwise, if it is smaller than largest but greater than second, update second.</li>
+    <li>Display the second-largest distinct element.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class SecondLargest {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Initialize largest and second largest
+        int largest = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+
+        // Traverse the array
+        for (int i = 0; i < n; i++) {
+
+            // Check whether current element is largest
+            if (arr[i] > largest) {
+
+                second = largest;
+                largest = arr[i];
+            }
+
+            // Check for second-largest distinct element
+            else if (arr[i] < largest && arr[i] > second) {
+
+                second = arr[i];
+            }
+        }
+
+        // Display result
+        if (second == Integer.MIN_VALUE) {
+            System.out.println("Second largest does not exist");
+        } else {
+            System.out.println("Second Largest = " + second);
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Step-by-Step Dry Run</h3>
+
+<p>Array: {10, 20, 30, 40, 40, 50}</p>
+
+<p>Initial values:</p>
+<pre>
+largest = Integer.MIN_VALUE
+second  = Integer.MIN_VALUE
+</pre>
+
+<table>
+<tr><th>i</th><th>arr[i]</th><th>Operation</th><th>largest</th><th>second</th></tr>
+<tr><td>0</td><td>10</td><td>Update largest</td><td>10</td><td>MIN</td></tr>
+<tr><td>1</td><td>20</td><td>Update largest</td><td>20</td><td>10</td></tr>
+<tr><td>2</td><td>30</td><td>Update largest</td><td>30</td><td>20</td></tr>
+<tr><td>3</td><td>40</td><td>Update largest</td><td>40</td><td>30</td></tr>
+<tr><td>4</td><td>40</td><td>Duplicate, ignore</td><td>40</td><td>30</td></tr>
+<tr><td>5</td><td>50</td><td>Update largest</td><td>50</td><td>40</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> Second Largest = 40
+</div>
+
+<p class="complexity">Time Complexity: O(n) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 2 -->
+<section class="card">
+<h2>4. Find the Third-Largest Distinct Element</h2>
+
+<h3>Problem Definition</h3>
+<p>Find the third-largest distinct element in an array.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 30 40 50 50<br>
+<b>Output:</b> Third Largest = 30
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Initialize first, second and third.</li>
+    <li>Traverse the array.</li>
+    <li>Ignore duplicate values.</li>
+    <li>Update the three largest values in descending order.</li>
+    <li>Display the third-largest value.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class ThirdLargest {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Initialize three largest distinct values
+        int first = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+        int third = Integer.MIN_VALUE;
+
+        // Traverse the array
+        for (int i = 0; i < n; i++) {
+
+            int x = arr[i];
+
+            // Ignore duplicate values
+            if (x == first || x == second || x == third) {
+                continue;
+            }
+
+            // Update first, second and third
+            if (x > first) {
+                third = second;
+                second = first;
+                first = x;
+            }
+
+            else if (x > second) {
+                third = second;
+                second = x;
+            }
+
+            else if (x > third) {
+                third = x;
+            }
+        }
+
+        // Check whether third largest exists
+        if (third == Integer.MIN_VALUE) {
+            System.out.println("Third largest does not exist");
+        } else {
+            System.out.println("Third Largest = " + third);
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {10, 20, 30, 40, 50, 50}</p>
+
+<table>
+<tr><th>Element</th><th>first</th><th>second</th><th>third</th></tr>
+<tr><td>Initial</td><td>MIN</td><td>MIN</td><td>MIN</td></tr>
+<tr><td>10</td><td>10</td><td>MIN</td><td>MIN</td></tr>
+<tr><td>20</td><td>20</td><td>10</td><td>MIN</td></tr>
+<tr><td>30</td><td>30</td><td>20</td><td>10</td></tr>
+<tr><td>40</td><td>40</td><td>30</td><td>20</td></tr>
+<tr><td>50</td><td>50</td><td>40</td><td>30</td></tr>
+<tr><td>50</td><td>50</td><td>40</td><td>30</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> Third Largest = 30
+</div>
+
+<p class="complexity">Time Complexity: O(n) | Space Complexity: O(1)</p>
+<div class="note">
+Note: This simple sentinel-based version assumes Integer.MIN_VALUE is not a valid input value. A separate flag-based implementation is needed to handle that value correctly.
+</div>
+</section>
+
+<!-- PROGRAM 3 -->
+<section class="card">
+<h2>5. Find the First Repeating Element</h2>
+
+<h3>Problem Definition</h3>
+<p>Find the first element, scanning from left to right, that occurs more than once.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 30 20 40 10<br>
+<b>Output:</b> 10
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Select each element using the outer loop.</li>
+    <li>Compare it with all elements after it.</li>
+    <li>If a matching element is found, print the current element.</li>
+    <li>Stop searching after finding the first repeating element.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class FirstRepeating {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        boolean found = false;
+
+        // Select each element
+        for (int i = 0; i < n; i++) {
+
+            // Compare with elements after current index
+            for (int j = i + 1; j < n; j++) {
+
+                // Check whether duplicate exists
+                if (arr[i] == arr[j]) {
+
+                    System.out.println(
+                        "First Repeating Element = " + arr[i]
+                    );
+
+                    found = true;
+                    break;
+                }
+            }
+
+            // Stop outer loop after finding duplicate
+            if (found) {
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No repeating element");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {10, 20, 30, 20, 40, 10}</p>
+
+<table>
+<tr><th>i</th><th>arr[i]</th><th>Comparison</th><th>Result</th></tr>
+<tr><td>0</td><td>10</td><td>Compare with 20, 30, 20, 40, 10</td><td>Match at index 5</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> First Repeating Element = 10
+</div>
+
+<p class="complexity">Time Complexity: O(n²) | Space Complexity: O(1)</p>
+
+<div class="note">
+This program finds the first element from the left that has a duplicate later. It does not find the element whose second occurrence appears earliest.
+</div>
+</section>
+
+<!-- PROGRAM 4 -->
+<section class="card">
+<h2>6. Find the First Non-Repeating Element</h2>
+
+<h3>Problem Definition</h3>
+<p>Find the first element that occurs exactly once in the array.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 30 20 40 10<br>
+<b>Output:</b> 30
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Select each element.</li>
+    <li>Initialize its frequency to zero.</li>
+    <li>Traverse the entire array and count matching elements.</li>
+    <li>If frequency is one, print the element and stop.</li>
+    <li>If no such element exists, display a message.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class FirstNonRepeating {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        boolean found = false;
+
+        // Select each element
+        for (int i = 0; i < n; i++) {
+
+            int count = 0;
+
+            // Count frequency of current element
+            for (int j = 0; j < n; j++) {
+
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            }
+
+            // First element with frequency one
+            if (count == 1) {
+
+                System.out.println(
+                    "First Non-Repeating Element = " + arr[i]
+                );
+
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No non-repeating element");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {10, 20, 30, 20, 40, 10}</p>
+
+<table>
+<tr><th>Element</th><th>Frequency</th><th>Decision</th></tr>
+<tr><td>10</td><td>2</td><td>Repeating</td></tr>
+<tr><td>20</td><td>2</td><td>Repeating</td></tr>
+<tr><td>30</td><td>1</td><td>Non-repeating – Stop</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> First Non-Repeating Element = 30
+</div>
+
+<p class="complexity">Time Complexity: O(n²) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 5 -->
+<section class="card">
+<h2>7. Find Duplicate Elements and Their Frequencies</h2>
+
+<h3>Problem Definition</h3>
+<p>Display every duplicate element and the number of times it occurs.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 10 30 20 10<br>
+<b>Output:</b><br>
+10 occurs 3 times<br>
+20 occurs 2 times
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Traverse the array.</li>
+    <li>Check whether the current element was already processed.</li>
+    <li>If already processed, skip it.</li>
+    <li>Otherwise, count its occurrences in the entire array.</li>
+    <li>Print the element if its frequency is greater than one.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class DuplicateFrequency {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Process each element
+        for (int i = 0; i < n; i++) {
+
+            boolean visited = false;
+
+            // Check whether element was processed earlier
+            for (int k = 0; k < i; k++) {
+
+                if (arr[i] == arr[k]) {
+                    visited = true;
+                    break;
+                }
+            }
+
+            // Skip already processed elements
+            if (visited) {
+                continue;
+            }
+
+            int count = 0;
+
+            // Count occurrences of current element
+            for (int j = 0; j < n; j++) {
+
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            }
+
+            // Print only duplicate elements
+            if (count > 1) {
+                System.out.println(
+                    arr[i] + " occurs " + count + " times"
+                );
+            }
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {10, 20, 10, 30, 20, 10}</p>
+
+<table>
+<tr><th>Element</th><th>Already processed?</th><th>Frequency</th><th>Action</th></tr>
+<tr><td>10</td><td>No</td><td>3</td><td>Print 10 occurs 3 times</td></tr>
+<tr><td>20</td><td>No</td><td>2</td><td>Print 20 occurs 2 times</td></tr>
+<tr><td>10</td><td>Yes</td><td>—</td><td>Skip</td></tr>
+<tr><td>30</td><td>No</td><td>1</td><td>Skip</td></tr>
+<tr><td>20</td><td>Yes</td><td>—</td><td>Skip</td></tr>
+<tr><td>10</td><td>Yes</td><td>—</td><td>Skip</td></tr>
+</table>
+
+<p class="complexity">Time Complexity: O(n²) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 6 -->
+<section class="card">
+<h2>8. Move All Zeros to the End</h2>
+
+<h3>Problem Definition</h3>
+<p>Move all zeros to the end while preserving the relative order of non-zero elements.</p>
+
+<div class="example">
+<b>Input:</b> 0 10 0 20 30 0 40<br>
+<b>Output:</b> 10 20 30 40 0 0 0
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Initialize index = 0.</li>
+    <li>Traverse the array.</li>
+    <li>If the element is non-zero, copy it to arr[index].</li>
+    <li>Increment index.</li>
+    <li>Fill all remaining positions with zero.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class MoveZeros {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int index = 0;
+
+        // Move all non-zero elements to the beginning
+        for (int i = 0; i < n; i++) {
+
+            if (arr[i] != 0) {
+
+                arr[index] = arr[i];
+
+                index++;
+            }
+        }
+
+        // Fill remaining positions with zeros
+        while (index < n) {
+
+            arr[index] = 0;
+
+            index++;
+        }
+
+        // Display updated array
+        System.out.println("Updated Array:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Initial array: {0, 10, 0, 20, 30, 0, 40}</p>
+
+<p>Initially index = 0.</p>
+
+<table>
+<tr><th>i</th><th>arr[i]</th><th>Operation</th><th>index</th></tr>
+<tr><td>0</td><td>0</td><td>Skip</td><td>0</td></tr>
+<tr><td>1</td><td>10</td><td>arr[0] = 10</td><td>1</td></tr>
+<tr><td>2</td><td>0</td><td>Skip</td><td>1</td></tr>
+<tr><td>3</td><td>20</td><td>arr[1] = 20</td><td>2</td></tr>
+<tr><td>4</td><td>30</td><td>arr[2] = 30</td><td>3</td></tr>
+<tr><td>5</td><td>0</td><td>Skip</td><td>3</td></tr>
+<tr><td>6</td><td>40</td><td>arr[3] = 40</td><td>4</td></tr>
+</table>
+
+<p>Now fill the remaining positions with zeros.</p>
+
+<div class="output">
+<b>Final Array:</b> 10 20 30 40 0 0 0
+</div>
+
+<p class="complexity">Time Complexity: O(n) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 7 -->
+<section class="card">
+<h2>9. Left Rotate an Array by K Positions</h2>
+
+<h3>Problem Definition</h3>
+<p>Rotate the array to the left by K positions.</p>
+
+<div class="example">
+<b>Input:</b><br>
+Array = 10 20 30 40 50<br>
+K = 2<br>
+<b>Output:</b> 30 40 50 10 20
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Calculate k = k % n.</li>
+    <li>Store the first K elements in a temporary array.</li>
+    <li>Shift remaining elements to the left.</li>
+    <li>Copy temporary elements to the end.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class LeftRotate {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter rotation count: ");
+        int k = sc.nextInt();
+
+        if (n > 0) {
+
+            // Reduce unnecessary rotations
+            k = k % n;
+
+            int[] temp = new int[k];
+
+            // Store first k elements
+            for (int i = 0; i < k; i++) {
+                temp[i] = arr[i];
+            }
+
+            // Shift remaining elements to the left
+            for (int i = k; i < n; i++) {
+                arr[i - k] = arr[i];
+            }
+
+            // Copy stored elements to the end
+            for (int i = 0; i < k; i++) {
+                arr[n - k + i] = temp[i];
+            }
+        }
+
+        // Display rotated array
+        System.out.println("Rotated Array:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Initial array: {10, 20, 30, 40, 50}, K = 2.</p>
+
+<h3>Step 1 – Store first K elements</h3>
+<pre>
+temp = {10, 20}
+</pre>
+
+<h3>Step 2 – Shift remaining elements left</h3>
+
+<table>
+<tr><th>Operation</th><th>Array</th></tr>
+<tr><td>Initial</td><td>10 20 30 40 50</td></tr>
+<tr><td>Move 30 to index 0</td><td>30 20 30 40 50</td></tr>
+<tr><td>Move 40 to index 1</td><td>30 40 30 40 50</td></tr>
+<tr><td>Move 50 to index 2</td><td>30 40 50 40 50</td></tr>
+</table>
+
+<h3>Step 3 – Copy temporary elements</h3>
+<pre>
+arr[3] = 10
+arr[4] = 20
+</pre>
+
+<div class="output">
+<b>Final Array:</b> 30 40 50 10 20
+</div>
+
+<p class="complexity">Time Complexity: O(n) | Space Complexity: O(k)</p>
+</section>
+
+<!-- PROGRAM 8 -->
+<section class="card">
+<h2>10. Find the Intersection of Two Arrays</h2>
+
+<h3>Problem Definition</h3>
+<p>Find common elements present in two arrays. Display each common value only once.</p>
+
+<div class="example">
+<b>Array 1:</b> 10 20 30 40<br>
+<b>Array 2:</b> 20 40 50 60<br>
+<b>Output:</b> 20 40
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Traverse the first array.</li>
+    <li>Search for each element in the second array.</li>
+    <li>Check whether the element has already been printed.</li>
+    <li>If it exists in both arrays and has not been printed, display it.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class ArrayIntersection {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first array size: ");
+        int n1 = sc.nextInt();
+
+        int[] a = new int[n1];
+
+        // Read first array
+        System.out.println("Enter first array elements:");
+        for (int i = 0; i < n1; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter second array size: ");
+        int n2 = sc.nextInt();
+
+        int[] b = new int[n2];
+
+        // Read second array
+        System.out.println("Enter second array elements:");
+        for (int i = 0; i < n2; i++) {
+            b[i] = sc.nextInt();
+        }
+
+        System.out.println("Intersection:");
+
+        // Traverse first array
+        for (int i = 0; i < n1; i++) {
+
+            boolean exists = false;
+            boolean printed = false;
+
+            // Search current element in second array
+            for (int j = 0; j < n2; j++) {
+
+                if (a[i] == b[j]) {
+                    exists = true;
+                    break;
+                }
+            }
+
+            // Check whether element was already printed
+            for (int k = 0; k < i; k++) {
+
+                if (a[i] == a[k]) {
+                    printed = true;
+                    break;
+                }
+            }
+
+            // Print common element only once
+            if (exists && !printed) {
+                System.out.print(a[i] + " ");
+            }
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array 1: {10, 20, 30, 40}</p>
+<p>Array 2: {20, 40, 50, 60}</p>
+
+<table>
+<tr><th>Element</th><th>Present in Array 2?</th><th>Action</th></tr>
+<tr><td>10</td><td>No</td><td>Skip</td></tr>
+<tr><td>20</td><td>Yes</td><td>Print 20</td></tr>
+<tr><td>30</td><td>No</td><td>Skip</td></tr>
+<tr><td>40</td><td>Yes</td><td>Print 40</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> 20 40
+</div>
+
+<p class="complexity">Time Complexity: O(n1 × n2) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 9 -->
+<section class="card">
+<h2>11. Two Sum Problem</h2>
+
+<h3>Problem Definition</h3>
+<p>Given an array and a target value, find two different elements whose sum equals the target.</p>
+
+<div class="example">
+<b>Array:</b> 2 7 11 15<br>
+<b>Target:</b> 9<br>
+<b>Output:</b><br>
+2 + 7 = 9<br>
+Indices: 0, 1
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Traverse the array using i.</li>
+    <li>Start another loop using j = i + 1.</li>
+    <li>Add arr[i] and arr[j].</li>
+    <li>If their sum equals target, display both elements and indices.</li>
+    <li>Stop after finding the first pair.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class TwoSum {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter target value: ");
+        int target = sc.nextInt();
+
+        boolean found = false;
+
+        // Select first element
+        for (int i = 0; i < n; i++) {
+
+            // Select second element after first element
+            for (int j = i + 1; j < n; j++) {
+
+                // Check whether sum equals target
+                if (arr[i] + arr[j] == target) {
+
+                    System.out.println(
+                        arr[i] + " + " + arr[j] + " = " + target
+                    );
+
+                    System.out.println(
+                        "Indices: " + i + ", " + j
+                    );
+
+                    found = true;
+                    break;
+                }
+            }
+
+            // Stop after finding a pair
+            if (found) {
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No pair found");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {2, 7, 11, 15}, Target = 9.</p>
+
+<table>
+<tr><th>i</th><th>j</th><th>arr[i]</th><th>arr[j]</th><th>Sum</th><th>Result</th></tr>
+<tr><td>0</td><td>1</td><td>2</td><td>7</td><td>9</td><td>Match</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b><br>
+2 + 7 = 9<br>
+Indices: 0, 1
+</div>
+
+<p class="complexity">Time Complexity: O(n²) | Space Complexity: O(1)</p>
+</section>
+
+<!-- PROGRAM 10 -->
+<section class="card">
+<h2>12. Remove Duplicate Elements from an Array</h2>
+
+<h3>Problem Definition</h3>
+<p>Remove repeated values and preserve the original order of unique elements.</p>
+
+<div class="example">
+<b>Input:</b> 10 20 10 30 20 40<br>
+<b>Output:</b> 10 20 30 40
+</div>
+
+<h3>Algorithm</h3>
+<ol>
+    <li>Create a temporary array named unique.</li>
+    <li>Initialize count = 0.</li>
+    <li>Traverse the original array.</li>
+    <li>Check whether the current element exists in unique.</li>
+    <li>If it does not exist, insert it.</li>
+    <li>Print the first count elements of unique.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre>
+import java.util.Scanner;
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        // Temporary array to store unique elements
+        int[] unique = new int[n];
+
+        // Read original array
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int count = 0;
+
+        // Traverse original array
+        for (int i = 0; i < n; i++) {
+
+            boolean exists = false;
+
+            // Search current element in unique array
+            for (int j = 0; j < count; j++) {
+
+                if (arr[i] == unique[j]) {
+                    exists = true;
+                    break;
+                }
+            }
+
+            // Insert only if element is not present
+            if (!exists) {
+
+                unique[count] = arr[i];
+
+                count++;
+            }
+        }
+
+        // Display unique elements
+        System.out.println("Array after removing duplicates:");
+
+        for (int i = 0; i < count; i++) {
+            System.out.print(unique[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+</pre>
+
+<h3>Dry Run</h3>
+
+<p>Array: {10, 20, 10, 30, 20, 40}</p>
+
+<table>
+<tr><th>Element</th><th>Already exists?</th><th>Unique array</th><th>Count</th></tr>
+<tr><td>10</td><td>No</td><td>10</td><td>1</td></tr>
+<tr><td>20</td><td>No</td><td>10 20</td><td>2</td></tr>
+<tr><td>10</td><td>Yes</td><td>10 20</td><td>2</td></tr>
+<tr><td>30</td><td>No</td><td>10 20 30</td><td>3</td></tr>
+<tr><td>20</td><td>Yes</td><td>10 20 30</td><td>3</td></tr>
+<tr><td>40</td><td>No</td><td>10 20 30 40</td><td>4</td></tr>
+</table>
+
+<div class="output">
+<b>Final Output:</b> 10 20 30 40
+</div>
+
+<p class="complexity">Time Complexity: O(n²) | Space Complexity: O(n)</p>
+</section>
+
+<!-- COMPLEXITY -->
+<section class="card">
+<h2>13. Time and Space Complexity Summary</h2>
+
+<table>
+<tr>
+<th>No.</th>
+<th>Program</th>
+<th>Time Complexity</th>
+<th>Extra Space</th>
+</tr>
+<tr><td>1</td><td>Second largest</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>2</td><td>Third largest</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>3</td><td>First repeating</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>4</td><td>First non-repeating</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>5</td><td>Duplicate frequency</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>6</td><td>Move zeros</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>7</td><td>Left rotation</td><td>O(n)</td><td>O(k)</td></tr>
+<tr><td>8</td><td>Intersection</td><td>O(n × m)</td><td>O(1)</td></tr>
+<tr><td>9</td><td>Two Sum</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>10</td><td>Remove duplicates</td><td>O(n²)</td><td>O(n)</td></tr>
+</table>
+</section>
+
+<!-- HOMEWORK -->
+<section class="card">
+<h2>14. Student Practice – Homework</h2>
+
+<ol>
+    <li>Find the second-smallest distinct element.</li>
+    <li>Find the last repeating element.</li>
+    <li>Find the last non-repeating element.</li>
+    <li>Move all negative elements to the left side.</li>
+    <li>Perform right rotation by K positions.</li>
+    <li>Find the union of two arrays.</li>
+    <li>Print all pairs whose sum equals a target.</li>
+    <li>Find the maximum difference where the larger element occurs later.</li>
+    <li>Find the majority element.</li>
+    <li>Find the longest consecutive sequence.</li>
+</ol>
+</section>
+
+<!-- MCQ -->
+<section class="card">
+<h2>15. Placement Practice – MCQs</h2>
+
+<h3>1. What is the time complexity of traversing an array of N elements?</h3>
+<p>A) O(1) &nbsp; B) O(log n) &nbsp; C) O(n) &nbsp; D) O(n²)</p>
+<p><b>Answer: C) O(n)</b></p>
+
+<h3>2. Which data structure is useful for storing unique elements?</h3>
+<p>A) ArrayList &nbsp; B) HashSet &nbsp; C) Stack &nbsp; D) Queue</p>
+<p><b>Answer: B) HashSet</b></p>
+
+<h3>3. What is the worst-case complexity of the nested-loop Two Sum solution?</h3>
+<p>A) O(1) &nbsp; B) O(log n) &nbsp; C) O(n) &nbsp; D) O(n²)</p>
+<p><b>Answer: D) O(n²)</b></p>
+
+<h3>4. Which technique is used to move zeros efficiently?</h3>
+<p>A) Two pointers &nbsp; B) Binary search &nbsp; C) Recursion &nbsp; D) Merge sort</p>
+<p><b>Answer: A) Two pointers</b></p>
+
+<h3>5. What is the purpose of k = k % n in array rotation?</h3>
+<p>A) Reverse array &nbsp; B) Avoid unnecessary full rotations &nbsp; C) Sort array &nbsp; D) Remove duplicates</p>
+<p><b>Answer: B) Avoid unnecessary full rotations</b></p>
+</section>
+
+<!-- TEACHING PLAN -->
+<section class="card">
+<h2>16. Two-Hour Classroom Teaching Plan</h2>
+
+<table>
+<tr><th>Activity</th><th>Duration</th></tr>
+<tr><td>Array revision</td><td>10 minutes</td></tr>
+<tr><td>Second and third largest</td><td>20 minutes</td></tr>
+<tr><td>Repeating and non-repeating</td><td>20 minutes</td></tr>
+<tr><td>Duplicate frequency</td><td>15 minutes</td></tr>
+<tr><td>Move zeros and rotation</td><td>15 minutes</td></tr>
+<tr><td>Intersection and Two Sum</td><td>15 minutes</td></tr>
+<tr><td>Remove duplicates and practice</td><td>15 minutes</td></tr>
+<tr><td>MCQs and revision</td><td>10 minutes</td></tr>
+<tr><th>Total</th><th>120 minutes</th></tr>
+</table>
+
+<div class="note">
+<b>Teaching Tip:</b> Ask students to predict the values of i, j, count, index and the array after every iteration before showing the dry-run table. This develops tracing skills required for placement coding assessments.
+</div>
+</section>
+
+</div>
+
+<footer>
+    <p>Java + DSA Placement Training | Day 4</p>
+    <p>Practice every program by typing it independently.</p>
+</footer>
+
+</body>
+</html>
