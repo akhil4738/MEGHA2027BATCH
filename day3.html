@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Programming - Day 3 | MIETW</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #17243a;
+    font: 15px/1.65 Arial, sans-serif;
+}
+
+header {
+    background: linear-gradient(120deg, #10264a, #245b9b);
+    color: white;
+    padding: 35px 20px;
+}
+
+header div, main {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header h1 {
+    margin: 5px 0;
+    font-size: 32px;
+}
+
+header p {
+    color: #dce9fb;
+    margin: 5px 0;
+}
+
+main {
+    padding: 22px 16px;
+}
+
+.intro, .topic {
+    background: white;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.intro h2, .topic h2 {
+    color: #173b70;
+    margin-top: 0;
+}
+
+.topic h2 {
+    font-size: 21px;
+}
+
+.tag {
+    display: inline-block;
+    background: #eaf1fc;
+    color: #2457a6;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+pre {
+    background: #101b2d;
+    color: #e6edf7;
+    padding: 17px;
+    border-radius: 9px;
+    overflow-x: auto;
+    font: 13px/1.55 Consolas, monospace;
+}
+
+h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: #2457a6;
+}
+
+.output {
+    background: #f0f5f9;
+    border-left: 4px solid #2457a6;
+    padding: 10px 14px;
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+}
+
+.toc {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.toc a {
+    background: #edf3fc;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #2457a6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid #e1e7f0;
+    text-align: left;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+.back {
+    display: inline-block;
+    padding: 9px 14px;
+    background: #2457a6;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    margin: 5px 5px 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <p>MIETW | FINAL YEAR STUDENT MATERIAL</p>
+        <h1>Java Programming – Day 3</h1>
+        <p>2D Arrays • Matrix Operations • Arrays • Strings</p>
+    </div>
+</header>
+
+<main>
+
+<section class="intro">
+    <h2>Day 3 – Learning Objectives</h2>
+
+    <p>
+        Practice matrix operations, array problem-solving and
+        string manipulation using Java.
+    </p>
+
+    <p><b>Common Instructions:</b></p>
+
+    <ul>
+        <li>Every program is standalone.</li>
+        <li>Use Scanner to accept input from the user.</li>
+        <li>Display a descriptive prompt before accepting input.</li>
+        <li>Use meaningful variable names.</li>
+        <li>Understand the logic and perform a dry run.</li>
+    </ul>
+
+    <h3>Programs in this lesson</h3>
+
+    <div class="toc">
+        <a href="#p1">1. Row-wise Maximum</a>
+        <a href="#p2">2. Row/Column Sum</a>
+        <a href="#p3">3. Primary Diagonal Sum</a>
+        <a href="#p4">4. Matrix Transpose</a>
+        <a href="#p5">5. Missing Number</a>
+        <a href="#p6">6. Character Position</a>
+        <a href="#p7">7. Word Count</a>
+        <a href="#p8">8. String Palindrome</a>
+        <a href="#p9">9. Subarray Sum</a>
+    </div>
+</section>
+
+
+<!-- PROGRAM 1 -->
+
+<section class="topic" id="p1">
+
+<h2>1. Find Maximum Element Row-wise in a Matrix</h2>
+
+<span class="tag">2D Arrays</span>
+<span class="tag">Nested Loops</span>
+<span class="tag">O(r × c)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to find the maximum element in each row
+of a given matrix.
+</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read the number of rows and columns.</li>
+<li>Create a matrix of the specified size.</li>
+<li>Read all matrix elements.</li>
+<li>Traverse each row one by one.</li>
+<li>Assume the first element of the current row is maximum.</li>
+<li>Compare the remaining elements in that row.</li>
+<li>Display the maximum element of every row.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class RowWiseMaximum {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read matrix dimensions
+        System.out.print("Enter number of rows: ");
+        int r = sc.nextInt();
+
+        System.out.print("Enter number of columns: ");
+        int c = sc.nextInt();
+
+        if (r <= 0 || c <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        int[][] a = new int[r][c];
+
+        // Read matrix elements
+        System.out.println("Enter matrix elements:");
+
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        // Find maximum element in each row
+        for (int i = 0; i < r; i++) {
+
+            // Assume first element is maximum
+            int max = a[i][0];
+
+            // Compare remaining elements
+            for (int j = 1; j < c; j++) {
+
+                if (a[i][j] > max) {
+                    max = a[i][j];
+                }
+            }
+
+            // Display row maximum
+            System.out.println(
+                "Maximum in Row " + (i + 1) + " = " + max
+            );
+        }
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter number of rows: 3
+Enter number of columns: 3
+Enter matrix elements:
+10 20 30
+40 15 25
+5 60 35
+
+Maximum in Row 1 = 30
+Maximum in Row 2 = 40
+Maximum in Row 3 = 60</div>
+
+<h3>Time Complexity</h3>
+<p>O(r × c) – Every matrix element is visited once.</p>
+
+</section>
+
+
+<!-- PROGRAM 2 -->
+
+<section class="topic" id="p2">
+
+<h2>2. Find Row-wise and Column-wise Sum</h2>
+
+<span class="tag">2D Arrays</span>
+<span class="tag">Nested Loops</span>
+<span class="tag">O(r × c)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to calculate the sum of every row and
+every column in a matrix.
+</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read matrix dimensions and elements.</li>
+<li>For row-wise sum, initialize sum to zero for each row.</li>
+<li>Add all elements belonging to that row.</li>
+<li>Display the row sum.</li>
+<li>For column-wise sum, initialize sum to zero for each column.</li>
+<li>Add all elements belonging to that column.</li>
+<li>Display the column sum.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class RowColumnSum {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of rows: ");
+        int r = sc.nextInt();
+
+        System.out.print("Enter number of columns: ");
+        int c = sc.nextInt();
+
+        if (r <= 0 || c <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        int[][] a = new int[r][c];
+
+        // Read matrix elements
+        System.out.println("Enter matrix elements:");
+
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        // Calculate row-wise sums
+        System.out.println("Row-wise Sums:");
+
+        for (int i = 0; i < r; i++) {
+
+            int sum = 0;
+
+            for (int j = 0; j < c; j++) {
+                sum = sum + a[i][j];
+            }
+
+            System.out.println(
+                "Row " + (i + 1) + " Sum = " + sum
+            );
+        }
+
+        // Calculate column-wise sums
+        System.out.println("Column-wise Sums:");
+
+        for (int j = 0; j < c; j++) {
+
+            int sum = 0;
+
+            for (int i = 0; i < r; i++) {
+                sum = sum + a[i][j];
+            }
+
+            System.out.println(
+                "Column " + (j + 1) + " Sum = " + sum
+            );
+        }
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter number of rows: 3
+Enter number of columns: 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+
+Row-wise Sums:
+Row 1 Sum = 6
+Row 2 Sum = 15
+Row 3 Sum = 24
+
+Column-wise Sums:
+Column 1 Sum = 12
+Column 2 Sum = 15
+Column 3 Sum = 18</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Matrix:
+
+1  2  3
+4  5  6
+7  8  9
+
+Row 1 = 1 + 2 + 3 = 6
+Row 2 = 4 + 5 + 6 = 15
+Row 3 = 7 + 8 + 9 = 24
+
+Column 1 = 1 + 4 + 7 = 12
+Column 2 = 2 + 5 + 8 = 15
+Column 3 = 3 + 6 + 9 = 18</div>
+
+<h3>Time Complexity</h3>
+<p>O(r × c) – The matrix is traversed twice, which is still O(r × c).</p>
+
+</section>
+
+
+<!-- PROGRAM 3 -->
+
+<section class="topic" id="p3">
+
+<h2>3. Sum of Primary Diagonal Elements</h2>
+
+<span class="tag">Square Matrix</span>
+<span class="tag">Diagonal</span>
+<span class="tag">O(n)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to calculate the sum of primary diagonal
+elements in a square matrix.
+</p>
+
+<p>
+The primary diagonal contains elements where the row index
+and column index are equal.
+</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read the order n of the square matrix.</li>
+<li>Read all matrix elements.</li>
+<li>Initialize sum to zero.</li>
+<li>Traverse the diagonal using the condition i = j.</li>
+<li>Add a[i][i] to sum.</li>
+<li>Display the final sum.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class PrimaryDiagonalSum {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read square matrix order
+        System.out.print("Enter matrix order: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        int[][] a = new int[n][n];
+
+        // Read matrix elements
+        System.out.println("Enter matrix elements:");
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        int sum = 0;
+
+        // Add primary diagonal elements
+        for (int i = 0; i < n; i++) {
+
+            // Primary diagonal: row index = column index
+            sum = sum + a[i][i];
+        }
+
+        // Display diagonal sum
+        System.out.println("Primary Diagonal Sum = " + sum);
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter matrix order: 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+
+Primary Diagonal Sum = 15</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Matrix:
+
+1  2  3
+4  5  6
+7  8  9
+
+Primary Diagonal:
+
+1
+   5
+      9
+
+Sum = 1 + 5 + 9 = 15</div>
+
+<h3>Important Condition</h3>
+
+<p><b>a[i][i]</b> accesses primary diagonal elements.</p>
+
+<h3>Time Complexity</h3>
+<p>O(n) – Only n diagonal elements are processed after reading the matrix.</p>
+
+</section>
+
+
+<!-- PROGRAM 4 -->
+
+<section class="topic" id="p4">
+
+<h2>4. Transpose of a Matrix</h2>
+
+<span class="tag">2D Arrays</span>
+<span class="tag">Matrix Operations</span>
+<span class="tag">O(r × c)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to find the transpose of a matrix.
+The transpose is obtained by converting rows into columns
+and columns into rows.
+</p>
+
+<p><b>Formula:</b> transpose[j][i] = a[i][j]</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read the number of rows and columns.</li>
+<li>Read all matrix elements.</li>
+<li>Create a transpose matrix with dimensions c × r.</li>
+<li>Traverse the original matrix.</li>
+<li>Assign a[i][j] to transpose[j][i].</li>
+<li>Display the transpose matrix.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class MatrixTranspose {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read matrix dimensions
+        System.out.print("Enter number of rows: ");
+        int r = sc.nextInt();
+
+        System.out.print("Enter number of columns: ");
+        int c = sc.nextInt();
+
+        if (r <= 0 || c <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        int[][] a = new int[r][c];
+
+        // Read original matrix
+        System.out.println("Enter matrix elements:");
+
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        // Create transpose matrix
+        int[][] transpose = new int[c][r];
+
+        // Interchange rows and columns
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+
+                transpose[j][i] = a[i][j];
+            }
+        }
+
+        // Display transpose
+        System.out.println("Transpose Matrix:");
+
+        for (int i = 0; i < c; i++) {
+            for (int j = 0; j < r; j++) {
+                System.out.print(transpose[i][j] + " ");
+            }
+
+            System.out.println();
+        }
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter number of rows: 2
+Enter number of columns: 3
+Enter matrix elements:
+1 2 3
+4 5 6
+
+Transpose Matrix:
+1 4
+2 5
+3 6</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Original Matrix:
+
+1  2  3
+4  5  6
+
+Transpose:
+
+1  4
+2  5
+3  6</div>
+
+<h3>Time Complexity</h3>
+<p>O(r × c) – Every matrix element is copied once.</p>
+
+</section>
+
+
+<!-- PROGRAM 5 -->
+
+<section class="topic" id="p5">
+
+<h2>5. Find the Missing Number in an Array</h2>
+
+<span class="tag">Arrays</span>
+<span class="tag">Mathematical Formula</span>
+<span class="tag">O(n)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+An array contains n - 1 distinct numbers from the range 1 to n.
+Find the missing number.
+</p>
+
+<p><b>Example:</b> 1, 2, 4, 5. The missing number is 3.</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read n, the total range of numbers.</li>
+<li>Read n - 1 array elements.</li>
+<li>Calculate the expected sum using n × (n + 1) / 2.</li>
+<li>Calculate the actual sum of array elements.</li>
+<li>Subtract actual sum from expected sum.</li>
+<li>Display the missing number.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class MissingNumber {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read total range
+        System.out.print("Enter value of n: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Input");
+            return;
+        }
+
+        // Array contains n - 1 elements
+        int[] arr = new int[n - 1];
+
+        // Read array elements
+        System.out.println("Enter " + (n - 1) + " elements:");
+
+        long actualSum = 0;
+
+        for (int i = 0; i < n - 1; i++) {
+
+            arr[i] = sc.nextInt();
+
+            // Calculate actual sum
+            actualSum = actualSum + arr[i];
+        }
+
+        // Calculate expected sum from 1 to n
+        long expectedSum = (long) n * (n + 1) / 2;
+
+        // Find missing number
+        long missing = expectedSum - actualSum;
+
+        // Display result
+        System.out.println("Missing Number = " + missing);
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter value of n: 5
+Enter 4 elements:
+1 2 4 5
+
+Missing Number = 3</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Array = 1 2 4 5
+
+Expected Sum = n * (n + 1) / 2
+
+               = 5 * 6 / 2
+               = 15
+
+Actual Sum = 1 + 2 + 4 + 5
+           = 12
+
+Missing Number = 15 - 12
+               = 3</div>
+
+<h3>Important Assumption</h3>
+
+<p>
+The input must contain exactly n - 1 distinct values from
+1 to n, with one value missing.
+</p>
+
+<h3>Time Complexity</h3>
+<p>O(n) – One traversal is required to calculate the actual sum.</p>
+
+</section>
+
+
+<!-- PROGRAM 6 -->
+
+<section class="topic" id="p6">
+
+<h2>6. Find Position of a Target Character in a Word</h2>
+
+<span class="tag">Strings</span>
+<span class="tag">Linear Search</span>
+<span class="tag">O(n)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to read a word and a target character.
+Find the position of the target character in the word.
+</p>
+
+<p><b>Example:</b> Word = PROGRAM, Target = G, Position = 4.</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read a word from the user.</li>
+<li>Read the target character.</li>
+<li>Traverse the word character by character.</li>
+<li>Compare each character with the target.</li>
+<li>If a match is found, display its position.</li>
+<li>If no match is found, display Target Not Found.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class CharacterPosition {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read word
+        System.out.print("Enter a word: ");
+        String word = sc.next();
+
+        // Read target character
+        System.out.print("Enter target character: ");
+        char target = sc.next().charAt(0);
+
+        int position = -1;
+
+        // Search character in the word
+        for (int i = 0; i < word.length(); i++) {
+
+            if (word.charAt(i) == target) {
+
+                // Convert zero-based index to position
+                position = i + 1;
+
+                // Stop after first occurrence
+                break;
+            }
+        }
+
+        // Display result
+        if (position != -1) {
+            System.out.println(
+                "Character found at position: " + position
+            );
+        } else {
+            System.out.println("Target Not Found");
+        }
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter a word: PROGRAM
+Enter target character: G
+Character found at position: 4</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Word = PROGRAM
+
+Character: P R O G R A M
+Index:     0 1 2 3 4 5 6
+Position:  1 2 3 4 5 6 7
+
+Target = G
+
+Index = 3
+Position = 3 + 1 = 4</div>
+
+<h3>Important Note</h3>
+<p>
+Java string indexes start from 0, but human-readable positions
+start from 1. This program displays the first occurrence.
+</p>
+
+<h3>Time Complexity</h3>
+<p>O(n) – In the worst case, all characters are checked.</p>
+
+</section>
+
+
+<!-- PROGRAM 7 -->
+
+<section class="topic" id="p7">
+
+<h2>7. Count Number of Words in a Sentence</h2>
+
+<span class="tag">Strings</span>
+<span class="tag">split()</span>
+<span class="tag">O(n)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to count the total number of words in
+a sentence entered by the user.
+</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read a complete sentence using nextLine().</li>
+<li>Remove leading and trailing spaces using trim().</li>
+<li>Check whether the sentence is empty.</li>
+<li>Split the sentence using one or more whitespace characters.</li>
+<li>Count the resulting words.</li>
+<li>Display the word count.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class WordCount {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read complete sentence
+        System.out.print("Enter a sentence: ");
+        String sentence = sc.nextLine();
+
+        // Remove leading and trailing spaces
+        sentence = sentence.trim();
+
+        int count = 0;
+
+        // Check whether sentence is empty
+        if (!sentence.isEmpty()) {
+
+            // Split sentence using one or more spaces
+            String[] words = sentence.split("\\\\s+");
+
+            // Count words
+            count = words.length;
+        }
+
+        // Display word count
+        System.out.println("Number of Words = " + count);
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter a sentence: Java is easy to learn
+Number of Words = 5</div>
+
+<h3>Another Sample Output</h3>
+
+<div class="output">Enter a sentence:   Java   Programming   is   interesting
+Number of Words = 4</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Sentence = "Java is easy to learn"
+
+Split using whitespace:
+
+Java
+is
+easy
+to
+learn
+
+Total Words = 5</div>
+
+<h3>Important Methods</h3>
+
+<ul>
+<li><b>trim():</b> Removes leading and trailing spaces.</li>
+<li><b>split("\\s+"):</b> Splits using one or more whitespace characters.</li>
+<li><b>length:</b> Returns the number of elements in the array.</li>
+<li><b>isEmpty():</b> Checks whether the string is empty.</li>
+</ul>
+
+<h3>Time Complexity</h3>
+<p>O(n) – The sentence is processed to identify its words.</p>
+
+</section>
+
+
+<!-- PROGRAM 8 -->
+
+<section class="topic" id="p8">
+
+<h2>8. Check Whether a String is a Palindrome</h2>
+
+<span class="tag">Strings</span>
+<span class="tag">Two Pointers</span>
+<span class="tag">O(n)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to check whether a given string is a
+palindrome. A palindrome reads the same forward and backward.
+</p>
+
+<p><b>Examples:</b> MADAM, LEVEL, MALAYALAM.</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read a string from the user.</li>
+<li>Find the length of the string.</li>
+<li>Assume the string is a palindrome.</li>
+<li>Compare characters from opposite ends.</li>
+<li>Use the condition i less than len / 2.</li>
+<li>If any characters do not match, mark it as not a palindrome.</li>
+<li>Display the result.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class StringPalindrome {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read string
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+
+        // Find string length
+        int len = s.length();
+
+        // Initially assume palindrome
+        boolean palindrome = true;
+
+        // Compare characters from both ends
+        for (int i = 0; i < len / 2; i++) {
+
+            // Compare current and opposite characters
+            if (s.charAt(i) != s.charAt(len - 1 - i)) {
+
+                palindrome = false;
+                break;
+            }
+        }
+
+        // Display result
+        if (palindrome) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not a Palindrome");
+        }
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter a string: MADAM
+Palindrome</div>
+
+<h3>Another Sample Output</h3>
+
+<div class="output">Enter a string: HELLO
+Not a Palindrome</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">String = MADAM
+
+Index  = 0 1 2 3 4
+String = M A D A M
+
+i = 0
+s.charAt(0) = M
+s.charAt(4) = M
+
+i = 1
+s.charAt(1) = A
+s.charAt(3) = A
+
+All characters match.
+
+Result = Palindrome</div>
+
+<h3>Important Condition</h3>
+
+<p><b>s.charAt(i) != s.charAt(len - 1 - i)</b></p>
+
+<p>
+This program is case-sensitive and includes spaces in
+the comparison.
+</p>
+
+<h3>Time Complexity</h3>
+<p>O(n) – At most half of the characters are compared.</p>
+
+</section>
+
+
+<!-- PROGRAM 9 -->
+
+<section class="topic" id="p9">
+
+<h2>9. Find the Sum of a Subarray</h2>
+
+<span class="tag">Arrays</span>
+<span class="tag">Indexing</span>
+<span class="tag">O(k)</span>
+
+<h3>Problem Definition</h3>
+
+<p>
+Write a Java program to calculate the sum of elements in a
+subarray between a given starting index and ending index.
+</p>
+
+<p>
+A subarray is a continuous portion of an original array.
+</p>
+
+<p><b>Example:</b> Array = 10, 20, 30, 40, 50</p>
+
+<p>Starting index = 1, Ending index = 3</p>
+
+<p>Subarray = 20, 30, 40</p>
+
+<p>Sum = 90</p>
+
+<h3>Algorithm</h3>
+
+<ol>
+<li>Read the array size and elements.</li>
+<li>Read the starting index and ending index.</li>
+<li>Check whether both indexes are valid.</li>
+<li>Check whether the starting index is less than or equal to the ending index.</li>
+<li>Initialize sum to zero.</li>
+<li>Traverse from the starting index to the ending index.</li>
+<li>Add each element to sum.</li>
+<li>Display the subarray sum.</li>
+</ol>
+
+<h3>Java Program</h3>
+
+<pre><code>import java.util.Scanner;
+
+class SubarraySum {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Read array size
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Read starting and ending indexes
+        System.out.print("Enter starting index: ");
+        int start = sc.nextInt();
+
+        System.out.print("Enter ending index: ");
+        int end = sc.nextInt();
+
+        // Validate indexes
+        if (start < 0 || end >= n || start > end) {
+            System.out.println("Invalid Index Range");
+            return;
+        }
+
+        long sum = 0;
+
+        // Calculate subarray sum
+        for (int i = start; i <= end; i++) {
+
+            sum = sum + arr[i];
+        }
+
+        // Display result
+        System.out.println("Subarray Sum = " + sum);
+    }
+}</code></pre>
+
+<h3>Sample Output</h3>
+
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 20 30 40 50
+Enter starting index: 1
+Enter ending index: 3
+
+Subarray Sum = 90</div>
+
+<h3>Understanding the Logic</h3>
+
+<div class="output">Array:
+
+Index:  0   1   2   3   4
+Value: 10  20  30  40  50
+
+Starting Index = 1
+Ending Index   = 3
+
+Subarray = 20 + 30 + 40
+
+Sum = 90</div>
+
+<h3>Time Complexity</h3>
+<p>O(k), where k is the number of elements in the selected subarray. Worst case: O(n).</p>
+
+</section>
+
+
+<!-- REVISION -->
+
+<section class="intro">
+
+<h2>Day 3 – Time Complexity Revision</h2>
+
+<table>
+<tr>
+<th>Program</th>
+<th>Technique</th>
+<th>Time Complexity</th>
+</tr>
+
+<tr>
+<td>Row-wise Maximum</td>
+<td>Nested loops</td>
+<td>O(r × c)</td>
+</tr>
+
+<tr>
+<td>Row and Column Sum</td>
+<td>Matrix traversal</td>
+<td>O(r × c)</td>
+</tr>
+
+<tr>
+<td>Primary Diagonal Sum</td>
+<td>Diagonal traversal</td>
+<td>O(n)</td>
+</tr>
+
+<tr>
+<td>Matrix Transpose</td>
+<td>Nested loops</td>
+<td>O(r × c)</td>
+</tr>
+
+<tr>
+<td>Missing Number</td>
+<td>Mathematical formula</td>
+<td>O(n)</td>
+</tr>
+
+<tr>
+<td>Character Position</td>
+<td>Linear search</td>
+<td>O(n)</td>
+</tr>
+
+<tr>
+<td>Word Count</td>
+<td>String splitting</td>
+<td>O(n)</td>
+</tr>
+
+<tr>
+<td>String Palindrome</td>
+<td>Two pointers</td>
+<td>O(n)</td>
+</tr>
+
+<tr>
+<td>Subarray Sum</td>
+<td>Array traversal</td>
+<td>O(k)</td>
+</tr>
+</table>
+
+</section>
+
+
+<section class="intro">
+<h2>Day 3 – Practice Questions</h2>
+
+<ol>
+<li>Find the minimum element in each row of a matrix.</li>
+<li>Find the maximum sum among all rows.</li>
+<li>Find the sum of secondary diagonal elements.</li>
+<li>Find the sum of both diagonals.</li>
+<li>Check whether a matrix is an identity matrix.</li>
+<li>Find duplicate elements in an array.</li>
+<li>Find the second-largest distinct element.</li>
+<li>Find the first repeating character in a string.</li>
+<li>Reverse a string without using reverse().</li>
+<li>Find the maximum subarray sum.</li>
+</ol>
+</section>
+
+<section class="intro">
+<h2>Navigate Learning Materials</h2>
+
+<a href="index.html" class="back">← Home</a>
+<a href="day1.html" class="back">Day 1</a>
+<a href="day2.html" class="back">Day 2</a>
+</section>
+
+</main>
+
+<footer>
+MIETW | Java Programming – Day 3
+<br>
+Learn • Practice • Improve • Succeed
+</footer>
+
+</body>
+</html>
