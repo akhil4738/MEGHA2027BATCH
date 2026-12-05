@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>MIETW | Final Year Learning Hub</title>
 
 <style>
@@ -19,6 +20,7 @@ body {
     color: #172033;
 }
 
+/* HEADER */
 header {
     background: linear-gradient(135deg, #101d40, #174b83);
     color: white;
@@ -36,12 +38,14 @@ header p {
     font-size: 15px;
 }
 
+/* MAIN CONTAINER */
 .container {
     max-width: 1100px;
     margin: 30px auto;
     padding: 0 18px;
 }
 
+/* WELCOME */
 .welcome {
     background: white;
     padding: 22px;
@@ -55,6 +59,7 @@ header p {
     margin-bottom: 8px;
 }
 
+/* SEARCH */
 .search {
     width: 100%;
     padding: 14px;
@@ -65,18 +70,21 @@ header p {
     outline-color: #2563eb;
 }
 
+/* SECTION TITLE */
 .section-title {
     margin: 28px 0 15px;
     font-size: 21px;
     color: #172e54;
 }
 
+/* GRID */
 .day-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 16px;
 }
 
+/* CARDS */
 .card {
     background: white;
     padding: 20px;
@@ -106,8 +114,10 @@ header p {
     color: #68758a;
     font-size: 13px;
     margin-bottom: 16px;
+    min-height: 55px;
 }
 
+/* STATUS */
 .status {
     display: inline-block;
     font-size: 11px;
@@ -123,6 +133,7 @@ header p {
     color: #15803d;
 }
 
+/* BUTTON */
 .btn {
     display: block;
     text-align: center;
@@ -132,12 +143,14 @@ header p {
     padding: 10px;
     border-radius: 7px;
     font-size: 14px;
+    transition: 0.2s;
 }
 
 .btn:hover {
     background: #2563eb;
 }
 
+/* FOOTER */
 footer {
     text-align: center;
     padding: 25px;
@@ -150,24 +163,49 @@ footer strong {
     color: #174b83;
 }
 
+/* SEARCH HIDE */
 .hidden {
-    display: none;
+    display: none !important;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    header {
+        padding: 35px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
     <h1>MIETW</h1>
     <p>Final Year Students | Learning & Resource Hub</p>
-    <p style="margin-top:12px;">Notes • Programs • Assignments • Study Materials</p>
+    <p style="margin-top:12px;">
+        Notes • Programs • Assignments • Study Materials
+    </p>
 </header>
 
 <div class="container">
 
+    <!-- WELCOME -->
     <div class="welcome">
         <h2>Welcome, Students! 👋</h2>
+
         <p>
             Access your daily classroom notes, programming materials,
             practice questions and assignments from this page.
@@ -175,177 +213,285 @@ footer strong {
         </p>
     </div>
 
+    <!-- SEARCH -->
     <input
         type="text"
         class="search"
         id="search"
         placeholder="Search by day or topic..."
-        onkeyup="searchCards()"
+        oninput="searchCards()"
     >
 
+    <!-- JAVA PROGRAMMING -->
     <h2 class="section-title">☕ Java Programming</h2>
 
     <div class="day-grid">
 
-        <!-- DAY 1 -->
+        <!-- JAVA DAY 1 -->
         <div class="card">
             <div class="day">DAY 01</div>
-            <h3>Java Fundamentals</h3>
-            <p>Basic concepts, syntax and programming fundamentals.</p>
-            <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <h3>Java Fundamentals & Searching</h3>
+
+            <p>
+                Even/Odd, Prime, Largest of Three, Factorial,
+                Fibonacci, Arrays, Linear Search and Binary Search.
+            </p>
+
+            <span class="status available">Available</span>
+
+            <a href="day1.html" class="btn">
+                View Day 1 Materials →
+            </a>
         </div>
 
-        <!-- DAY 2 -->
+        <!-- JAVA DAY 2 -->
         <div class="card">
             <div class="day">DAY 02</div>
-            <h3>Arrays & Matrices</h3>
-            <p>Array operations, searching and matrix programs.</p>
-            <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <h3>Sorting, Arrays & Data Structures</h3>
+
+            <p>
+                Bubble Sort, Maximum, Minimum, Array Sum,
+                String Palindrome, Matrix Addition,
+                Matrix Multiplication and Stack.
+            </p>
+
+            <span class="status available">Available</span>
+
+            <a href="day2.html" class="btn">
+                View Day 2 Materials →
+            </a>
         </div>
 
-        <!-- DAY 3 -->
+        <!-- JAVA DAY 3 -->
         <div class="card">
             <div class="day">DAY 03</div>
+
             <h3>Array Problem Solving</h3>
-            <p>Duplicates, frequency, rotation and interview problems.</p>
+
+            <p>
+                Duplicates, frequency, rotation and interview problems.
+            </p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
-        <!-- DAY 4 -->
+        <!-- JAVA DAY 4 -->
         <div class="card">
             <div class="day">DAY 04</div>
+
             <h3>Strings & Recursion</h3>
-            <p>String manipulation and recursive programming.</p>
+
+            <p>
+                String manipulation and recursive programming.
+            </p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
-        <!-- DAY 5 -->
+        <!-- JAVA DAY 5 -->
         <div class="card">
             <div class="day">DAY 05</div>
+
             <h3>Searching & Sorting</h3>
-            <p>Binary search, linear search and sorting techniques.</p>
+
+            <p>
+                Binary search, linear search and sorting techniques.
+            </p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
-        <!-- DAY 6 -->
+        <!-- JAVA DAY 6 -->
         <div class="card">
             <div class="day">DAY 06</div>
+
             <h3>OOP Concepts</h3>
-            <p>Classes, objects, inheritance and polymorphism.</p>
+
+            <p>
+                Classes, objects, inheritance and polymorphism.
+            </p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
-        <!-- DAY 7 -->
+        <!-- JAVA DAY 7 -->
         <div class="card">
             <div class="day">DAY 07</div>
+
             <h3>Java Revision & Practice</h3>
-            <p>Important coding questions and interview practice.</p>
+
+            <p>
+                Important coding questions and interview practice.
+            </p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
     </div>
 
+
+    <!-- SQL -->
     <h2 class="section-title">🗄️ SQL & Database</h2>
 
     <div class="day-grid">
 
         <div class="card">
             <div class="day">SQL – DAY 01</div>
+
             <h3>SQL Fundamentals</h3>
+
             <p>DDL, DML, DQL and database basics.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">SQL – DAY 02</div>
+
             <h3>SQL Queries</h3>
+
             <p>Conditions, operators, sorting and filtering.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">SQL – DAY 03</div>
+
             <h3>Joins & Subqueries</h3>
+
             <p>Inner, outer joins and nested queries.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">SQL – DAY 04</div>
+
             <h3>SQL Practice</h3>
+
             <p>Important SQL interview questions and exercises.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
     </div>
 
+
+    <!-- UI DEVELOPMENT AND GENERATIVE AI -->
     <h2 class="section-title">🤖 UI Development & Generative AI</h2>
 
     <div class="day-grid">
 
         <div class="card">
             <div class="day">UI & AI – DAY 01</div>
+
             <h3>HTML & CSS</h3>
+
             <p>Web page structure, styling and layouts.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">UI & AI – DAY 02</div>
+
             <h3>JavaScript</h3>
+
             <p>JavaScript fundamentals and DOM manipulation.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">UI & AI – DAY 03</div>
+
             <h3>Generative AI Tools</h3>
+
             <p>AI tools, prompting and productivity.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
         <div class="card">
             <div class="day">UI & AI – DAY 04</div>
+
             <h3>AI-Assisted Development</h3>
+
             <p>Building and improving applications using AI.</p>
+
             <span class="status">Coming Soon</span>
-            <a href="#" class="btn">View Materials →</a>
+
+            <a href="#" class="btn">Coming Soon</a>
         </div>
 
     </div>
 
 </div>
 
+
+<!-- FOOTER -->
 <footer>
-    <p>Developed for <strong>MIETW Final Year Students</strong></p>
-    <p style="margin-top:6px;">Learn • Practice • Improve • Succeed</p>
+    <p>
+        Developed for <strong>MIETW Final Year Students</strong>
+    </p>
+
+    <p style="margin-top:6px;">
+        Learn • Practice • Improve • Succeed
+    </p>
 </footer>
 
+
+<!-- SEARCH SCRIPT -->
 <script>
 function searchCards() {
-    let input = document.getElementById("search").value.toLowerCase();
+
+    let input = document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
     let cards = document.querySelectorAll(".card");
 
     cards.forEach(card => {
-        card.classList.toggle(
-            "hidden",
-            !card.innerText.toLowerCase().includes(input)
-        );
+
+        let content = card.innerText.toLowerCase();
+
+        if (content.includes(input)) {
+            card.classList.remove("hidden");
+        } else {
+            card.classList.add("hidden");
+        }
+
     });
+
 }
 </script>
 
