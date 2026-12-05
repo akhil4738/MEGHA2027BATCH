@@ -4,496 +4,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>MIETW | Final Year Learning Hub</title>
-
+<title>Java Programming - Day 1 | MIETW</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    background: #f4f7fb;
-    color: #172033;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(135deg, #101d40, #174b83);
-    color: white;
-    padding: 45px 20px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #d5e4fa;
-    font-size: 15px;
-}
-
-/* MAIN CONTAINER */
-.container {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 18px;
-}
-
-/* WELCOME */
-.welcome {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 15px #00000008;
-}
-
-.welcome h2 {
-    color: #174b83;
-    margin-bottom: 8px;
-}
-
-/* SEARCH */
-.search {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #dce2eb;
-    border-radius: 8px;
-    margin-bottom: 25px;
-    font-size: 15px;
-    outline-color: #2563eb;
-}
-
-/* SECTION TITLE */
-.section-title {
-    margin: 28px 0 15px;
-    font-size: 21px;
-    color: #172e54;
-}
-
-/* GRID */
-.day-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 16px;
-}
-
-/* CARDS */
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #e8edf4;
-    transition: 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px #00000010;
-}
-
-.day {
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.card h3 {
-    margin-bottom: 8px;
-    font-size: 18px;
-}
-
-.card p {
-    color: #68758a;
-    font-size: 13px;
-    margin-bottom: 16px;
-    min-height: 55px;
-}
-
-/* STATUS */
-.status {
-    display: inline-block;
-    font-size: 11px;
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: #fff2d9;
-    color: #a16207;
-    margin-bottom: 14px;
-}
-
-.status.available {
-    background: #dcfce7;
-    color: #15803d;
-}
-
-/* BUTTON */
-.btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    background: #174b83;
-    color: white;
-    padding: 10px;
-    border-radius: 7px;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-.btn:hover {
-    background: #2563eb;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #738096;
-    font-size: 13px;
-    margin-top: 40px;
-}
-
-footer strong {
-    color: #174b83;
-}
-
-/* SEARCH HIDE */
-.hidden {
-    display: none !important;
-}
-
-/* MOBILE */
-@media(max-width:600px) {
-    header {
-        padding: 35px 15px;
-    }
-
-    header h1 {
-        font-size: 26px;
-    }
-
-    .section-title {
-        font-size: 19px;
-    }
-
-    .container {
-        margin-top: 20px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#17243a;font:15px/1.65 Arial,sans-serif}
+header{background:linear-gradient(120deg,#10264a,#245b9b);color:white;padding:35px 20px}
+header div,main{max-width:1050px;margin:auto}
+header h1{margin:5px 0;font-size:32px}
+header p{color:#dce9fb;margin:5px 0}
+main{padding:22px 16px}
+a{color:#2457a6}
+.intro,.topic{background:white;border:1px solid #e1e7f0;border-radius:12px;padding:20px;margin-bottom:18px}
+.intro h2,.topic h2{color:#173b70;margin-top:0}
+.topic h2{font-size:21px}
+.tag{display:inline-block;background:#eaf1fc;color:#2457a6;padding:3px 9px;border-radius:20px;font-size:12px;margin:3px}
+pre{background:#101b2d;color:#e6edf7;padding:17px;border-radius:9px;overflow-x:auto;font:13px/1.55 Consolas,monospace}
+h3{font-size:15px;margin-bottom:5px;color:#2457a6}
+.output{background:#f0f5f9;border-left:4px solid #2457a6;padding:10px 14px;white-space:pre-wrap;font-family:Consolas,monospace}
+.toc{display:flex;gap:8px;flex-wrap:wrap}
+.toc a{background:#edf3fc;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:13px}
+footer{text-align:center;padding:25px;color:#718096}
 </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
 <header>
-    <h1>MIETW</h1>
-    <p>Final Year Students | Learning & Resource Hub</p>
-    <p style="margin-top:12px;">
-        Notes • Programs • Assignments • Study Materials
-    </p>
-</header>
-
-<div class="container">
-
-    <!-- WELCOME -->
-    <div class="welcome">
-        <h2>Welcome, Students! 👋</h2>
-
-        <p>
-            Access your daily classroom notes, programming materials,
-            practice questions and assignments from this page.
-            Learning resources will be updated day-wise.
-        </p>
-    </div>
-
-    <!-- SEARCH -->
-    <input
-        type="text"
-        class="search"
-        id="search"
-        placeholder="Search by day or topic..."
-        oninput="searchCards()"
-    >
-
-    <!-- JAVA PROGRAMMING -->
-    <h2 class="section-title">☕ Java Programming</h2>
-
-    <div class="day-grid">
-
-        <!-- JAVA DAY 1 -->
-        <div class="card">
-            <div class="day">DAY 01</div>
-
-            <h3>Java Fundamentals & Searching</h3>
-
-            <p>
-                Even/Odd, Prime, Largest of Three, Factorial,
-                Fibonacci, Arrays, Linear Search and Binary Search.
-            </p>
-
-            <span class="status available">Available</span>
-
-            <a href="day1.html" class="btn">
-                View Day 1 Materials →
-            </a>
-        </div>
-
-        <!-- JAVA DAY 2 -->
-        <div class="card">
-            <div class="day">DAY 02</div>
-
-            <h3>Sorting, Arrays & Data Structures</h3>
-
-            <p>
-                Bubble Sort, Maximum, Minimum, Array Sum,
-                String Palindrome, Matrix Addition,
-                Matrix Multiplication and Stack.
-            </p>
-
-            <span class="status available">Available</span>
-
-            <a href="day2.html" class="btn">
-                View Day 2 Materials →
-            </a>
-        </div>
-
-        <!-- JAVA DAY 3 -->
-        <div class="card">
-            <div class="day">DAY 03</div>
-
-            <h3>Array Problem Solving</h3>
-
-            <p>
-                Duplicates, frequency, rotation and interview problems.
-            </p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <!-- JAVA DAY 4 -->
-        <div class="card">
-            <div class="day">DAY 04</div>
-
-            <h3>Strings & Recursion</h3>
-
-            <p>
-                String manipulation and recursive programming.
-            </p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <!-- JAVA DAY 5 -->
-        <div class="card">
-            <div class="day">DAY 05</div>
-
-            <h3>Searching & Sorting</h3>
-
-            <p>
-                Binary search, linear search and sorting techniques.
-            </p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <!-- JAVA DAY 6 -->
-        <div class="card">
-            <div class="day">DAY 06</div>
-
-            <h3>OOP Concepts</h3>
-
-            <p>
-                Classes, objects, inheritance and polymorphism.
-            </p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <!-- JAVA DAY 7 -->
-        <div class="card">
-            <div class="day">DAY 07</div>
-
-            <h3>Java Revision & Practice</h3>
-
-            <p>
-                Important coding questions and interview practice.
-            </p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-    </div>
-
-
-    <!-- SQL -->
-    <h2 class="section-title">🗄️ SQL & Database</h2>
-
-    <div class="day-grid">
-
-        <div class="card">
-            <div class="day">SQL – DAY 01</div>
-
-            <h3>SQL Fundamentals</h3>
-
-            <p>DDL, DML, DQL and database basics.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">SQL – DAY 02</div>
-
-            <h3>SQL Queries</h3>
-
-            <p>Conditions, operators, sorting and filtering.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">SQL – DAY 03</div>
-
-            <h3>Joins & Subqueries</h3>
-
-            <p>Inner, outer joins and nested queries.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">SQL – DAY 04</div>
-
-            <h3>SQL Practice</h3>
-
-            <p>Important SQL interview questions and exercises.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-    </div>
-
-
-    <!-- UI DEVELOPMENT AND GENERATIVE AI -->
-    <h2 class="section-title">🤖 UI Development & Generative AI</h2>
-
-    <div class="day-grid">
-
-        <div class="card">
-            <div class="day">UI & AI – DAY 01</div>
-
-            <h3>HTML & CSS</h3>
-
-            <p>Web page structure, styling and layouts.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">UI & AI – DAY 02</div>
-
-            <h3>JavaScript</h3>
-
-            <p>JavaScript fundamentals and DOM manipulation.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">UI & AI – DAY 03</div>
-
-            <h3>Generative AI Tools</h3>
-
-            <p>AI tools, prompting and productivity.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-        <div class="card">
-            <div class="day">UI & AI – DAY 04</div>
-
-            <h3>AI-Assisted Development</h3>
-
-            <p>Building and improving applications using AI.</p>
-
-            <span class="status">Coming Soon</span>
-
-            <a href="#" class="btn">Coming Soon</a>
-        </div>
-
-    </div>
-
+<div>
+<p>MIETW | FINAL YEAR STUDENT MATERIAL</p>
+<h1>Java Programming – Day 1</h1>
+<p>Java Fundamentals • Recursion • Arrays • Searching</p>
 </div>
+</header>
+<main>
 
+<section class="intro">
+<h2>Day 1 – Learning Objectives</h2>
+<p>Understand conditional statements, loops, recursion, arrays and searching techniques through standalone Java programs.</p>
+<p><b>Common instructions:</b></p>
+<ul>
+<li>Every program is standalone and can be executed separately.</li>
+<li>Use Scanner to accept input from the user.</li>
+<li>Display a descriptive message before accepting input.</li>
+<li>Save each program using its class name when the class is public.</li>
+<li>Understand the logic and perform a dry run.</li>
+</ul>
+<h3>Programs in this lesson</h3>
+<div class="toc">
+<a href="#p1">1. Even/Odd</a><a href="#p2">2. Prime</a>
+<a href="#p3">3. Largest of Three</a><a href="#p4">4. Factorial</a>
+<a href="#p5">5. Fibonacci</a><a href="#p6">6. Array Input</a>
+<a href="#p7">7. Linear Search</a><a href="#p8">8. Binary Search</a>
+</div>
+</section>
 
-<!-- FOOTER -->
-<footer>
-    <p>
-        Developed for <strong>MIETW Final Year Students</strong>
-    </p>
+<section class="topic" id="p1">
+<h2>1. Even or Odd Number</h2>
+<span class="tag">Conditional Statements</span><span class="tag">O(1)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to read an integer and determine whether it is even or odd.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Start the program.</li><li>Read an integer from the user.</li>
+<li>Check whether the number is divisible by 2 using the modulus operator.</li>
+<li>If the remainder is zero, display Even; otherwise, display Odd.</li><li>Stop.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
 
-    <p style="margin-top:6px;">
-        Learn • Practice • Improve • Succeed
-    </p>
-</footer>
+class EvenOdd {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
+        // Read a number from the user
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
 
-<!-- SEARCH SCRIPT -->
-<script>
-function searchCards() {
-
-    let input = document
-        .getElementById("search")
-        .value
-        .toLowerCase()
-        .trim();
-
-    let cards = document.querySelectorAll(".card");
-
-    cards.forEach(card => {
-
-        let content = card.innerText.toLowerCase();
-
-        if (content.includes(input)) {
-            card.classList.remove("hidden");
+        // Check divisibility by 2
+        if (n % 2 == 0) {
+            System.out.println("Even Number");
         } else {
-            card.classList.add("hidden");
+            System.out.println("Odd Number");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter a number: 15
+Odd Number</div>
+<h3>Time Complexity</h3><p>O(1) – Only one condition is checked.</p>
+</section>
+
+<section class="topic" id="p2">
+<h2>2. Prime Number</h2>
+<span class="tag">Loops</span><span class="tag">O(√n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to check whether a given number is prime. A prime number is greater than 1 and has exactly two factors: 1 and itself.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read a number n.</li><li>Assume the number is prime only if n is at least 2.</li>
+<li>Check divisors from 2 while i is less than or equal to n / i.</li>
+<li>If n is divisible by i, mark it as not prime and stop the loop.</li>
+<li>Display the result.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Prime {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read input
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        // Numbers below 2 are not prime
+        boolean prime = n >= 2;
+
+        // Check possible divisors up to square root of n
+        for (int i = 2; prime && i <= n / i; i++) {
+            if (n % i == 0) {
+                prime = false;
+                break;
+            }
         }
 
-    });
+        // Display result
+        if (prime) {
+            System.out.println("Prime Number");
+        } else {
+            System.out.println("Not a Prime Number");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter a number: 17
+Prime Number</div>
+<h3>Time Complexity</h3><p>O(√n) – Divisor checking stops at the square root of n.</p>
+</section>
 
-}
-</script>
+<section class="topic" id="p3">
+<h2>3. Largest of Three Numbers</h2>
+<span class="tag">If-Else</span><span class="tag">O(1)</span>
+<h3>Problem Definition</h3>
+<p>Read three integers and find the largest among them.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read three numbers a, b and c.</li>
+<li>Compare a with b and c.</li>
+<li>If a is greatest, display a.</li>
+<li>Otherwise, compare b with a and c.</li>
+<li>If neither a nor b is greatest, display c.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
 
+class Largest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read three numbers
+        System.out.print("Enter first number: ");
+        int a = sc.nextInt();
+
+        System.out.print("Enter second number: ");
+        int b = sc.nextInt();
+
+        System.out.print("Enter third number: ");
+        int c = sc.nextInt();
+
+        // Compare the three numbers
+        if (a >= b && a >= c) {
+            System.out.println("Largest = " + a);
+        } else if (b >= a && b >= c) {
+            System.out.println("Largest = " + b);
+        } else {
+            System.out.println("Largest = " + c);
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter first number: 10
+Enter second number: 25
+Enter third number: 15
+Largest = 25</div>
+<h3>Time Complexity</h3><p>O(1) – A fixed number of comparisons are performed.</p>
+</section>
+
+<section class="topic" id="p4">
+<h2>4. Factorial Using Recursion</h2>
+<span class="tag">Recursion</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to calculate the factorial of a number using recursion. Factorial is the product of all positive integers from 1 to n. By definition, 0! = 1.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read a number n between 0 and 20.</li>
+<li>Define a recursive method fact(n).</li>
+<li>If n is 0 or 1, return 1. This is the base case.</li>
+<li>Otherwise, return n multiplied by fact(n - 1).</li>
+<li>Display the returned result.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Factorial {
+
+    // Recursive method to calculate factorial
+    static long fact(int n) {
+
+        // Base condition stops recursion
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+        // Recursive call with a smaller value
+        return n * fact(n - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number (0 to 20): ");
+        int n = sc.nextInt();
+
+        // Validate input to avoid long overflow
+        if (n < 0 || n > 20) {
+            System.out.println("Enter a number between 0 and 20");
+            return;
+        }
+
+        // Call recursive method
+        System.out.println("Factorial = " + fact(n));
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter a number (0 to 20): 5
+Factorial = 120</div>
+<h3>Dry Run: fact(5)</h3>
+<div class="output">fact(5) = 5 × fact(4)
+fact(4) = 4 × fact(3)
+fact(3) = 3 × fact(2)
+fact(2) = 2 × fact(1)
+fact(1) = 1
+
+Result = 5 × 4 × 3 × 2 × 1 = 120</div>
+<h3>Time Complexity</h3><p>O(n) – One recursive call is made for each value down to the base case.</p>
+</section>
+
+<section class="topic" id="p5">
+<h2>5. Fibonacci Nth Term Using Recursion</h2>
+<span class="tag">Recursion</span><span class="tag">O(2ⁿ) approximately</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to find the nth Fibonacci term using recursion. The sequence starts with 0, 1, 1, 2, 3, 5, 8...</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the position n from the user.</li>
+<li>If n is 0 or 1, return n.</li>
+<li>Otherwise, return fib(n - 1) + fib(n - 2).</li>
+<li>Display the result.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Fibonacci {
+
+    // Recursive method to calculate nth Fibonacci term
+    static long fib(int n) {
+
+        // Base cases
+        if (n <= 1) {
+            return n;
+        }
+
+        // Add the previous two Fibonacci terms
+        return fib(n - 1) + fib(n - 2);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter position (0 to 92): ");
+        int n = sc.nextInt();
+
+        // Validate the position
+        if (n < 0 || n > 92) {
+            System.out.println("Enter a position between 0 and 92");
+            return;
+        }
+
+        // Display nth Fibonacci term
+        System.out.println("Fibonacci Term = " + fib(n));
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter position (0 to 92): 6
+Fibonacci Term = 8</div>
+<h3>Dry Run: fib(6)</h3>
+<div class="output">fib(6) = fib(5) + fib(4)
+fib(5) = 5
+fib(4) = 3
+fib(6) = 5 + 3 = 8</div>
+<h3>Time Complexity</h3><p>O(2ⁿ) approximately – This simple recursive approach repeats many calculations.</p>
+</section>
+
+<section class="topic" id="p6">
+<h2>6. Array Input and Display</h2>
+<span class="tag">Arrays</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to read n elements into an array and display all the elements.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array size n.</li><li>Create an integer array of size n.</li>
+<li>Use a loop to read each element.</li><li>Use another loop to display all elements.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class ArrayDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read array size
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        // Validate array size
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        // Create array
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Display array elements
+        System.out.println("Array Elements:");
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 20 30 40 50
+Array Elements:
+10 20 30 40 50</div>
+<h3>Time Complexity</h3><p>O(n) – Each array element is read and displayed once.</p>
+</section>
+
+<section class="topic" id="p7">
+<h2>7. Linear Search</h2>
+<span class="tag">Searching</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to search for a given element in an array using linear search. Display the index if found; otherwise, display Element Not Found.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read array size and elements.</li><li>Read the search key.</li>
+<li>Traverse the array from index 0.</li>
+<li>Compare each element with the key.</li>
+<li>If a match is found, store its index and stop searching.</li>
+<li>Display the index or not-found message.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class LinearSearch {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Read search key
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+
+        int pos = -1;
+
+        // Search each element one by one
+        for (int i = 0; i < n; i++) {
+            if (arr[i] == key) {
+                pos = i;
+                break; // Stop when the element is found
+            }
+        }
+
+        // Display search result
+        if (pos != -1) {
+            System.out.println("Element found at index: " + pos);
+        } else {
+            System.out.println("Element Not Found");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 20 30 40 50
+Enter element to search: 30
+Element found at index: 2</div>
+<h3>Time Complexity</h3><p>O(n) – In the worst case, every element is checked.</p>
+</section>
+
+<section class="topic" id="p8">
+<h2>8. Binary Search Using Recursion</h2>
+<span class="tag">Recursion</span><span class="tag">Divide and Conquer</span><span class="tag">O(log n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to search for an element in a sorted array using recursive binary search.</p>
+<p><b>Important:</b> The array must be sorted in ascending order.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the size and sorted elements of the array.</li><li>Read the search key.</li>
+<li>Calculate the middle index using low + (high - low) / 2.</li>
+<li>If the middle element equals the key, return the middle index.</li>
+<li>If the key is smaller, recursively search the left half.</li>
+<li>Otherwise, recursively search the right half.</li>
+<li>If low becomes greater than high, return -1.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class BinarySearch {
+
+    // Recursive binary search method
+    static int search(int[] arr, int low, int high, int key) {
+
+        // Base condition: element is not present
+        if (low > high) {
+            return -1;
+        }
+
+        // Find middle index
+        int mid = low + (high - low) / 2;
+
+        // Check middle element
+        if (arr[mid] == key) {
+            return mid;
+        }
+
+        // Search left half
+        else if (key < arr[mid]) {
+            return search(arr, low, mid - 1, key);
+        }
+
+        // Search right half
+        else {
+            return search(arr, mid + 1, high, key);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read sorted array elements
+        System.out.println("Enter " + n + " sorted elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+
+        // Call recursive search method
+        int pos = search(arr, 0, n - 1, key);
+
+        if (pos != -1) {
+            System.out.println("Element found at index: " + pos);
+        } else {
+            System.out.println("Element Not Found");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 sorted elements:
+10 20 30 40 50
+Enter element to search: 40
+Element found at index: 3</div>
+<h3>Time Complexity</h3><p>O(log n) – The search space is divided into half during every recursive call. Recursive stack space is O(log n).</p>
+</section>
+
+<section class="intro">
+<h2>Day 1 – Complexity Revision</h2>
+<table style="width:100%;border-collapse:collapse">
+<tr><th align="left">Program</th><th align="left">Time Complexity</th></tr>
+<tr><td>Even or Odd</td><td>O(1)</td></tr>
+<tr><td>Prime Number</td><td>O(√n)</td></tr>
+<tr><td>Largest of Three</td><td>O(1)</td></tr>
+<tr><td>Factorial Recursion</td><td>O(n)</td></tr>
+<tr><td>Fibonacci Recursion</td><td>O(2ⁿ) approximately</td></tr>
+<tr><td>Array Input/Display</td><td>O(n)</td></tr>
+<tr><td>Linear Search</td><td>O(n)</td></tr>
+<tr><td>Recursive Binary Search</td><td>O(log n)</td></tr>
+</table>
+</section>
+
+</main>
+<footer>MIETW | Java Programming – Day 1 | Learn • Practice • Improve</footer>
 </body>
 </html>
