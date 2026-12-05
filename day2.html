@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Programming - Day 2 | MIETW</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#17243a;font:15px/1.65 Arial,sans-serif}
+header{background:linear-gradient(120deg,#10264a,#245b9b);color:white;padding:35px 20px}
+header div,main{max-width:1050px;margin:auto}
+header h1{margin:5px 0;font-size:32px}
+header p{color:#dce9fb;margin:5px 0}
+main{padding:22px 16px}
+.intro,.topic{background:white;border:1px solid #e1e7f0;border-radius:12px;padding:20px;margin-bottom:18px}
+.intro h2,.topic h2{color:#173b70;margin-top:0}
+.topic h2{font-size:21px}
+.tag{display:inline-block;background:#eaf1fc;color:#2457a6;padding:3px 9px;border-radius:20px;font-size:12px;margin:3px}
+pre{background:#101b2d;color:#e6edf7;padding:17px;border-radius:9px;overflow-x:auto;font:13px/1.55 Consolas,monospace}
+h3{font-size:15px;margin-bottom:5px;color:#2457a6}
+.output{background:#f0f5f9;border-left:4px solid #2457a6;padding:10px 14px;white-space:pre-wrap;font-family:Consolas,monospace}
+.toc{display:flex;gap:8px;flex-wrap:wrap}
+.toc a{background:#edf3fc;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:13px;color:#2457a6}
+footer{text-align:center;padding:25px;color:#718096}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #e1e7f0;text-align:left}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<p>MIETW | FINAL YEAR STUDENT MATERIAL</p>
+<h1>Java Programming – Day 2</h1>
+<p>Sorting • Arrays • Strings • Matrices • Stack</p>
+</div>
+</header>
+
+<main>
+
+<section class="intro">
+<h2>Day 2 – Learning Objectives</h2>
+<p>Learn sorting, array traversal, string palindrome checking, matrix operations and stack implementation using arrays.</p>
+<p><b>Common instructions:</b></p>
+<ul>
+<li>Every program is standalone and can be executed separately.</li>
+<li>Use Scanner wherever input is required.</li>
+<li>Display a descriptive prompt before accepting input.</li>
+<li>Save each program using its class name when the class is public.</li>
+<li>Understand the logic and perform a dry run.</li>
+</ul>
+<h3>Programs in this lesson</h3>
+<div class="toc">
+<a href="#p9">9. Bubble Sort</a>
+<a href="#p10">10. Maximum</a>
+<a href="#p11">11. Minimum</a>
+<a href="#p12">12. Array Sum</a>
+<a href="#p13">13. String Palindrome</a>
+<a href="#p14">14. Matrix Addition</a>
+<a href="#p15">15. Matrix Multiplication</a>
+<a href="#p16">16. Stack</a>
+</div>
+</section>
+
+<section class="topic" id="p9">
+<h2>9. Bubble Sort</h2>
+<span class="tag">Sorting</span><span class="tag">O(n²) Worst Case</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to sort the elements of an array in ascending order using the Bubble Sort algorithm.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array size and elements.</li>
+<li>Repeat passes from 0 to n - 2.</li>
+<li>Compare adjacent elements arr[j] and arr[j + 1].</li>
+<li>If the current element is greater, swap the two elements.</li>
+<li>After each pass, the largest unsorted element reaches its correct position.</li>
+<li>Stop early if no swaps occur during a pass.</li>
+<li>Display the sorted array.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class BubbleSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read array size
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Bubble sort
+        for (int i = 0; i < n - 1; i++) {
+            boolean swapped = false;
+
+            // Compare adjacent elements
+            for (int j = 0; j < n - i - 1; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    // Swap elements
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+
+                    swapped = true;
+                }
+            }
+
+            // Stop if array is already sorted
+            if (!swapped) {
+                break;
+            }
+        }
+
+        // Display sorted array
+        System.out.println("Sorted Array:");
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+50 20 40 10 30
+Sorted Array:
+10 20 30 40 50</div>
+<h3>Time Complexity</h3>
+<p>Worst and average case: O(n²). Best case: O(n) when the array is already sorted and early stopping is used.</p>
+</section>
+
+<section class="topic" id="p10">
+<h2>10. Maximum Element in an Array</h2>
+<span class="tag">Arrays</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to find the maximum element in an integer array.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array size and elements.</li>
+<li>Assume the first element is the maximum.</li>
+<li>Traverse the remaining elements.</li>
+<li>If an element is greater than max, update max.</li>
+<li>Display the maximum element.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Maximum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Assume first element is maximum
+        int max = arr[0];
+
+        // Compare remaining elements
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        // Display maximum
+        System.out.println("Maximum Element = " + max);
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 50 20 80 30
+Maximum Element = 80</div>
+<h3>Time Complexity</h3><p>O(n) – Every array element is checked once.</p>
+</section>
+
+<section class="topic" id="p11">
+<h2>11. Minimum Element in an Array</h2>
+<span class="tag">Arrays</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to find the minimum element in an integer array.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array size and elements.</li>
+<li>Assume the first element is the minimum.</li>
+<li>Traverse the remaining elements.</li>
+<li>If an element is smaller than min, update min.</li>
+<li>Display the minimum element.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Minimum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Assume first element is minimum
+        int min = arr[0];
+
+        // Compare remaining elements
+        for (int i = 1; i < n; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        // Display minimum
+        System.out.println("Minimum Element = " + min);
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 50 20 5 30
+Minimum Element = 5</div>
+<h3>Time Complexity</h3><p>O(n) – Every array element is checked once.</p>
+</section>
+
+<section class="topic" id="p12">
+<h2>12. Sum of Elements in an Array</h2>
+<span class="tag">Arrays</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to calculate the sum of all elements in an integer array.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array size and elements.</li>
+<li>Initialize sum to zero.</li>
+<li>Traverse the array.</li>
+<li>Add each element to sum.</li>
+<li>Display the final sum.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class ArraySum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid Array Size");
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        // Read array elements
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Initialize sum
+        int sum = 0;
+
+        // Add every element
+        for (int x : arr) {
+            sum = sum + x;
+        }
+
+        // Display total
+        System.out.println("Sum of Elements = " + sum);
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter array size: 5
+Enter 5 elements:
+10 20 30 40 50
+Sum of Elements = 150</div>
+<h3>Time Complexity</h3><p>O(n) – Each element is visited once.</p>
+</section>
+
+<section class="topic" id="p13">
+<h2>13. String Palindrome Using Two Pointers</h2>
+<span class="tag">Strings</span><span class="tag">Two Pointers</span><span class="tag">O(n)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to check whether a given string is a palindrome. A palindrome reads the same forward and backward.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read a string from the user.</li>
+<li>Find the length of the string.</li>
+<li>Assume the string is a palindrome.</li>
+<li>Compare the first character with the last character, the second with the second-last, and so on.</li>
+<li>Use the condition i less than len / 2 to check only the first half.</li>
+<li>If any pair does not match, mark it as not a palindrome.</li>
+<li>Display the result.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class Palindrome {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read complete string
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+
+        // Find string length
+        int len = s.length();
+
+        // Initially assume palindrome
+        boolean palindrome = true;
+
+        // Compare characters from both ends
+        for (int i = 0; i < len / 2; i++) {
+
+            // Compare current and opposite character
+            if (s.charAt(i) != s.charAt(len - 1 - i)) {
+                palindrome = false;
+                break;
+            }
+        }
+
+        // Display result
+        if (palindrome) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not a Palindrome");
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter a string: MADAM
+Palindrome</div>
+<h3>Dry Run: MADAM</h3>
+<div class="output">String = M A D A M
+Index  = 0 1 2 3 4
+
+i = 0: s[0] = M, s[4] = M
+i = 1: s[1] = A, s[3] = A
+
+All compared characters match.
+Result: Palindrome</div>
+<h3>Important Note</h3>
+<p>This version is case-sensitive and includes spaces in the comparison. For example, "Madam" and "madam" are not equal using this exact logic.</p>
+<h3>Time Complexity</h3><p>O(n) – At most half of the string is traversed.</p>
+</section>
+
+<section class="topic" id="p14">
+<h2>14. Matrix Addition</h2>
+<span class="tag">2D Arrays</span><span class="tag">Nested Loops</span><span class="tag">O(r × c)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to add two matrices. Both matrices must have the same number of rows and columns.</p>
+<p><b>Formula:</b> result[i][j] = A[i][j] + B[i][j]</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the number of rows and columns.</li>
+<li>Create two input matrices and one result matrix.</li>
+<li>Read the elements of the first matrix.</li>
+<li>Read the elements of the second matrix.</li>
+<li>Use nested loops to add corresponding elements.</li>
+<li>Display the result matrix.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class MatrixAddition {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read matrix dimensions
+        System.out.print("Enter number of rows: ");
+        int r = sc.nextInt();
+
+        System.out.print("Enter number of columns: ");
+        int c = sc.nextInt();
+
+        if (r <= 0 || c <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        // Create matrices
+        int[][] a = new int[r][c];
+        int[][] b = new int[r][c];
+        int[][] sum = new int[r][c];
+
+        // Read first matrix
+        System.out.println("Enter first matrix elements:");
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        // Read second matrix
+        System.out.println("Enter second matrix elements:");
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                b[i][j] = sc.nextInt();
+            }
+        }
+
+        // Add corresponding elements
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                sum[i][j] = a[i][j] + b[i][j];
+            }
+        }
+
+        // Display result matrix
+        System.out.println("Addition Result:");
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                System.out.print(sum[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter number of rows: 2
+Enter number of columns: 2
+Enter first matrix elements:
+1 2
+3 4
+Enter second matrix elements:
+5 6
+7 8
+Addition Result:
+6 8
+10 12</div>
+<h3>Time Complexity</h3><p>O(r × c) – Each matrix position is processed once for addition.</p>
+</section>
+
+<section class="topic" id="p15">
+<h2>15. Matrix Multiplication</h2>
+<span class="tag">2D Arrays</span><span class="tag">Three Nested Loops</span><span class="tag">O(r1 × c1 × c2)</span>
+<h3>Problem Definition</h3>
+<p>Write a Java program to multiply two matrices. Matrix multiplication is possible only when the number of columns in the first matrix equals the number of rows in the second matrix.</p>
+<p><b>Result dimensions:</b> r1 × c2</p>
+<p><b>Formula:</b> result[i][j] = result[i][j] + A[i][k] × B[k][j]</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Read the dimensions of both matrices.</li>
+<li>Check whether c1 equals r2. If not, multiplication is not possible.</li>
+<li>Create matrices A, B and result.</li>
+<li>Read the elements of both matrices.</li>
+<li>Use three nested loops: i for rows of A, j for columns of B and k for multiplication and addition.</li>
+<li>Calculate each result element.</li>
+<li>Display the result matrix.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>import java.util.Scanner;
+
+class MatrixMultiplication {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read first matrix dimensions
+        System.out.print("Enter rows of first matrix: ");
+        int r1 = sc.nextInt();
+
+        System.out.print("Enter columns of first matrix: ");
+        int c1 = sc.nextInt();
+
+        // Read second matrix dimensions
+        System.out.print("Enter rows of second matrix: ");
+        int r2 = sc.nextInt();
+
+        System.out.print("Enter columns of second matrix: ");
+        int c2 = sc.nextInt();
+
+        // Validate dimensions
+        if (r1 <= 0 || c1 <= 0 || r2 <= 0 || c2 <= 0) {
+            System.out.println("Invalid Matrix Size");
+            return;
+        }
+
+        // Check multiplication condition
+        if (c1 != r2) {
+            System.out.println("Matrix Multiplication Not Possible");
+            return;
+        }
+
+        // Create matrices
+        int[][] a = new int[r1][c1];
+        int[][] b = new int[r2][c2];
+        int[][] result = new int[r1][c2];
+
+        // Read first matrix
+        System.out.println("Enter first matrix elements:");
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c1; j++) {
+                a[i][j] = sc.nextInt();
+            }
+        }
+
+        // Read second matrix
+        System.out.println("Enter second matrix elements:");
+        for (int i = 0; i < r2; i++) {
+            for (int j = 0; j < c2; j++) {
+                b[i][j] = sc.nextInt();
+            }
+        }
+
+        // Multiply matrices
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                for (int k = 0; k < c1; k++) {
+
+                    // Multiply and accumulate
+                    result[i][j] += a[i][k] * b[k][j];
+                }
+            }
+        }
+
+        // Display result matrix
+        System.out.println("Multiplication Result:");
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                System.out.print(result[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Enter rows of first matrix: 2
+Enter columns of first matrix: 2
+Enter rows of second matrix: 2
+Enter columns of second matrix: 2
+Enter first matrix elements:
+1 2
+3 4
+Enter second matrix elements:
+5 6
+7 8
+Multiplication Result:
+19 22
+43 50</div>
+<h3>Dry Run: First Result Element</h3>
+<div class="output">A =  1  2       B =  5  6
+     3  4            7  8
+
+result[0][0] = (1 × 5) + (2 × 7)
+              = 5 + 14
+              = 19</div>
+<h3>Time Complexity</h3><p>O(r1 × c1 × c2) – Three nested loops are used.</p>
+</section>
+
+<section class="topic" id="p16">
+<h2>16. Stack Implementation Using Array (Without Menu)</h2>
+<span class="tag">Data Structures</span><span class="tag">LIFO</span>
+<h3>Problem Definition</h3>
+<p>Implement a stack using an array in Java. Demonstrate push, pop, peek and display operations without a menu-driven interface.</p>
+<h3>Stack Concept</h3>
+<p>A stack follows LIFO (Last In, First Out). The last element inserted is the first element removed.</p>
+<ul>
+<li><b>Push:</b> Insert an element into the stack.</li>
+<li><b>Pop:</b> Remove the top element.</li>
+<li><b>Peek:</b> Display the top element without removing it.</li>
+<li><b>Display:</b> Print stack elements from top to bottom.</li>
+<li><b>Overflow:</b> Trying to push into a full stack.</li>
+<li><b>Underflow:</b> Trying to pop from an empty stack.</li>
+</ul>
+<h3>Algorithm</h3>
+<ol>
+<li>Create an array of fixed capacity.</li>
+<li>Initialize top to -1, indicating an empty stack.</li>
+<li>For push, check whether the stack is full. If not, increment top and insert the value.</li>
+<li>For pop, check whether the stack is empty. If not, display and remove the top value.</li>
+<li>For peek, display the element at top if the stack is not empty.</li>
+<li>For display, traverse from top down to index 0.</li>
+</ol>
+<h3>Java Program</h3>
+<pre><code>class Stack {
+
+    // Array to store stack elements
+    private int[] arr;
+
+    // Top points to the last inserted element
+    private int top = -1;
+
+    // Constructor initializes stack capacity
+    Stack(int size) {
+        arr = new int[size];
+    }
+
+    // Push operation inserts an element
+    void push(int value) {
+
+        // Check stack overflow
+        if (top == arr.length - 1) {
+            System.out.println("Stack Overflow");
+        } else {
+            arr[++top] = value;
+        }
+    }
+
+    // Pop operation removes the top element
+    void pop() {
+
+        // Check stack underflow
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+        } else {
+            System.out.println("Popped: " + arr[top--]);
+        }
+    }
+
+    // Peek displays the top element
+    void peek() {
+
+        if (top == -1) {
+            System.out.println("Stack Empty");
+        } else {
+            System.out.println("Top: " + arr[top]);
+        }
+    }
+
+    // Display elements from top to bottom
+    void display() {
+
+        if (top == -1) {
+            System.out.println("Stack Empty");
+            return;
+        }
+
+        for (int i = top; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+
+        System.out.println();
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        // Create stack with capacity 5
+        Stack s = new Stack(5);
+
+        // Insert elements
+        s.push(10);
+        s.push(20);
+        s.push(30);
+
+        // Display stack
+        System.out.print("Stack: ");
+        s.display();
+
+        // View top element
+        s.peek();
+
+        // Remove top element
+        s.pop();
+
+        // Display stack after pop
+        System.out.print("After Pop: ");
+        s.display();
+    }
+}</code></pre>
+<h3>Sample Output</h3>
+<div class="output">Stack: 30 20 10
+Top: 30
+Popped: 30
+After Pop: 20 10</div>
+<h3>Time Complexity</h3>
+<table>
+<tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Push</td><td>O(1)</td></tr>
+<tr><td>Pop</td><td>O(1)</td></tr>
+<tr><td>Peek</td><td>O(1)</td></tr>
+<tr><td>Display</td><td>O(n)</td></tr>
+</table>
+<p><b>Note:</b> Save this program as Main.java if using the public class Main. The Stack class here is a custom class, not Java's built-in Stack class.</p>
+</section>
+
+<section class="intro">
+<h2>Day 2 – Complexity Revision</h2>
+<table>
+<tr><th>Program</th><th>Technique</th><th>Time Complexity</th></tr>
+<tr><td>Bubble Sort</td><td>Adjacent comparisons</td><td>O(n²) worst case</td></tr>
+<tr><td>Maximum Element</td><td>Traversal</td><td>O(n)</td></tr>
+<tr><td>Minimum Element</td><td>Traversal</td><td>O(n)</td></tr>
+<tr><td>Array Sum</td><td>Traversal</td><td>O(n)</td></tr>
+<tr><td>String Palindrome</td><td>Two pointers</td><td>O(n)</td></tr>
+<tr><td>Matrix Addition</td><td>Nested loops</td><td>O(r × c)</td></tr>
+<tr><td>Matrix Multiplication</td><td>Three nested loops</td><td>O(r1 × c1 × c2)</td></tr>
+<tr><td>Stack Operations</td><td>Array-based LIFO</td><td>Push/Pop/Peek O(1); Display O(n)</td></tr>
+</table>
+</section>
+
+<section class="intro">
+<h2>Additional Practice Questions</h2>
+<ol>
+<li>Reverse an array.</li>
+<li>Find the second-largest distinct element.</li>
+<li>Count the frequency of each element.</li>
+<li>Remove duplicate elements.</li>
+<li>Find the missing number in an array.</li>
+<li>Reverse a string.</li>
+<li>Check whether a number is a palindrome.</li>
+<li>Find the sum of digits using recursion.</li>
+<li>Reverse a number using recursion.</li>
+<li>Find the transpose of a matrix.</li>
+<li>Calculate the sum of matrix diagonals.</li>
+<li>Check whether a matrix is an identity matrix.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+MIETW | Java Programming – Day 2 | Learn • Practice • Improve
+</footer>
+
+</body>
+</html>
