@@ -5,43 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Day 05 - Java Collections | Cognizant Placement Preparation</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
     font-family: Arial, sans-serif;
     background: #f4f6fb;
     color: #202938;
     line-height: 1.7;
 }
-
 header {
     background: linear-gradient(135deg, #172554, #2563eb);
     color: white;
     padding: 45px 20px;
     text-align: center;
 }
-
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #dbeafe;
-}
-
-.container {
-    max-width: 1050px;
-    margin: 25px auto;
-    padding: 0 16px;
-}
-
+header h1 { font-size: 32px; margin-bottom: 10px; }
+header p { color: #dbeafe; }
+.container { max-width: 1050px; margin: 25px auto; padding: 0 16px; }
 .card {
     background: white;
     border-radius: 12px;
@@ -49,44 +29,13 @@ header p {
     margin-bottom: 22px;
     box-shadow: 0 3px 15px rgba(0,0,0,0.06);
 }
-
-h2 {
-    color: #1d4ed8;
-    margin-bottom: 15px;
-    font-size: 24px;
-}
-
-h3 {
-    color: #1e40af;
-    margin: 20px 0 10px;
-}
-
-p {
-    margin: 10px 0;
-}
-
-ul, ol {
-    padding-left: 25px;
-    margin: 10px 0;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
-}
-
-th, td {
-    padding: 11px;
-    border: 1px solid #dbe2ea;
-    text-align: left;
-}
-
-th {
-    background: #eff6ff;
-    color: #1e40af;
-}
-
+h2 { color: #1d4ed8; margin-bottom: 15px; font-size: 24px; }
+h3 { color: #1e40af; margin: 20px 0 10px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 25px; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { padding: 11px; border: 1px solid #dbe2ea; text-align: left; }
+th { background: #eff6ff; color: #1e40af; }
 pre {
     background: #111827;
     color: #e5e7eb;
@@ -97,11 +46,7 @@ pre {
     font-size: 13px;
     line-height: 1.6;
 }
-
-code {
-    font-family: Consolas, monospace;
-}
-
+code { font-family: Consolas, monospace; }
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -111,7 +56,6 @@ code {
     font-size: 12px;
     margin: 5px 4px 5px 0;
 }
-
 .output {
     background: #ecfdf5;
     border-left: 4px solid #16a34a;
@@ -119,22 +63,12 @@ code {
     border-radius: 5px;
     margin: 12px 0;
 }
-
 .note {
     background: #fffbeb;
     border-left: 4px solid #f59e0b;
     padding: 12px;
     margin: 12px 0;
 }
-
-.dryrun {
-    background: #f8fafc;
-    border: 1px solid #dbe2ea;
-    padding: 14px;
-    border-radius: 8px;
-    margin: 12px 0;
-}
-
 details {
     background: white;
     border: 1px solid #dbe2ea;
@@ -142,7 +76,6 @@ details {
     margin-bottom: 18px;
     overflow: hidden;
 }
-
 summary {
     cursor: pointer;
     padding: 18px;
@@ -151,32 +84,13 @@ summary {
     font-weight: bold;
     font-size: 17px;
 }
-
-.problem-content {
-    padding: 22px;
-}
-
-button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 9px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin: 5px 0;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
+.problem-content { padding: 22px; }
 nav {
     background: white;
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 20px;
 }
-
 nav a {
     display: inline-block;
     margin: 5px 12px 5px 0;
@@ -184,7 +98,6 @@ nav a {
     text-decoration: none;
     font-weight: bold;
 }
-
 footer {
     background: #172554;
     color: white;
@@ -192,23 +105,11 @@ footer {
     padding: 25px;
     margin-top: 40px;
 }
-
 @media(max-width:600px) {
-    header h1 {
-        font-size: 24px;
-    }
-
-    .card {
-        padding: 16px;
-    }
-
-    table {
-        font-size: 13px;
-    }
-
-    th, td {
-        padding: 7px;
-    }
+    header h1 { font-size: 24px; }
+    .card { padding: 16px; }
+    table { font-size: 13px; }
+    th, td { padding: 7px; }
 }
 </style>
 </head>
@@ -238,7 +139,6 @@ footer {
 <h2>PART 1 - COLLECTIONS FRAMEWORK BASICS</h2>
 
 <h3>1. What is the Java Collections Framework?</h3>
-
 <p>
 A Collection is used to store and manage a group of objects.
 Unlike arrays, many collections can grow and shrink dynamically.
@@ -255,7 +155,6 @@ Unlike arrays, many collections can grow and shrink dynamically.
 </ul>
 
 <h3>2. Types of Collections</h3>
-
 <table>
 <tr><th>Type</th><th>Implementation</th><th>Purpose</th></tr>
 <tr><td>List</td><td>ArrayList</td><td>Duplicates allowed, maintains index order</td></tr>
@@ -272,7 +171,6 @@ Unlike arrays, many collections can grow and shrink dynamically.
 </div>
 
 <h3>3. ArrayList</h3>
-
 <p>ArrayList is a resizable array. It allows duplicate elements.</p>
 
 <pre><code>import java.util.*;
@@ -280,21 +178,28 @@ Unlike arrays, many collections can grow and shrink dynamically.
 public class ArrayListDemo {
     public static void main(String[] args) {
 
+        // Create an ArrayList to store integer values
         ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
 
+        // Add three elements to the list
         list.add(10);
         list.add(20);
         list.add(30);
 
+        // Print the complete list and the element at index 1
         System.out.println(list);
         System.out.println(list.get(1));
 
+        // Replace the element at index 1 with 50
         list.set(1, 50);
 
+        // Display the updated list
         System.out.println(list);
 
+        // Remove the value 10, not an element at an index
         list.remove(Integer.valueOf(10));
 
+        // Print the remaining elements and list size
         System.out.println(list);
         System.out.println(list.size());
     }
@@ -327,49 +232,53 @@ list.remove(Integer.valueOf(1)) removes the value 1.
 </div>
 
 <h3>4. HashSet</h3>
-
 <p>HashSet stores unique elements and does not guarantee insertion order.</p>
 
-<pre><code>HashSet&lt;Integer&gt; set = new HashSet&lt;&gt;();
+<pre><code>// Create a HashSet to store only unique integers
+HashSet&lt;Integer&gt; set = new HashSet&lt;&gt;();
 
+// Add elements; the second 10 is ignored because it is a duplicate
 set.add(10);
 set.add(20);
 set.add(10);
 set.add(30);
 
+// Print the set (its order is not guaranteed)
 System.out.println(set);</code></pre>
 
-<div class="output">
-Output contains: 10, 20, 30
-</div>
+<div class="output">Output contains: 10, 20, 30</div>
 
 <h3>5. LinkedHashSet</h3>
-
 <p>LinkedHashSet removes duplicates and preserves insertion order.</p>
 
-<pre><code>LinkedHashSet&lt;Integer&gt; set =
+<pre><code>// Create a LinkedHashSet to keep unique values in insertion order
+LinkedHashSet&lt;Integer&gt; set =
     new LinkedHashSet&lt;&gt;();
 
+// Add values; duplicate 10 is ignored
 set.add(10);
 set.add(20);
 set.add(10);
 set.add(30);
 
+// Print unique values in the order they were first inserted
 System.out.println(set);</code></pre>
 
 <div class="output">Output: [10, 20, 30]</div>
 
 <h3>6. HashMap</h3>
-
 <p>HashMap stores data as key-value pairs.</p>
 
-<pre><code>HashMap&lt;Integer, String&gt; map =
+<pre><code>// Create a HashMap: Integer keys and String values
+HashMap&lt;Integer, String&gt; map =
     new HashMap&lt;&gt;();
 
+// Store each person's name using an ID as the key
 map.put(101, "Akhil");
 map.put(102, "Ravi");
 map.put(103, "Kiran");
 
+// Get the value for key 102 and check whether key 101 exists
 System.out.println(map.get(102));
 System.out.println(map.containsKey(101));</code></pre>
 
@@ -390,22 +299,25 @@ true
 </table>
 
 <h3>Understanding getOrDefault()</h3>
-
-<pre><code>int count = map.getOrDefault(10, 0);</code></pre>
-
+<pre><code>// Return the value for key 10; if the key is absent, return 0
+int count = map.getOrDefault(10, 0);</code></pre>
 <p>If key 10 exists, its value is returned. Otherwise, 0 is returned.</p>
 
 <h3>7. Stack</h3>
-
 <p>Stack follows LIFO: Last In, First Out.</p>
 
-<pre><code>Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+<pre><code>// Create a stack of integers (Last In, First Out)
+Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
 
+// Push elements onto the top of the stack
 stack.push(10);
 stack.push(20);
 stack.push(30);
 
+// pop() removes and returns the top element (30)
 System.out.println(stack.pop());
+
+// peek() returns the new top element without removing it (20)
 System.out.println(stack.peek());</code></pre>
 
 <div class="output">
@@ -422,33 +334,28 @@ System.out.println(stack.peek());</code></pre>
 </table>
 
 <h3>8. Sorting Collections</h3>
-
-<pre><code>// Ascending
+<pre><code>// Sort integer values from smallest to largest
 Collections.sort(list);
 
-// Descending
+// Sort integer values from largest to smallest
 Collections.sort(list, Collections.reverseOrder());
 
-// Custom object sorting
+// Sort Student objects by marks in descending order
+// Compare b with a so the higher mark comes first
 list.sort((a, b) ->
     Integer.compare(b.marks, a.marks)
 );</code></pre>
-
 </section>
 
 <section class="card" id="problems">
 <h2>PART 2 - 10 COGNIZANT-STYLE SOLVED PROBLEMS</h2>
-<p>
-Each problem includes the question, input, output, logic,
-Java solution and dry run.
-</p>
+<p>Each problem includes the question, input, output, logic, Java solution and dry run.</p>
 </section>
 
 <!-- PROBLEM 1 -->
 <details open>
 <summary>Problem 1 - Remove Duplicates While Preserving Order</summary>
 <div class="problem-content">
-
 <span class="badge">Easy</span>
 <span class="badge">LinkedHashSet</span>
 
@@ -472,7 +379,6 @@ Java solution and dry run.
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class RemoveDuplicates {
@@ -480,21 +386,24 @@ public class RemoveDuplicates {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read how many numbers will be entered
         int n = sc.nextInt();
 
+        // LinkedHashSet stores unique numbers and preserves insertion order
         LinkedHashSet&lt;Integer&gt; set =
             new LinkedHashSet&lt;&gt;();
 
+        // Read each number and add it to the set
         for (int i = 0; i &lt; n; i++) {
             set.add(sc.nextInt());
         }
 
+        // Print the numbers without duplicates
         System.out.println(set);
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <table>
 <tr><th>Step</th><th>Input</th><th>Set</th></tr>
 <tr><td>1</td><td>10</td><td>10</td></tr>
@@ -508,7 +417,6 @@ public class RemoveDuplicates {
 
 <div class="output"><b>Final Output:</b> 10 20 30 40 50</div>
 <p><b>Time Complexity:</b> Average O(n).</p>
-
 </div>
 </details>
 
@@ -516,7 +424,6 @@ public class RemoveDuplicates {
 <details>
 <summary>Problem 2 - Check Whether Two Strings Are Anagrams</summary>
 <div class="problem-content">
-
 <span class="badge">Easy-Medium</span>
 <span class="badge">HashMap</span>
 
@@ -540,7 +447,6 @@ silent</pre>
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class AnagramCheck {
@@ -548,24 +454,30 @@ public class AnagramCheck {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read both strings
         String s1 = sc.nextLine();
         String s2 = sc.nextLine();
 
+        // Anagrams must contain the same number of characters
         if (s1.length() != s2.length()) {
             System.out.println("Not Anagram");
-            return;
+            return; // Stop because the strings cannot be anagrams
         }
 
+        // Store each character and its frequency from the first string
         HashMap&lt;Character, Integer&gt; map =
             new HashMap&lt;&gt;();
 
         for (char ch : s1.toCharArray()) {
+            // Increase the character count by 1
             map.put(ch,
                 map.getOrDefault(ch, 0) + 1);
         }
 
+        // Process every character in the second string
         for (char ch : s2.toCharArray()) {
 
+            // Character is missing or already used up
             if (!map.containsKey(ch) ||
                 map.get(ch) == 0) {
 
@@ -573,17 +485,17 @@ public class AnagramCheck {
                 return;
             }
 
+            // Use one occurrence of this character
             map.put(ch, map.get(ch) - 1);
         }
 
+        // Every character matched successfully
         System.out.println("Anagram");
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>First string: <b>listen</b></p>
-
 <table>
 <tr><th>Character</th><th>Frequency</th></tr>
 <tr><td>l</td><td>1</td></tr>
@@ -595,7 +507,6 @@ public class AnagramCheck {
 </table>
 
 <p>Now process the second string: <b>silent</b>.</p>
-
 <table>
 <tr><th>Character</th><th>Previous Count</th><th>New Count</th></tr>
 <tr><td>s</td><td>1</td><td>0</td></tr>
@@ -608,7 +519,6 @@ public class AnagramCheck {
 
 <div class="output">All characters match. Output: Anagram</div>
 <p><b>Time Complexity:</b> O(n) average.</p>
-
 </div>
 </details>
 
@@ -616,7 +526,6 @@ public class AnagramCheck {
 <details>
 <summary>Problem 3 - Longest Consecutive Sequence</summary>
 <div class="problem-content">
-
 <span class="badge">Medium</span>
 <span class="badge">HashSet</span>
 
@@ -629,7 +538,6 @@ public class AnagramCheck {
 
 <h3>Output</h3>
 <pre>5</pre>
-
 <p>Explanation: 1, 2, 3, 4, 5 is the longest consecutive sequence.</p>
 
 <h3>Logic</h3>
@@ -642,7 +550,6 @@ public class AnagramCheck {
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class LongestConsecutive {
@@ -650,40 +557,46 @@ public class LongestConsecutive {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the number of input elements
         int n = sc.nextInt();
 
+        // Store values in a HashSet for fast lookup and automatic uniqueness
         HashSet&lt;Integer&gt; set = new HashSet&lt;&gt;();
 
         for (int i = 0; i &lt; n; i++) {
             set.add(sc.nextInt());
         }
 
+        // Stores the maximum consecutive sequence length found so far
         int longest = 0;
 
+        // Check each unique number as a possible sequence starting point
         for (int num : set) {
 
+            // A sequence starts here only when the previous number is absent
             if (!set.contains(num - 1)) {
 
-                int current = num;
-                int count = 1;
+                int current = num; // Current number in this sequence
+                int count = 1;     // The starting number counts as 1
 
+                // Keep moving forward while the next number exists
                 while (set.contains(current + 1)) {
                     current++;
                     count++;
                 }
 
+                // Keep the larger of the old and current sequence lengths
                 longest = Math.max(longest, count);
             }
         }
 
+        // Print the length of the longest consecutive sequence
         System.out.println(longest);
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>HashSet contains: 100, 4, 200, 1, 3, 2, 5</p>
-
 <p>Start with 1 because 0 is not present.</p>
 
 <table>
@@ -697,7 +610,6 @@ public class LongestConsecutive {
 
 <div class="output">Longest sequence length = 5</div>
 <p><b>Time Complexity:</b> O(n) average.</p>
-
 </div>
 </details>
 
@@ -705,7 +617,6 @@ public class LongestConsecutive {
 <details>
 <summary>Problem 4 - Balanced Parentheses</summary>
 <div class="problem-content">
-
 <span class="badge">Medium</span>
 <span class="badge">Stack</span>
 
@@ -728,7 +639,6 @@ public class LongestConsecutive {
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class BalancedParentheses {
@@ -736,25 +646,33 @@ public class BalancedParentheses {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the expression containing brackets
         String str = sc.nextLine();
 
+        // Store opening brackets until their matching closing bracket appears
         Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
 
+        // Examine the expression one character at a time
         for (char ch : str.toCharArray()) {
 
+            // Push every opening bracket onto the stack
             if (ch == '(' || ch == '{' || ch == '[') {
                 stack.push(ch);
             }
 
+            // Handle a closing bracket
             else if (ch == ')' || ch == '}' || ch == ']') {
 
+                // A closing bracket cannot match if the stack is empty
                 if (stack.isEmpty()) {
                     System.out.println("Not Balanced");
                     return;
                 }
 
+                // Remove the most recently added opening bracket
                 char top = stack.pop();
 
+                // Check whether the opening and closing brackets match
                 if ((ch == ')' && top != '(') ||
                     (ch == '}' && top != '{') ||
                     (ch == ']' && top != '[')) {
@@ -765,6 +683,7 @@ public class BalancedParentheses {
             }
         }
 
+        // Balanced input must leave no unmatched opening brackets
         if (stack.isEmpty()) {
             System.out.println("Balanced");
         } else {
@@ -774,7 +693,6 @@ public class BalancedParentheses {
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>Input: <b>{[()]}</b></p>
 
 <table>
@@ -788,9 +706,7 @@ public class BalancedParentheses {
 </table>
 
 <div class="output">Stack is empty. Output: Balanced</div>
-
 <p><b>Time Complexity:</b> O(n).</p>
-
 </div>
 </details>
 
@@ -798,7 +714,6 @@ public class BalancedParentheses {
 <details>
 <summary>Problem 5 - Group Words According to Their Length</summary>
 <div class="problem-content">
-
 <span class="badge">Medium</span>
 <span class="badge">HashMap + ArrayList</span>
 
@@ -824,7 +739,6 @@ cat dog apple mango sun ball</pre>
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class GroupWords {
@@ -832,22 +746,28 @@ public class GroupWords {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the number of words
         int n = sc.nextInt();
 
+        // Map each word length to a list of words having that length
         HashMap&lt;Integer, ArrayList&lt;String&gt;&gt; map =
             new HashMap&lt;&gt;();
 
         for (int i = 0; i &lt; n; i++) {
 
+            // Read one word and calculate its character count
             String word = sc.next();
-
             int length = word.length();
 
+            // Create an empty group only if this length is not present
             map.putIfAbsent(length, new ArrayList&lt;&gt;());
 
+            // Add the word to the list for its length
             map.get(length).add(word);
         }
 
+        // Visit each word-length key and print its group
+        // HashMap does not guarantee the order of these groups
         for (int length : map.keySet()) {
 
             System.out.println(
@@ -858,7 +778,6 @@ public class GroupWords {
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <table>
 <tr><th>Word</th><th>Length</th><th>Map Entry</th></tr>
 <tr><td>cat</td><td>3</td><td>3 -> [cat]</td></tr>
@@ -872,9 +791,7 @@ public class GroupWords {
 <div class="note">
 <b>Important:</b> putIfAbsent() creates a new list only when the key is missing. get(length).add(word) inserts the word into that group.
 </div>
-
 <p><b>Time Complexity:</b> O(n) average, excluding the cost of reading all characters.</p>
-
 </div>
 </details>
 
@@ -882,7 +799,6 @@ public class GroupWords {
 <details>
 <summary>Problem 6 - Union of Two Collections</summary>
 <div class="problem-content">
-
 <span class="badge">Easy</span>
 <span class="badge">LinkedHashSet</span>
 
@@ -908,7 +824,6 @@ public class GroupWords {
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class Union {
@@ -916,33 +831,36 @@ public class Union {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the size of the first collection
         int n = sc.nextInt();
 
+        // LinkedHashSet keeps unique values in insertion order
         LinkedHashSet&lt;Integer&gt; set =
             new LinkedHashSet&lt;&gt;();
 
+        // Insert all elements from the first collection
         for (int i = 0; i &lt; n; i++) {
             set.add(sc.nextInt());
         }
 
+        // Read the size of the second collection
         int m = sc.nextInt();
 
+        // Add the second collection; duplicates are automatically ignored
         for (int i = 0; i &lt; m; i++) {
             set.add(sc.nextInt());
         }
 
+        // Print the union of both collections
         System.out.println(set);
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>First collection:</p>
 <pre>10 20 30 40</pre>
-
 <p>Set after first insertion:</p>
 <pre>10 20 30 40</pre>
-
 <p>Second collection:</p>
 <pre>30 40 50 60</pre>
 
@@ -956,7 +874,6 @@ public class Union {
 
 <div class="output">Final result: 10 20 30 40 50 60</div>
 <p><b>Time Complexity:</b> O(n + m) average.</p>
-
 </div>
 </details>
 
@@ -964,7 +881,6 @@ public class Union {
 <details>
 <summary>Problem 7 - Symmetric Difference</summary>
 <div class="problem-content">
-
 <span class="badge">Medium</span>
 <span class="badge">HashSet</span>
 
@@ -990,7 +906,6 @@ public class Union {
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class SymmetricDifference {
@@ -998,40 +913,45 @@ public class SymmetricDifference {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read and store the first collection
         int n = sc.nextInt();
-
         HashSet&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
 
         for (int i = 0; i &lt; n; i++) {
             set1.add(sc.nextInt());
         }
 
+        // Read and store the second collection
         int m = sc.nextInt();
-
         HashSet&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
 
         for (int i = 0; i &lt; m; i++) {
             set2.add(sc.nextInt());
         }
 
+        // Start result with all elements from the first set
         HashSet&lt;Integer&gt; result =
             new HashSet&lt;&gt;(set1);
 
+        // Add all elements from the second set (union)
         result.addAll(set2);
 
+        // Copy the first set to find elements common to both sets
         HashSet&lt;Integer&gt; common =
             new HashSet&lt;&gt;(set1);
 
+        // Keep only elements that are also present in set2
         common.retainAll(set2);
 
+        // Remove common elements; remaining values form symmetric difference
         result.removeAll(common);
 
+        // Print elements present in exactly one of the two sets
         System.out.println(result);
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p><b>Step 1:</b> Copy first collection.</p>
 <pre>result = [10, 20, 30, 40]</pre>
 
@@ -1050,9 +970,7 @@ addAll() - Add all elements.<br>
 retainAll() - Keep common elements.<br>
 removeAll() - Remove matching elements.
 </div>
-
 <p><b>Time Complexity:</b> O(n + m) average.</p>
-
 </div>
 </details>
 
@@ -1060,7 +978,6 @@ removeAll() - Remove matching elements.
 <details>
 <summary>Problem 8 - Check Whether One Collection Is a Subset of Another</summary>
 <div class="problem-content">
-
 <span class="badge">Easy</span>
 <span class="badge">HashSet</span>
 
@@ -1077,7 +994,6 @@ removeAll() - Remove matching elements.
 <pre>Subset</pre>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class SubsetCheck {
@@ -1085,22 +1001,23 @@ public class SubsetCheck {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the first set, which is the larger/reference set
         int n = sc.nextInt();
-
         HashSet&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
 
         for (int i = 0; i &lt; n; i++) {
             set1.add(sc.nextInt());
         }
 
+        // Read the second set, whose elements must all be checked
         int m = sc.nextInt();
-
         HashSet&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
 
         for (int i = 0; i &lt; m; i++) {
             set2.add(sc.nextInt());
         }
 
+        // containsAll() is true only if set1 contains every element of set2
         if (set1.containsAll(set2)) {
             System.out.println("Subset");
         } else {
@@ -1110,7 +1027,6 @@ public class SubsetCheck {
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>First set:</p>
 <pre>10 20 30 40 50</pre>
 
@@ -1125,12 +1041,9 @@ public class SubsetCheck {
 </table>
 
 <div class="output">All elements exist. Output: Subset</div>
-
 <p>Try second set: 20 30 60. Output: Not Subset.</p>
-
 <p><b>Important method:</b> containsAll()</p>
 <p><b>Time Complexity:</b> O(n + m) average.</p>
-
 </div>
 </details>
 
@@ -1138,7 +1051,6 @@ public class SubsetCheck {
 <details>
 <summary>Problem 9 - Student Record Management Using HashMap</summary>
 <div class="problem-content">
-
 <span class="badge">Easy-Medium</span>
 <span class="badge">HashMap</span>
 
@@ -1165,7 +1077,6 @@ public class SubsetCheck {
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 public class StudentRecords {
@@ -1173,38 +1084,44 @@ public class StudentRecords {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the number of student records
         int n = sc.nextInt();
 
+        // Store roll number as key and marks as value
         HashMap&lt;Integer, Integer&gt; students =
             new HashMap&lt;&gt;();
 
+        // Read each student's roll number and marks
         for (int i = 0; i &lt; n; i++) {
 
             int roll = sc.nextInt();
             int marks = sc.nextInt();
 
+            // Add this student's record to the map
             students.put(roll, marks);
         }
 
+        // Read the roll number to search for
         int searchRoll = sc.nextInt();
 
+        // Check whether the requested roll number exists
         if (students.containsKey(searchRoll)) {
 
+            // Retrieve and print the marks for that roll number
             System.out.println(
                 "Student Marks: " +
                 students.get(searchRoll)
             );
 
         } else {
+            // Print a message when the roll number is not stored
             System.out.println("Student Not Found");
         }
     }
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>Inserted records:</p>
-
 <table>
 <tr><th>Roll Number</th><th>Marks</th></tr>
 <tr><td>101</td><td>85</td></tr>
@@ -1213,14 +1130,11 @@ public class StudentRecords {
 </table>
 
 <p>Search roll number: 102</p>
-
 <pre>students.containsKey(102) = true
 students.get(102) = 90</pre>
 
 <div class="output">Student Marks: 90</div>
-
 <p><b>Time Complexity:</b> O(1) average for searching.</p>
-
 </div>
 </details>
 
@@ -1228,7 +1142,6 @@ students.get(102) = 90</pre>
 <details>
 <summary>Problem 10 - Sort Students by Marks in Descending Order</summary>
 <div class="problem-content">
-
 <span class="badge">Medium</span>
 <span class="badge">Comparator</span>
 
@@ -1258,14 +1171,14 @@ Kiran 75</pre>
 </ol>
 
 <h3>Java Solution</h3>
-
 <pre><code>import java.util.*;
 
 class Student {
 
-    String name;
-    int marks;
+    String name; // Stores the student's name
+    int marks;   // Stores the student's marks
 
+    // Constructor initializes the name and marks of a student
     Student(String name, int marks) {
         this.name = name;
         this.marks = marks;
@@ -1277,23 +1190,30 @@ public class StudentSorting {
 
         Scanner sc = new Scanner(System.in);
 
+        // Read the number of students
         int n = sc.nextInt();
 
+        // Create an ArrayList to store Student objects
         ArrayList&lt;Student&gt; list =
             new ArrayList&lt;&gt;();
 
+        // Read each student's name and marks
         for (int i = 0; i &lt; n; i++) {
 
             String name = sc.next();
             int marks = sc.nextInt();
 
+            // Create a Student object and add it to the list
             list.add(new Student(name, marks));
         }
 
+        // Sort students by marks from highest to lowest
+        // Integer.compare avoids possible integer overflow from subtraction
         list.sort((a, b) ->
             Integer.compare(b.marks, a.marks)
         );
 
+        // Print the students in sorted order
         for (Student s : list) {
 
             System.out.println(
@@ -1304,9 +1224,7 @@ public class StudentSorting {
 }</code></pre>
 
 <h3>Dry Run</h3>
-
 <p>Original records:</p>
-
 <table>
 <tr><th>Student</th><th>Marks</th></tr>
 <tr><td>Akhil</td><td>85</td></tr>
@@ -1317,7 +1235,6 @@ public class StudentSorting {
 
 <p>Comparator:</p>
 <pre>Integer.compare(b.marks, a.marks)</pre>
-
 <p>This sorts marks in descending order.</p>
 
 <table>
@@ -1334,9 +1251,7 @@ Arun 90<br>
 Akhil 85<br>
 Kiran 75
 </div>
-
 <p><b>Time Complexity:</b> O(n log n).</p>
-
 </div>
 </details>
 
@@ -1344,7 +1259,6 @@ Kiran 75
 <h2>PART 3 - QUICK REVISION</h2>
 
 <h3>Which collection should you use?</h3>
-
 <table>
 <tr><th>Requirement</th><th>Collection</th></tr>
 <tr><td>Duplicates allowed</td><td>ArrayList</td></tr>
@@ -1357,41 +1271,39 @@ Kiran 75
 </table>
 
 <h3>Important methods</h3>
-
-<pre><code>// ArrayList
+<pre><code>// ArrayList: add, access, update and get the size
 list.add(10);
 list.get(0);
 list.set(0, 20);
 list.size();
 
-// HashSet
+// HashSet: add, search and remove unique values
 set.add(10);
 set.contains(10);
 set.remove(10);
 
-// HashMap
+// HashMap: store and retrieve key-value pairs
 map.put(101, 90);
 map.get(101);
 map.getOrDefault(101, 0);
 map.containsKey(101);
 
-// Stack
+// Stack: push, remove the top item and view the top item
 stack.push(10);
 stack.pop();
 stack.peek();
 
-// Set operations
+// Set operations: union, intersection, difference and subset check
 set1.addAll(set2);
 set1.retainAll(set2);
 set1.removeAll(set2);
 set1.containsAll(set2);
 
-// Sorting
+// Sorting: ascending order and then descending order
 Collections.sort(list);
 Collections.sort(list, Collections.reverseOrder());</code></pre>
 
 <h3>Problem-wise Revision</h3>
-
 <table>
 <tr><th>No.</th><th>Problem</th><th>Concept</th></tr>
 <tr><td>1</td><td>Remove duplicates</td><td>LinkedHashSet</td></tr>
@@ -1411,7 +1323,6 @@ Collections.sort(list, Collections.reverseOrder());</code></pre>
 <h2>PART 4 - HOMEWORK</h2>
 
 <p>Complete these programs independently:</p>
-
 <ol>
 <li>Store employee IDs and salaries using HashMap and search for an employee.</li>
 <li>Group products according to category using HashMap and ArrayList.</li>
@@ -1424,7 +1335,6 @@ Collections.sort(list, Collections.reverseOrder());</code></pre>
 <b>Teaching strategy:</b>
 First explain what problem a collection solves. Demonstrate the basic methods, dry-run the logic on the board, and then execute the program. Students should understand why they are using a particular collection instead of memorising syntax.
 </div>
-
 </section>
 
 </div>
