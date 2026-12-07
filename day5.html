@@ -1,0 +1,1439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 05 - Java Collections | Cognizant Placement Preparation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202938;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+h3 {
+    color: #1e40af;
+    margin: 20px 0 10px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    padding: 11px;
+    border: 1px solid #dbe2ea;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    margin: 5px 4px 5px 0;
+}
+
+.output {
+    background: #ecfdf5;
+    border-left: 4px solid #16a34a;
+    padding: 12px;
+    border-radius: 5px;
+    margin: 12px 0;
+}
+
+.note {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.dryrun {
+    background: #f8fafc;
+    border: 1px solid #dbe2ea;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+details {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+summary {
+    cursor: pointer;
+    padding: 18px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.problem-content {
+    padding: 22px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    display: inline-block;
+    margin: 5px 12px 5px 0;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DAY 05 - JAVA COLLECTIONS FRAMEWORK</h1>
+    <p>Cognizant Placement Preparation</p>
+    <p>Basics + 10 Solved Coding Problems + Dry Runs</p>
+    <br>
+    <span class="badge">Beginner to Intermediate</span>
+    <span class="badge">10 Problems</span>
+</header>
+
+<div class="container">
+
+<nav>
+    <strong>Quick Navigation:</strong><br>
+    <a href="#basics">Collections Basics</a>
+    <a href="#problems">10 Problems</a>
+    <a href="#revision">Revision</a>
+    <a href="#homework">Homework</a>
+</nav>
+
+<section class="card" id="basics">
+<h2>PART 1 - COLLECTIONS FRAMEWORK BASICS</h2>
+
+<h3>1. What is the Java Collections Framework?</h3>
+
+<p>
+A Collection is used to store and manage a group of objects.
+Unlike arrays, many collections can grow and shrink dynamically.
+</p>
+
+<p><b>Advantages:</b></p>
+<ul>
+<li>Dynamic storage</li>
+<li>Easy insertion and deletion</li>
+<li>Searching elements</li>
+<li>Sorting elements</li>
+<li>Removing duplicates</li>
+<li>Storing key-value pairs</li>
+</ul>
+
+<h3>2. Types of Collections</h3>
+
+<table>
+<tr><th>Type</th><th>Implementation</th><th>Purpose</th></tr>
+<tr><td>List</td><td>ArrayList</td><td>Duplicates allowed, maintains index order</td></tr>
+<tr><td>List</td><td>LinkedList</td><td>List implementation</td></tr>
+<tr><td>Set</td><td>HashSet</td><td>Unique elements, no guaranteed order</td></tr>
+<tr><td>Set</td><td>LinkedHashSet</td><td>Unique elements, insertion order</td></tr>
+<tr><td>Map</td><td>HashMap</td><td>Key-value pairs</td></tr>
+<tr><td>Map</td><td>LinkedHashMap</td><td>Key-value pairs, insertion order</td></tr>
+<tr><td>Stack</td><td>Stack</td><td>Last In, First Out</td></tr>
+</table>
+
+<div class="note">
+<b>Important:</b> Map is part of the Java Collections Framework, but it does not extend the Collection interface.
+</div>
+
+<h3>3. ArrayList</h3>
+
+<p>ArrayList is a resizable array. It allows duplicate elements.</p>
+
+<pre><code>import java.util.*;
+
+public class ArrayListDemo {
+    public static void main(String[] args) {
+
+        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        System.out.println(list);
+        System.out.println(list.get(1));
+
+        list.set(1, 50);
+
+        System.out.println(list);
+
+        list.remove(Integer.valueOf(10));
+
+        System.out.println(list);
+        System.out.println(list.size());
+    }
+}</code></pre>
+
+<div class="output">
+<b>Output:</b>
+<pre>[10, 20, 30]
+20
+[10, 50, 30]
+[50, 30]
+2</pre>
+</div>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>add()</td><td>Add element</td></tr>
+<tr><td>get()</td><td>Access element</td></tr>
+<tr><td>set()</td><td>Update element</td></tr>
+<tr><td>remove()</td><td>Remove element</td></tr>
+<tr><td>size()</td><td>Number of elements</td></tr>
+<tr><td>contains()</td><td>Search element</td></tr>
+<tr><td>isEmpty()</td><td>Check whether empty</td></tr>
+<tr><td>clear()</td><td>Remove all elements</td></tr>
+</table>
+
+<div class="note">
+<b>Remember:</b> list.remove(1) removes the element at index 1.
+list.remove(Integer.valueOf(1)) removes the value 1.
+</div>
+
+<h3>4. HashSet</h3>
+
+<p>HashSet stores unique elements and does not guarantee insertion order.</p>
+
+<pre><code>HashSet&lt;Integer&gt; set = new HashSet&lt;&gt;();
+
+set.add(10);
+set.add(20);
+set.add(10);
+set.add(30);
+
+System.out.println(set);</code></pre>
+
+<div class="output">
+Output contains: 10, 20, 30
+</div>
+
+<h3>5. LinkedHashSet</h3>
+
+<p>LinkedHashSet removes duplicates and preserves insertion order.</p>
+
+<pre><code>LinkedHashSet&lt;Integer&gt; set =
+    new LinkedHashSet&lt;&gt;();
+
+set.add(10);
+set.add(20);
+set.add(10);
+set.add(30);
+
+System.out.println(set);</code></pre>
+
+<div class="output">Output: [10, 20, 30]</div>
+
+<h3>6. HashMap</h3>
+
+<p>HashMap stores data as key-value pairs.</p>
+
+<pre><code>HashMap&lt;Integer, String&gt; map =
+    new HashMap&lt;&gt;();
+
+map.put(101, "Akhil");
+map.put(102, "Ravi");
+map.put(103, "Kiran");
+
+System.out.println(map.get(102));
+System.out.println(map.containsKey(101));</code></pre>
+
+<div class="output">
+Ravi<br>
+true
+</div>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>put()</td><td>Insert or update</td></tr>
+<tr><td>get()</td><td>Retrieve value</td></tr>
+<tr><td>getOrDefault()</td><td>Return value or default</td></tr>
+<tr><td>containsKey()</td><td>Check key</td></tr>
+<tr><td>remove()</td><td>Delete entry</td></tr>
+<tr><td>keySet()</td><td>Get all keys</td></tr>
+<tr><td>values()</td><td>Get all values</td></tr>
+</table>
+
+<h3>Understanding getOrDefault()</h3>
+
+<pre><code>int count = map.getOrDefault(10, 0);</code></pre>
+
+<p>If key 10 exists, its value is returned. Otherwise, 0 is returned.</p>
+
+<h3>7. Stack</h3>
+
+<p>Stack follows LIFO: Last In, First Out.</p>
+
+<pre><code>Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();
+
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+System.out.println(stack.pop());
+System.out.println(stack.peek());</code></pre>
+
+<div class="output">
+30<br>
+20
+</div>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>push()</td><td>Insert element</td></tr>
+<tr><td>pop()</td><td>Remove top element</td></tr>
+<tr><td>peek()</td><td>View top element</td></tr>
+<tr><td>isEmpty()</td><td>Check whether empty</td></tr>
+</table>
+
+<h3>8. Sorting Collections</h3>
+
+<pre><code>// Ascending
+Collections.sort(list);
+
+// Descending
+Collections.sort(list, Collections.reverseOrder());
+
+// Custom object sorting
+list.sort((a, b) ->
+    Integer.compare(b.marks, a.marks)
+);</code></pre>
+
+</section>
+
+<section class="card" id="problems">
+<h2>PART 2 - 10 COGNIZANT-STYLE SOLVED PROBLEMS</h2>
+<p>
+Each problem includes the question, input, output, logic,
+Java solution and dry run.
+</p>
+</section>
+
+<!-- PROBLEM 1 -->
+<details open>
+<summary>Problem 1 - Remove Duplicates While Preserving Order</summary>
+<div class="problem-content">
+
+<span class="badge">Easy</span>
+<span class="badge">LinkedHashSet</span>
+
+<h3>Question</h3>
+<p>Remove duplicate elements without changing their original insertion order.</p>
+
+<h3>Input</h3>
+<pre>7
+10 20 10 30 20 40 50</pre>
+
+<h3>Output</h3>
+<pre>10 20 30 40 50</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Read the elements.</li>
+<li>Create a LinkedHashSet.</li>
+<li>Insert all elements.</li>
+<li>Duplicates are automatically ignored.</li>
+<li>Print the result.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        LinkedHashSet&lt;Integer&gt; set =
+            new LinkedHashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            set.add(sc.nextInt());
+        }
+
+        System.out.println(set);
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<table>
+<tr><th>Step</th><th>Input</th><th>Set</th></tr>
+<tr><td>1</td><td>10</td><td>10</td></tr>
+<tr><td>2</td><td>20</td><td>10, 20</td></tr>
+<tr><td>3</td><td>10</td><td>10, 20</td></tr>
+<tr><td>4</td><td>30</td><td>10, 20, 30</td></tr>
+<tr><td>5</td><td>20</td><td>10, 20, 30</td></tr>
+<tr><td>6</td><td>40</td><td>10, 20, 30, 40</td></tr>
+<tr><td>7</td><td>50</td><td>10, 20, 30, 40, 50</td></tr>
+</table>
+
+<div class="output"><b>Final Output:</b> 10 20 30 40 50</div>
+<p><b>Time Complexity:</b> Average O(n).</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 2 -->
+<details>
+<summary>Problem 2 - Check Whether Two Strings Are Anagrams</summary>
+<div class="problem-content">
+
+<span class="badge">Easy-Medium</span>
+<span class="badge">HashMap</span>
+
+<h3>Question</h3>
+<p>Check whether two strings contain the same characters with the same frequencies.</p>
+
+<h3>Input</h3>
+<pre>listen
+silent</pre>
+
+<h3>Output</h3>
+<pre>Anagram</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Read two strings.</li>
+<li>Check their lengths.</li>
+<li>Count characters in the first string.</li>
+<li>Decrease the count for characters in the second string.</li>
+<li>If any required character is missing, they are not anagrams.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class AnagramCheck {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String s1 = sc.nextLine();
+        String s2 = sc.nextLine();
+
+        if (s1.length() != s2.length()) {
+            System.out.println("Not Anagram");
+            return;
+        }
+
+        HashMap&lt;Character, Integer&gt; map =
+            new HashMap&lt;&gt;();
+
+        for (char ch : s1.toCharArray()) {
+            map.put(ch,
+                map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (char ch : s2.toCharArray()) {
+
+            if (!map.containsKey(ch) ||
+                map.get(ch) == 0) {
+
+                System.out.println("Not Anagram");
+                return;
+            }
+
+            map.put(ch, map.get(ch) - 1);
+        }
+
+        System.out.println("Anagram");
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>First string: <b>listen</b></p>
+
+<table>
+<tr><th>Character</th><th>Frequency</th></tr>
+<tr><td>l</td><td>1</td></tr>
+<tr><td>i</td><td>1</td></tr>
+<tr><td>s</td><td>1</td></tr>
+<tr><td>t</td><td>1</td></tr>
+<tr><td>e</td><td>1</td></tr>
+<tr><td>n</td><td>1</td></tr>
+</table>
+
+<p>Now process the second string: <b>silent</b>.</p>
+
+<table>
+<tr><th>Character</th><th>Previous Count</th><th>New Count</th></tr>
+<tr><td>s</td><td>1</td><td>0</td></tr>
+<tr><td>i</td><td>1</td><td>0</td></tr>
+<tr><td>l</td><td>1</td><td>0</td></tr>
+<tr><td>e</td><td>1</td><td>0</td></tr>
+<tr><td>n</td><td>1</td><td>0</td></tr>
+<tr><td>t</td><td>1</td><td>0</td></tr>
+</table>
+
+<div class="output">All characters match. Output: Anagram</div>
+<p><b>Time Complexity:</b> O(n) average.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 3 -->
+<details>
+<summary>Problem 3 - Longest Consecutive Sequence</summary>
+<div class="problem-content">
+
+<span class="badge">Medium</span>
+<span class="badge">HashSet</span>
+
+<h3>Question</h3>
+<p>Find the length of the longest sequence of consecutive numbers in an unsorted array.</p>
+
+<h3>Input</h3>
+<pre>7
+100 4 200 1 3 2 5</pre>
+
+<h3>Output</h3>
+<pre>5</pre>
+
+<p>Explanation: 1, 2, 3, 4, 5 is the longest consecutive sequence.</p>
+
+<h3>Logic</h3>
+<ol>
+<li>Store all elements in a HashSet.</li>
+<li>Check whether the previous number exists.</li>
+<li>If not, start counting from the current number.</li>
+<li>Continue while the next consecutive number exists.</li>
+<li>Update the longest sequence length.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class LongestConsecutive {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        HashSet&lt;Integer&gt; set = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            set.add(sc.nextInt());
+        }
+
+        int longest = 0;
+
+        for (int num : set) {
+
+            if (!set.contains(num - 1)) {
+
+                int current = num;
+                int count = 1;
+
+                while (set.contains(current + 1)) {
+                    current++;
+                    count++;
+                }
+
+                longest = Math.max(longest, count);
+            }
+        }
+
+        System.out.println(longest);
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>HashSet contains: 100, 4, 200, 1, 3, 2, 5</p>
+
+<p>Start with 1 because 0 is not present.</p>
+
+<table>
+<tr><th>Current</th><th>Next Number</th><th>Count</th></tr>
+<tr><td>1</td><td>2 exists</td><td>1</td></tr>
+<tr><td>2</td><td>3 exists</td><td>2</td></tr>
+<tr><td>3</td><td>4 exists</td><td>3</td></tr>
+<tr><td>4</td><td>5 exists</td><td>4</td></tr>
+<tr><td>5</td><td>6 absent</td><td>5</td></tr>
+</table>
+
+<div class="output">Longest sequence length = 5</div>
+<p><b>Time Complexity:</b> O(n) average.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 4 -->
+<details>
+<summary>Problem 4 - Balanced Parentheses</summary>
+<div class="problem-content">
+
+<span class="badge">Medium</span>
+<span class="badge">Stack</span>
+
+<h3>Question</h3>
+<p>Check whether opening and closing brackets are correctly matched.</p>
+
+<h3>Input</h3>
+<pre>{[()]}</pre>
+
+<h3>Output</h3>
+<pre>Balanced</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Push every opening bracket.</li>
+<li>When a closing bracket appears, check the stack.</li>
+<li>Pop the top opening bracket.</li>
+<li>Check whether the pair matches.</li>
+<li>At the end, the stack must be empty.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class BalancedParentheses {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String str = sc.nextLine();
+
+        Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+
+        for (char ch : str.toCharArray()) {
+
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            }
+
+            else if (ch == ')' || ch == '}' || ch == ']') {
+
+                if (stack.isEmpty()) {
+                    System.out.println("Not Balanced");
+                    return;
+                }
+
+                char top = stack.pop();
+
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) {
+
+                    System.out.println("Not Balanced");
+                    return;
+                }
+            }
+        }
+
+        if (stack.isEmpty()) {
+            System.out.println("Balanced");
+        } else {
+            System.out.println("Not Balanced");
+        }
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>Input: <b>{[()]}</b></p>
+
+<table>
+<tr><th>Character</th><th>Operation</th><th>Stack</th></tr>
+<tr><td>{</td><td>Push</td><td>{</td></tr>
+<tr><td>[</td><td>Push</td><td>{ [</td></tr>
+<tr><td>(</td><td>Push</td><td>{ [ (</td></tr>
+<tr><td>)</td><td>Pop (</td><td>{ [</td></tr>
+<tr><td>]</td><td>Pop [</td><td>{</td></tr>
+<tr><td>}</td><td>Pop {</td><td>Empty</td></tr>
+</table>
+
+<div class="output">Stack is empty. Output: Balanced</div>
+
+<p><b>Time Complexity:</b> O(n).</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 5 -->
+<details>
+<summary>Problem 5 - Group Words According to Their Length</summary>
+<div class="problem-content">
+
+<span class="badge">Medium</span>
+<span class="badge">HashMap + ArrayList</span>
+
+<h3>Question</h3>
+<p>Group words having the same number of characters.</p>
+
+<h3>Input</h3>
+<pre>6
+cat dog apple mango sun ball</pre>
+
+<h3>Output</h3>
+<pre>3 -> [cat, dog, sun]
+5 -> [apple, mango]
+4 -> [ball]</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Read each word.</li>
+<li>Find its length.</li>
+<li>Use word length as the HashMap key.</li>
+<li>Store words in an ArrayList for each length.</li>
+<li>Display the groups.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class GroupWords {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        HashMap&lt;Integer, ArrayList&lt;String&gt;&gt; map =
+            new HashMap&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+
+            String word = sc.next();
+
+            int length = word.length();
+
+            map.putIfAbsent(length, new ArrayList&lt;&gt;());
+
+            map.get(length).add(word);
+        }
+
+        for (int length : map.keySet()) {
+
+            System.out.println(
+                length + " -> " + map.get(length)
+            );
+        }
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<table>
+<tr><th>Word</th><th>Length</th><th>Map Entry</th></tr>
+<tr><td>cat</td><td>3</td><td>3 -> [cat]</td></tr>
+<tr><td>dog</td><td>3</td><td>3 -> [cat, dog]</td></tr>
+<tr><td>apple</td><td>5</td><td>5 -> [apple]</td></tr>
+<tr><td>mango</td><td>5</td><td>5 -> [apple, mango]</td></tr>
+<tr><td>sun</td><td>3</td><td>3 -> [cat, dog, sun]</td></tr>
+<tr><td>ball</td><td>4</td><td>4 -> [ball]</td></tr>
+</table>
+
+<div class="note">
+<b>Important:</b> putIfAbsent() creates a new list only when the key is missing. get(length).add(word) inserts the word into that group.
+</div>
+
+<p><b>Time Complexity:</b> O(n) average, excluding the cost of reading all characters.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 6 -->
+<details>
+<summary>Problem 6 - Union of Two Collections</summary>
+<div class="problem-content">
+
+<span class="badge">Easy</span>
+<span class="badge">LinkedHashSet</span>
+
+<h3>Question</h3>
+<p>Combine two collections and display all unique elements.</p>
+
+<h3>Input</h3>
+<pre>4
+10 20 30 40
+4
+30 40 50 60</pre>
+
+<h3>Output</h3>
+<pre>10 20 30 40 50 60</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Create a LinkedHashSet.</li>
+<li>Insert all elements of the first collection.</li>
+<li>Insert all elements of the second collection.</li>
+<li>Duplicates are ignored.</li>
+<li>Display the result.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class Union {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        LinkedHashSet&lt;Integer&gt; set =
+            new LinkedHashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            set.add(sc.nextInt());
+        }
+
+        int m = sc.nextInt();
+
+        for (int i = 0; i &lt; m; i++) {
+            set.add(sc.nextInt());
+        }
+
+        System.out.println(set);
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>First collection:</p>
+<pre>10 20 30 40</pre>
+
+<p>Set after first insertion:</p>
+<pre>10 20 30 40</pre>
+
+<p>Second collection:</p>
+<pre>30 40 50 60</pre>
+
+<table>
+<tr><th>Element</th><th>Operation</th></tr>
+<tr><td>30</td><td>Already exists</td></tr>
+<tr><td>40</td><td>Already exists</td></tr>
+<tr><td>50</td><td>Added</td></tr>
+<tr><td>60</td><td>Added</td></tr>
+</table>
+
+<div class="output">Final result: 10 20 30 40 50 60</div>
+<p><b>Time Complexity:</b> O(n + m) average.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 7 -->
+<details>
+<summary>Problem 7 - Symmetric Difference</summary>
+<div class="problem-content">
+
+<span class="badge">Medium</span>
+<span class="badge">HashSet</span>
+
+<h3>Question</h3>
+<p>Display elements that exist in either collection, but not in both.</p>
+
+<h3>Input</h3>
+<pre>4
+10 20 30 40
+4
+30 40 50 60</pre>
+
+<h3>Output</h3>
+<pre>10 20 50 60</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Store the first collection.</li>
+<li>Store the second collection.</li>
+<li>Combine both collections.</li>
+<li>Find the common elements.</li>
+<li>Remove common elements from the combined collection.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class SymmetricDifference {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        HashSet&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            set1.add(sc.nextInt());
+        }
+
+        int m = sc.nextInt();
+
+        HashSet&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; m; i++) {
+            set2.add(sc.nextInt());
+        }
+
+        HashSet&lt;Integer&gt; result =
+            new HashSet&lt;&gt;(set1);
+
+        result.addAll(set2);
+
+        HashSet&lt;Integer&gt; common =
+            new HashSet&lt;&gt;(set1);
+
+        common.retainAll(set2);
+
+        result.removeAll(common);
+
+        System.out.println(result);
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p><b>Step 1:</b> Copy first collection.</p>
+<pre>result = [10, 20, 30, 40]</pre>
+
+<p><b>Step 2:</b> Add second collection.</p>
+<pre>result = [10, 20, 30, 40, 50, 60]</pre>
+
+<p><b>Step 3:</b> Find common elements.</p>
+<pre>common = [30, 40]</pre>
+
+<p><b>Step 4:</b> Remove common elements.</p>
+<pre>result = [10, 20, 50, 60]</pre>
+
+<div class="note">
+<b>Important methods:</b><br>
+addAll() - Add all elements.<br>
+retainAll() - Keep common elements.<br>
+removeAll() - Remove matching elements.
+</div>
+
+<p><b>Time Complexity:</b> O(n + m) average.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 8 -->
+<details>
+<summary>Problem 8 - Check Whether One Collection Is a Subset of Another</summary>
+<div class="problem-content">
+
+<span class="badge">Easy</span>
+<span class="badge">HashSet</span>
+
+<h3>Question</h3>
+<p>Check whether every element of the second collection exists in the first collection.</p>
+
+<h3>Input</h3>
+<pre>5
+10 20 30 40 50
+3
+20 30 40</pre>
+
+<h3>Output</h3>
+<pre>Subset</pre>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class SubsetCheck {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        HashSet&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            set1.add(sc.nextInt());
+        }
+
+        int m = sc.nextInt();
+
+        HashSet&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
+
+        for (int i = 0; i &lt; m; i++) {
+            set2.add(sc.nextInt());
+        }
+
+        if (set1.containsAll(set2)) {
+            System.out.println("Subset");
+        } else {
+            System.out.println("Not Subset");
+        }
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>First set:</p>
+<pre>10 20 30 40 50</pre>
+
+<p>Second set:</p>
+<pre>20 30 40</pre>
+
+<table>
+<tr><th>Element</th><th>Exists in first set?</th></tr>
+<tr><td>20</td><td>Yes</td></tr>
+<tr><td>30</td><td>Yes</td></tr>
+<tr><td>40</td><td>Yes</td></tr>
+</table>
+
+<div class="output">All elements exist. Output: Subset</div>
+
+<p>Try second set: 20 30 60. Output: Not Subset.</p>
+
+<p><b>Important method:</b> containsAll()</p>
+<p><b>Time Complexity:</b> O(n + m) average.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 9 -->
+<details>
+<summary>Problem 9 - Student Record Management Using HashMap</summary>
+<div class="problem-content">
+
+<span class="badge">Easy-Medium</span>
+<span class="badge">HashMap</span>
+
+<h3>Question</h3>
+<p>Store student roll numbers and marks. Search for a student using the roll number.</p>
+
+<h3>Input</h3>
+<pre>3
+101 85
+102 90
+103 75
+102</pre>
+
+<h3>Output</h3>
+<pre>Student Marks: 90</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Create a HashMap.</li>
+<li>Use roll number as key.</li>
+<li>Use marks as value.</li>
+<li>Read the search roll number.</li>
+<li>Use containsKey() and get() to retrieve marks.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+public class StudentRecords {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        HashMap&lt;Integer, Integer&gt; students =
+            new HashMap&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+
+            int roll = sc.nextInt();
+            int marks = sc.nextInt();
+
+            students.put(roll, marks);
+        }
+
+        int searchRoll = sc.nextInt();
+
+        if (students.containsKey(searchRoll)) {
+
+            System.out.println(
+                "Student Marks: " +
+                students.get(searchRoll)
+            );
+
+        } else {
+            System.out.println("Student Not Found");
+        }
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>Inserted records:</p>
+
+<table>
+<tr><th>Roll Number</th><th>Marks</th></tr>
+<tr><td>101</td><td>85</td></tr>
+<tr><td>102</td><td>90</td></tr>
+<tr><td>103</td><td>75</td></tr>
+</table>
+
+<p>Search roll number: 102</p>
+
+<pre>students.containsKey(102) = true
+students.get(102) = 90</pre>
+
+<div class="output">Student Marks: 90</div>
+
+<p><b>Time Complexity:</b> O(1) average for searching.</p>
+
+</div>
+</details>
+
+<!-- PROBLEM 10 -->
+<details>
+<summary>Problem 10 - Sort Students by Marks in Descending Order</summary>
+<div class="problem-content">
+
+<span class="badge">Medium</span>
+<span class="badge">Comparator</span>
+
+<h3>Question</h3>
+<p>Store student names and marks. Sort students from highest marks to lowest marks.</p>
+
+<h3>Input</h3>
+<pre>4
+Akhil 85
+Ravi 95
+Kiran 75
+Arun 90</pre>
+
+<h3>Output</h3>
+<pre>Ravi 95
+Arun 90
+Akhil 85
+Kiran 75</pre>
+
+<h3>Logic</h3>
+<ol>
+<li>Create a Student class.</li>
+<li>Store name and marks.</li>
+<li>Create an ArrayList of Student objects.</li>
+<li>Insert student records.</li>
+<li>Use Comparator to sort by marks in descending order.</li>
+</ol>
+
+<h3>Java Solution</h3>
+
+<pre><code>import java.util.*;
+
+class Student {
+
+    String name;
+    int marks;
+
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+}
+
+public class StudentSorting {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        ArrayList&lt;Student&gt; list =
+            new ArrayList&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+
+            String name = sc.next();
+            int marks = sc.nextInt();
+
+            list.add(new Student(name, marks));
+        }
+
+        list.sort((a, b) ->
+            Integer.compare(b.marks, a.marks)
+        );
+
+        for (Student s : list) {
+
+            System.out.println(
+                s.name + " " + s.marks
+            );
+        }
+    }
+}</code></pre>
+
+<h3>Dry Run</h3>
+
+<p>Original records:</p>
+
+<table>
+<tr><th>Student</th><th>Marks</th></tr>
+<tr><td>Akhil</td><td>85</td></tr>
+<tr><td>Ravi</td><td>95</td></tr>
+<tr><td>Kiran</td><td>75</td></tr>
+<tr><td>Arun</td><td>90</td></tr>
+</table>
+
+<p>Comparator:</p>
+<pre>Integer.compare(b.marks, a.marks)</pre>
+
+<p>This sorts marks in descending order.</p>
+
+<table>
+<tr><th>Position</th><th>Student</th><th>Marks</th></tr>
+<tr><td>1</td><td>Ravi</td><td>95</td></tr>
+<tr><td>2</td><td>Arun</td><td>90</td></tr>
+<tr><td>3</td><td>Akhil</td><td>85</td></tr>
+<tr><td>4</td><td>Kiran</td><td>75</td></tr>
+</table>
+
+<div class="output">
+Ravi 95<br>
+Arun 90<br>
+Akhil 85<br>
+Kiran 75
+</div>
+
+<p><b>Time Complexity:</b> O(n log n).</p>
+
+</div>
+</details>
+
+<section class="card" id="revision">
+<h2>PART 3 - QUICK REVISION</h2>
+
+<h3>Which collection should you use?</h3>
+
+<table>
+<tr><th>Requirement</th><th>Collection</th></tr>
+<tr><td>Duplicates allowed</td><td>ArrayList</td></tr>
+<tr><td>Unique elements</td><td>HashSet</td></tr>
+<tr><td>Unique elements with insertion order</td><td>LinkedHashSet</td></tr>
+<tr><td>Key-value pairs</td><td>HashMap</td></tr>
+<tr><td>Last In, First Out</td><td>Stack</td></tr>
+<tr><td>Sort integers</td><td>Collections.sort()</td></tr>
+<tr><td>Sort objects</td><td>Comparator</td></tr>
+</table>
+
+<h3>Important methods</h3>
+
+<pre><code>// ArrayList
+list.add(10);
+list.get(0);
+list.set(0, 20);
+list.size();
+
+// HashSet
+set.add(10);
+set.contains(10);
+set.remove(10);
+
+// HashMap
+map.put(101, 90);
+map.get(101);
+map.getOrDefault(101, 0);
+map.containsKey(101);
+
+// Stack
+stack.push(10);
+stack.pop();
+stack.peek();
+
+// Set operations
+set1.addAll(set2);
+set1.retainAll(set2);
+set1.removeAll(set2);
+set1.containsAll(set2);
+
+// Sorting
+Collections.sort(list);
+Collections.sort(list, Collections.reverseOrder());</code></pre>
+
+<h3>Problem-wise Revision</h3>
+
+<table>
+<tr><th>No.</th><th>Problem</th><th>Concept</th></tr>
+<tr><td>1</td><td>Remove duplicates</td><td>LinkedHashSet</td></tr>
+<tr><td>2</td><td>Anagram checking</td><td>HashMap</td></tr>
+<tr><td>3</td><td>Longest consecutive sequence</td><td>HashSet</td></tr>
+<tr><td>4</td><td>Balanced parentheses</td><td>Stack</td></tr>
+<tr><td>5</td><td>Group words by length</td><td>HashMap + ArrayList</td></tr>
+<tr><td>6</td><td>Union</td><td>LinkedHashSet</td></tr>
+<tr><td>7</td><td>Symmetric difference</td><td>HashSet</td></tr>
+<tr><td>8</td><td>Subset checking</td><td>containsAll()</td></tr>
+<tr><td>9</td><td>Student record search</td><td>HashMap</td></tr>
+<tr><td>10</td><td>Student sorting</td><td>Comparator</td></tr>
+</table>
+</section>
+
+<section class="card" id="homework">
+<h2>PART 4 - HOMEWORK</h2>
+
+<p>Complete these programs independently:</p>
+
+<ol>
+<li>Store employee IDs and salaries using HashMap and search for an employee.</li>
+<li>Group products according to category using HashMap and ArrayList.</li>
+<li>Check whether an expression containing brackets is balanced.</li>
+<li>Find the union and symmetric difference of two sets.</li>
+<li>Sort employee objects by salary in descending order.</li>
+</ol>
+
+<div class="note">
+<b>Teaching strategy:</b>
+First explain what problem a collection solves. Demonstrate the basic methods, dry-run the logic on the board, and then execute the program. Students should understand why they are using a particular collection instead of memorising syntax.
+</div>
+
+</section>
+
+</div>
+
+<footer>
+    <h3 style="color:white;">JAVA PROGRAMMING</h3>
+    <p>Java Programming | Placement Preparation | Coding Practice</p>
+    <p>Day 05 - Java Collections Framework</p>
+</footer>
+
+</body>
+</html>
