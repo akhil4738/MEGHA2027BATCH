@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 06 - Java OOP |  Preparation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#202b3c;font:15px/1.7 Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2457c5);color:white;padding:38px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:30px}
+header p{margin:4px;color:#dbeafe}
+.container{max-width:1050px;margin:auto;padding:22px 16px}
+.card{background:white;border:1px solid #dce3ef;border-radius:12px;padding:22px;margin-bottom:20px}
+h2{color:#2457c5;margin-top:0}
+h3{color:#173b83;margin-bottom:7px}
+.tag{display:inline-block;background:#eaf1fc;color:#2457a6;border-radius:20px;padding:3px 10px;margin:3px;font-size:12px}
+pre{background:#111827;color:#e5e7eb;padding:18px;border-radius:9px;overflow-x:auto;font:13px/1.6 Consolas,monospace}
+.output{background:#eff6ff;border-left:4px solid #2563eb;padding:12px 15px;white-space:pre-wrap;font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #dce3ef;padding:9px;text-align:left}
+th{background:#eff6ff}
+.note{background:#fff8e6;border-left:4px solid #e5a000;padding:12px}
+footer{text-align:center;color:#64748b;padding:25px}
+a{color:#2457c5}
+@media(max-width:600px){header h1{font-size:23px}.card{padding:16px}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>DAY 06 – Java OOP Coding</h1>
+<p> Placement Preparation | 10 Complete Programs</p>
+<p>Inheritance • Polymorphism • Abstraction • Interfaces • Constructors • Exceptions</p>
+</header>
+
+<main class="container">
+<div class="card">
+<h2>Day 06 Learning Objectives</h2>
+<ul>
+<li>Implement real-world problems using Java classes and objects.</li>
+<li>Use inheritance and method overriding.</li>
+<li>Understand runtime and compile-time polymorphism through programs.</li>
+<li>Implement abstract classes and interfaces.</li>
+<li>Use constructor overloading and constructor chaining.</li>
+<li>Handle application errors using custom exceptions.</li>
+</ul>
+<div class="note"><b>Important:</b> These are -style OOP practice solutions. Some are based on candidate-reported interview topics; the remaining questions are faculty-designed practice, not guaranteed verbatim previous questions.</div>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="card">
+<h2>Program 1: Travel Booking System</h2>
+<span class="tag">Inheritance</span><span class="tag">Encapsulation</span><span class="tag">Method Overriding</span>
+<h3>Problem Statement</h3>
+<p>Create a Booking parent class and FlightBooking and TrainBooking child classes. Store passenger name, booking ID and fare. Override calculateFare() to calculate different booking charges.</p>
+<h3>Java Program</h3>
+<pre>
+class Booking {
+
+    protected int bookingId;
+    protected String passengerName;
+    protected double baseFare;
+
+    Booking(int bookingId, String passengerName,
+            double baseFare) {
+
+        this.bookingId = bookingId;
+        this.passengerName = passengerName;
+        this.baseFare = baseFare;
+    }
+
+    double calculateFare() {
+        return baseFare;
+    }
+
+    void displayDetails() {
+        System.out.println("Booking ID: " + bookingId);
+        System.out.println("Passenger: " + passengerName);
+        System.out.println("Total Fare: " + calculateFare());
+    }
+}
+
+class FlightBooking extends Booking {
+
+    FlightBooking(int id, String name, double fare) {
+        super(id, name, fare);
+    }
+
+    @Override
+    double calculateFare() {
+        return baseFare + (baseFare * 0.20);
+    }
+}
+
+class TrainBooking extends Booking {
+
+    TrainBooking(int id, String name, double fare) {
+        super(id, name, fare);
+    }
+
+    @Override
+    double calculateFare() {
+        return baseFare + (baseFare * 0.05);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Booking flight =
+            new FlightBooking(101, "Rahul", 5000);
+
+        Booking train =
+            new TrainBooking(102, "Akhil", 2000);
+
+        System.out.println("FLIGHT BOOKING");
+        flight.displayDetails();
+
+        System.out.println("\nTRAIN BOOKING");
+        train.displayDetails();
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">FLIGHT BOOKING
+Booking ID: 101
+Passenger: Rahul
+Total Fare: 6000.0
+
+TRAIN BOOKING
+Booking ID: 102
+Passenger: Akhil
+Total Fare: 2100.0</div>
+<h3>Logic and Dry Run</h3>
+<table>
+<tr><th>Booking</th><th>Base fare</th><th>Extra charge</th><th>Total</th></tr>
+<tr><td>Flight</td><td>5000</td><td>20% = 1000</td><td>6000</td></tr>
+<tr><td>Train</td><td>2000</td><td>5% = 100</td><td>2100</td></tr>
+</table>
+<p><b>Explanation:</b> Both objects use the Booking reference. Java executes the overridden calculateFare() method belonging to the actual child object.</p>
+<p><b>Time:</b> O(1) per booking. <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="card">
+<h2>Program 2: Method Overloading – Calculator</h2>
+<span class="tag">Compile-time Polymorphism</span><span class="tag">Method Overloading</span>
+<h3>Problem Statement</h3>
+<p>Create overloaded calculate() methods to add two integers, three integers, two decimal values and an integer with a decimal value.</p>
+<h3>Java Program</h3>
+<pre>
+class Calculator {
+
+    // Adds two integers
+    int calculate(int a, int b) {
+        return a + b;
+    }
+
+    // Adds three integers
+    int calculate(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    // Adds two decimal values
+    double calculate(double a, double b) {
+        return a + b;
+    }
+
+    // Adds an integer and a decimal value
+    double calculate(int a, double b) {
+        return a + b;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Calculator c = new Calculator();
+
+        System.out.println(c.calculate(10, 20));
+        System.out.println(c.calculate(10, 20, 30));
+        System.out.println(c.calculate(5.5, 4.5));
+        System.out.println(c.calculate(10, 5.5));
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">30
+60
+10.0
+15.5</div>
+<h3>Logic</h3>
+<p>Java selects the method based on the number and data types of arguments. The method name is the same, but the parameter lists are different.</p>
+<table>
+<tr><th>Call</th><th>Selected method</th></tr>
+<tr><td>calculate(10, 20)</td><td>Two integer parameters</td></tr>
+<tr><td>calculate(10, 20, 30)</td><td>Three integer parameters</td></tr>
+<tr><td>calculate(5.5, 4.5)</td><td>Two double parameters</td></tr>
+<tr><td>calculate(10, 5.5)</td><td>Integer and double parameters</td></tr>
+</table>
+<p><b>Time:</b> O(1) per call. <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="card">
+<h2>Program 3: Constructor Inheritance and Chaining</h2>
+<span class="tag">Inheritance</span><span class="tag">super()</span><span class="tag">Constructors</span>
+<h3>Problem Statement</h3>
+<p>Create Parent and Child classes with parameterized constructors. Initialize parent properties using super() and display the constructor execution order.</p>
+<h3>Java Program</h3>
+<pre>
+class Parent {
+
+    Parent(int value) {
+        System.out.println("Parent Constructor");
+        System.out.println("Parent value: " + value);
+    }
+}
+
+class Child extends Parent {
+
+    Child(int value) {
+
+        // Calls the parent constructor first
+        super(value);
+
+        System.out.println("Child Constructor");
+        System.out.println("Child value: " + value);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Child obj = new Child(100);
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">Parent Constructor
+Parent value: 100
+Child Constructor
+Child value: 100</div>
+<h3>Dry Run</h3>
+<ol>
+<li>new Child(100) creates a Child object.</li>
+<li>super(100) calls the Parent constructor.</li>
+<li>The Parent constructor executes first.</li>
+<li>Control returns to the Child constructor.</li>
+<li>The Child constructor executes.</li>
+</ol>
+<div class="note"><b>Interview trap:</b> If the parent has only a parameterized constructor, Java cannot insert an implicit super() call to a nonexistent no-argument constructor. The child must explicitly call a matching parent constructor.</div>
+<p><b>Time:</b> O(1). <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 4 -->
+<div class="card">
+<h2>Program 4: Employee Salary Management</h2>
+<span class="tag">Inheritance</span><span class="tag">Method Overriding</span>
+<h3>Problem Statement</h3>
+<p>Create Employee, Developer and Manager classes. Calculate salary using basic pay, allowances and bonus.</p>
+<h3>Java Program</h3>
+<pre>
+class Employee {
+
+    protected double basicSalary;
+
+    Employee(double basicSalary) {
+        this.basicSalary = basicSalary;
+    }
+
+    double calculateSalary() {
+        return basicSalary;
+    }
+}
+
+class Developer extends Employee {
+
+    Developer(double salary) {
+        super(salary);
+    }
+
+    @Override
+    double calculateSalary() {
+        double allowance = basicSalary * 0.20;
+        return basicSalary + allowance;
+    }
+}
+
+class Manager extends Employee {
+
+    Manager(double salary) {
+        super(salary);
+    }
+
+    @Override
+    double calculateSalary() {
+        double allowance = basicSalary * 0.30;
+        double bonus = 10000;
+        return basicSalary + allowance + bonus;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Employee e1 = new Developer(30000);
+        Employee e2 = new Manager(50000);
+
+        System.out.println("Developer Salary: "
+                + e1.calculateSalary());
+
+        System.out.println("Manager Salary: "
+                + e2.calculateSalary());
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">Developer Salary: 36000.0
+Manager Salary: 75000.0</div>
+<h3>Dry Run</h3>
+<table>
+<tr><th>Employee</th><th>Basic</th><th>Allowance</th><th>Bonus</th><th>Total</th></tr>
+<tr><td>Developer</td><td>30000</td><td>6000</td><td>0</td><td>36000</td></tr>
+<tr><td>Manager</td><td>50000</td><td>15000</td><td>10000</td><td>75000</td></tr>
+</table>
+<p><b>Time:</b> O(1) per calculation. <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 5 -->
+<div class="card">
+<h2>Program 5: Vehicle Rental System</h2>
+<span class="tag">Runtime Polymorphism</span><span class="tag">Method Overriding</span>
+<h3>Problem Statement</h3>
+<p>Create Vehicle, Car, Bike and Bus classes. Calculate rental charges differently for each vehicle type using the number of rental days.</p>
+<h3>Java Program</h3>
+<pre>
+class Vehicle {
+
+    double calculateRent(int days) {
+        return 0;
+    }
+}
+
+class Car extends Vehicle {
+
+    @Override
+    double calculateRent(int days) {
+        return days * 2000;
+    }
+}
+
+class Bike extends Vehicle {
+
+    @Override
+    double calculateRent(int days) {
+        return days * 500;
+    }
+}
+
+class Bus extends Vehicle {
+
+    @Override
+    double calculateRent(int days) {
+        return days * 5000;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Vehicle v;
+
+        v = new Car();
+        System.out.println("Car Rent: "
+                + v.calculateRent(3));
+
+        v = new Bike();
+        System.out.println("Bike Rent: "
+                + v.calculateRent(3));
+
+        v = new Bus();
+        System.out.println("Bus Rent: "
+                + v.calculateRent(3));
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">Car Rent: 6000.0
+Bike Rent: 1500.0
+Bus Rent: 15000.0</div>
+<h3>Dry Run</h3>
+<table>
+<tr><th>Vehicle</th><th>Rate per day</th><th>Days</th><th>Rent</th></tr>
+<tr><td>Car</td><td>2000</td><td>3</td><td>6000</td></tr>
+<tr><td>Bike</td><td>500</td><td>3</td><td>1500</td></tr>
+<tr><td>Bus</td><td>5000</td><td>3</td><td>15000</td></tr>
+</table>
+<p><b>Time:</b> O(1) per calculation. <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 6 -->
+<div class="card">
+<h2>Program 6: Abstract Class – Employee Payroll</h2>
+<span class="tag">Abstraction</span><span class="tag">Method Overriding</span>
+<h3>Problem Statement</h3>
+<p>Create an abstract Employee class with employee details and an abstract calculateSalary() method. Implement PermanentEmployee and ContractEmployee.</p>
+<h3>Java Program</h3>
+<pre>
+abstract class Employee {
+
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    abstract double calculateSalary();
+
+    void displayDetails() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + calculateSalary());
+    }
+}
+
+class PermanentEmployee extends Employee {
+
+    double basicSalary;
+
+    PermanentEmployee(int id, String name, double salary) {
+        super(id, name);
+        this.basicSalary = salary;
+    }
+
+    @Override
+    double calculateSalary() {
+        return basicSalary + (basicSalary * 0.20);
+    }
+}
+
+class ContractEmployee extends Employee {
+
+    int workingDays;
+    double dailyWage;
+
+    ContractEmployee(int id, String name,
+                     int days, double wage) {
+        super(id, name);
+        workingDays = days;
+        dailyWage = wage;
+    }
+
+    @Override
+    double calculateSalary() {
+        return workingDays * dailyWage;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Employee e1 =
+            new PermanentEmployee(101, "Rahul", 30000);
+
+        Employee e2 =
+            new ContractEmployee(102, "Akhil", 20, 1000);
+
+        e1.displayDetails();
+        System.out.println();
+
+        e2.displayDetails();
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">ID: 101
+Name: Rahul
+Salary: 36000.0
+
+ID: 102
+Name: Akhil
+Salary: 20000.0</div>
+<h3>Logic</h3>
+<p>The abstract class defines a common salary method. Each child class supplies its own salary calculation. The common displayDetails() method works for both types.</p>
+<p><b>Time:</b> O(1) per employee. <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 7 -->
+<div class="card">
+<h2>Program 7: Multiple Interface Implementation</h2>
+<span class="tag">Interfaces</span><span class="tag">Multiple Inheritance of Type</span>
+<h3>Problem Statement</h3>
+<p>Create Printable and Showable interfaces. Implement both interfaces in one Employee class.</p>
+<h3>Java Program</h3>
+<pre>
+interface Printable {
+
+    void printDetails();
+}
+
+interface Showable {
+
+    void showStatus();
+}
+
+class Employee implements Printable, Showable {
+
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public void printDetails() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Employee Name: " + name);
+    }
+
+    @Override
+    public void showStatus() {
+        System.out.println("Status: Active");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Employee e = new Employee(101, "Akhil");
+
+        e.printDetails();
+        e.showStatus();
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">Employee ID: 101
+Employee Name: Akhil
+Status: Active</div>
+<h3>Logic</h3>
+<ol>
+<li>Printable declares printDetails().</li>
+<li>Showable declares showStatus().</li>
+<li>Employee implements both interfaces.</li>
+<li>Employee provides implementations for both methods.</li>
+</ol>
+<p><b>Time:</b> O(1). <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 8 -->
+<div class="card">
+<h2>Program 8: Multilevel Inheritance and Overriding</h2>
+<span class="tag">Multilevel Inheritance</span><span class="tag">Runtime Polymorphism</span>
+<h3>Problem Statement</h3>
+<p>Create Person, Employee and Manager classes. Each class overrides displayRole(). Demonstrate inherited methods and overridden method execution.</p>
+<h3>Java Program</h3>
+<pre>
+class Person {
+
+    void displayRole() {
+        System.out.println("I am a Person");
+    }
+
+    void showIdentity() {
+        System.out.println("Common identity details");
+    }
+}
+
+class Employee extends Person {
+
+    @Override
+    void displayRole() {
+        System.out.println("I am an Employee");
+    }
+}
+
+class Manager extends Employee {
+
+    @Override
+    void displayRole() {
+        System.out.println("I am a Manager");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Person p = new Manager();
+
+        p.displayRole();
+        p.showIdentity();
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">I am a Manager
+Common identity details</div>
+<h3>Dry Run</h3>
+<ol>
+<li>Person reference points to a Manager object.</li>
+<li>displayRole() is overridden in Employee and Manager.</li>
+<li>The Manager version executes at runtime.</li>
+<li>showIdentity() is inherited from Person and executes.</li>
+</ol>
+<p><b>Time:</b> O(1). <b>Auxiliary space:</b> O(1).</p>
+</div>
+
+<!-- QUESTION 9 -->
+<div class="card">
+<h2>Program 9: Constructor Overloading – Student Management</h2>
+<span class="tag">Constructors</span><span class="tag">Constructor Overloading</span>
+<h3>Problem Statement</h3>
+<p>Create a Student class with three constructors: ID only, ID and name, and ID, name and marks.</p>
+<h3>Java Program</h3>
+<pre>
+class Student {
+
+    int id;
+    String name;
+    double marks;
+
+    // Constructor 1
+    Student(int id) {
+        this.id = id;
+        this.name = "Not Assigned";
+        this.marks = 0;
+    }
+
+    // Constructor 2
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+        this.marks = 0;
+    }
+
+    // Constructor 3
+    Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Marks: " + marks);
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101);
+
+        Student s2 = new Student(102, "Rahul");
+
+        Student s3 = new Student(103, "Akhil", 85.5);
+
+        s1.display();
+        s2.display();
+        s3.display();
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">ID: 101
+Name: Not Assigned
+Marks: 0.0
+
+ID: 102
+Name: Rahul
+Marks: 0.0
+
+ID: 103
+Name: Akhil
+Marks: 85.5</div>
+<h3>Logic</h3>
+<p>Java chooses the constructor based on the arguments supplied when each object is created. All three constructors initialize the same object fields with different available information.</p>
+<p><b>Time:</b> O(1) per object. <b>Auxiliary space:</b> O(1) per object.</p>
+</div>
+
+<!-- QUESTION 10 -->
+<div class="card">
+<h2>Program 10: Custom Exception – Insufficient Bank Balance</h2>
+<span class="tag">Custom Exception</span><span class="tag">Encapsulation</span><span class="tag">Exception Handling</span>
+<h3>Problem Statement</h3>
+<p>Create a BankAccount class with a private balance. Create InsufficientBalanceException and throw it when withdrawal exceeds the available balance.</p>
+<h3>Java Program</h3>
+<pre>
+class InsufficientBalanceException extends Exception {
+
+    InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+
+    private double balance;
+
+    BankAccount(double balance) {
+        this.balance = balance;
+    }
+
+    void deposit(double amount) {
+
+        if (amount <= 0) {
+            System.out.println("Invalid deposit amount");
+            return;
+        }
+
+        balance += amount;
+        System.out.println("Deposit successful");
+    }
+
+    void withdraw(double amount)
+            throws InsufficientBalanceException {
+
+        if (amount <= 0) {
+            System.out.println("Invalid withdrawal amount");
+            return;
+        }
+
+        if (amount > balance) {
+            throw new InsufficientBalanceException(
+                "Insufficient bank balance"
+            );
+        }
+
+        balance -= amount;
+        System.out.println("Withdrawal successful");
+    }
+
+    double getBalance() {
+        return balance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        BankAccount account = new BankAccount(5000);
+
+        account.deposit(1000);
+
+        try {
+            account.withdraw(2000);
+            account.withdraw(6000);
+        }
+        catch (InsufficientBalanceException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Final Balance: "
+                + account.getBalance());
+    }
+}
+</pre>
+<h3>Output</h3>
+<div class="output">Deposit successful
+Withdrawal successful
+Insufficient bank balance
+Final Balance: 4000.0</div>
+<h3>Dry Run</h3>
+<table>
+<tr><th>Operation</th><th>Balance</th></tr>
+<tr><td>Initial balance</td><td>5000</td></tr>
+<tr><td>Deposit 1000</td><td>6000</td></tr>
+<tr><td>Withdraw 2000</td><td>4000</td></tr>
+<tr><td>Withdraw 6000</td><td>Rejected – insufficient balance</td></tr>
+</table>
+<p><b>Time:</b> O(1) per operation. <b>Auxiliary space:</b> O(1), excluding exception stack-trace overhead.</p>
+</div>
+
+<div class="card">
+<h2>Day 06 – Final Revision Table</h2>
+<table>
+<tr><th>No.</th><th>Program</th><th>Concept</th></tr>
+<tr><td>1</td><td>Travel Booking System</td><td>Inheritance, overriding</td></tr>
+<tr><td>2</td><td>Calculator</td><td>Method overloading</td></tr>
+<tr><td>3</td><td>Constructor chaining</td><td>super()</td></tr>
+<tr><td>4</td><td>Employee Salary Management</td><td>Inheritance, overriding</td></tr>
+<tr><td>5</td><td>Vehicle Rental System</td><td>Runtime polymorphism</td></tr>
+<tr><td>6</td><td>Employee Payroll</td><td>Abstract class</td></tr>
+<tr><td>7</td><td>Multiple Interface Implementation</td><td>Interfaces</td></tr>
+<tr><td>8</td><td>Multilevel Inheritance</td><td>Method overriding</td></tr>
+<tr><td>9</td><td>Student Management</td><td>Constructor overloading</td></tr>
+<tr><td>10</td><td>Bank Account</td><td>Custom exception, encapsulation</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Day 06 – Homework</h2>
+<ol>
+<li>Modify the Travel Booking System to add BusBooking.</li>
+<li>Add multiplication and division to the Calculator using overloading.</li>
+<li>Demonstrate constructor chaining using this() and super().</li>
+<li>Add a Tester class to Employee Salary Management.</li>
+<li>Add an ElectricCar class to Vehicle Rental System.</li>
+<li>Add another employee type to Employee Payroll.</li>
+<li>Create a third interface and implement it in Employee.</li>
+<li>Demonstrate multilevel inheritance using four classes.</li>
+<li>Add email and department fields to Student using another constructor.</li>
+<li>Create a custom exception for invalid deposit amounts.</li>
+</ol>
+</div>
+</main>
+<footer>
+MIETW | Final Year Learning Hub | Java Programming – Day 06
+</footer>
+</body>
+</html>
