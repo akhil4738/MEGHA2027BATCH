@@ -1,16 +1,327 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Day 07 - Java Exception Handling, Multithreading & Date-Time API</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#202b3c;font:15px/1.7 Arial,sans-serif}header{background:linear-gradient(120deg,#142b59,#2457c5);color:white;padding:38px 20px;text-align:center}header h1{margin:0 0 8px;font-size:30px}header p{margin:4px;color:#dbeafe}.container{max-width:1050px;margin:auto;padding:22px 16px}.card{background:white;border:1px solid #dce3ef;border-radius:12px;padding:22px;margin-bottom:20px}h2{color:#2457c5;margin-top:0}h3{color:#173b83;margin-bottom:7px}.tag{display:inline-block;background:#eaf1fc;color:#2457a6;border-radius:20px;padding:3px 10px;margin:3px;font-size:12px}pre{background:#111827;color:#e5e7eb;padding:18px;border-radius:9px;overflow-x:auto;font:13px/1.6 Consolas,monospace;white-space:pre}.output{background:#eff6ff;border-left:4px solid #2563eb;padding:12px 15px;white-space:pre-wrap;font-family:Consolas,monospace}.note{background:#fff8e6;border-left:4px solid #e5a000;padding:12px;margin:12px 0}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #dce3ef;padding:9px;text-align:left}th{background:#eff6ff}footer{text-align:center;color:#64748b;padding:25px}@media(max-width:600px){header h1{font-size:23px}.card{padding:16px}pre{font-size:12px}}
-</style></head><body>
-<header><h1>DAY 07 – Java Coding Practice</h1><p> Skill Cluster 1 | 10 Complete Programs with Solutions</p><p>Exception Handling • Multithreading • Java Date-Time API</p></header>
-<main class="container">
-<div class="card"><h2>Day 07 Learning Objectives</h2><ul><li>Handle runtime and input exceptions using try, catch and finally.</li><li>Use throw, throws and custom exceptions in real-world programs.</li><li>Create threads using Runnable and understand concurrent execution.</li><li>Protect shared data using synchronized methods.</li><li>Work with LocalDate, LocalTime, Period, Duration and DateTimeFormatter.</li></ul><div class="note"><b>Placement note:</b> These are -style practice problems designed around the requested topics. They are not claimed to be verbatim questions from an official previous paper. Save each program separately as <b>Main.java</b> when compiling.</div></div>
 
-<div class="card"><h2>Program 1: Safe Division Calculator</h2><span class="tag">try-catch</span><span class="tag">ArithmeticException</span><span class="tag">InputMismatchException</span><h3>Problem Statement</h3><p>Accept two integers and divide the first by the second. Handle division by zero and invalid non-integer input without abnormal program termination.</p><h3>Java Solution</h3><pre>import java.util.Scanner;
+<style>
+:root {
+    --navy: #102344;
+    --blue: #2457c5;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --surface: #ffffff;
+    --page: #f4f7fb;
+    --green: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.75 Inter, Segoe UI, Arial, sans-serif;
+}
+
+header {
+    background: linear-gradient(125deg, #102344 0%, #173b83 52%, #2563eb 100%);
+    color: #fff;
+    padding: 52px 20px 46px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 9px;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.6px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+header p:last-child {
+    font-size: 13px;
+    letter-spacing: .3px;
+}
+
+.container {
+    width: min(1080px, 100%);
+    margin: auto;
+    padding: 28px 18px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .045);
+}
+
+h2 {
+    color: #173b83;
+    margin: 0 0 17px;
+    font-size: 21px;
+    line-height: 1.35;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+h3 {
+    color: #334155;
+    font-size: 15px;
+    margin: 22px 0 8px;
+}
+
+p {
+    margin: 8px 0 12px;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+li {
+    padding: 2px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #e0e7ff;
+    border-radius: 6px;
+    padding: 4px 10px;
+    margin: 0 5px 6px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+/* Code editor design */
+
+.code-container {
+    margin: 12px 0 20px;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 15px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.code-title {
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #475569;
+    background: #334155;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s, border-color .2s;
+}
+
+.copy-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.copy-btn.copied {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.code-container pre {
+    display: block;
+    margin: 0;
+    padding: 20px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: 13px/1.75 Consolas, Monaco, "Courier New", monospace;
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+.code-container pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.code-container pre::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+/* Sample output */
+
+.output {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 9px;
+    padding: 14px 16px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    font: 13px/1.7 Consolas, monospace;
+}
+
+/* Important notes */
+
+.note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 9px;
+    padding: 14px 16px;
+    color: #78350f;
+    margin: 14px 0;
+}
+
+/* Faculty plan table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--line);
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    background: #102344;
+    color: #cbd5e1;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 650px) {
+    header {
+        padding: 38px 16px;
+    }
+
+    .container {
+        padding: 18px 12px;
+    }
+
+    .card {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .code-container pre {
+        font-size: 12px;
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .code-toolbar {
+        padding: 9px 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DAY 07 – Java Coding Practice</h1>
+    <p>Java Placement Training | 10 Complete Programs with Solutions</p>
+    <p>Exception Handling • Multithreading • Java Date-Time API</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+    <h2>Day 07 Learning Objectives</h2>
+
+    <ul>
+        <li>Handle runtime and input exceptions using try, catch and finally.</li>
+        <li>Use throw, throws and custom exceptions in real-world programs.</li>
+        <li>Create threads using Runnable and understand concurrent execution.</li>
+        <li>Protect shared data using synchronized methods.</li>
+        <li>Work with LocalDate, LocalTime, Period, Duration and DateTimeFormatter.</li>
+    </ul>
+
+    <div class="note">
+        <b>Practice note:</b> These are topic-focused practice problems designed around the learning objectives.
+        Save each program separately as <b>Main.java</b> when compiling.
+    </div>
+</div>
+
+<div class="card">
+    <h2>Program 1: Safe Division Calculator</h2>
+
+    <span class="tag">try-catch</span>
+    <span class="tag">ArithmeticException</span>
+    <span class="tag">InputMismatchException</span>
+
+    <h3>Problem Statement</h3>
+    <p>Accept two integers and divide the first by the second. Handle division by zero and invalid non-integer input without abnormal program termination.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.util.Scanner;
 import java.util.InputMismatchException;
 
 public class Main {
@@ -19,59 +330,123 @@ public class Main {
         try {
             System.out.print("Enter numerator: ");
             int a = sc.nextInt();
+
             System.out.print("Enter denominator: ");
             int b = sc.nextInt();
+
             System.out.println("Result: " + (a / b));
+
         } catch (ArithmeticException e) {
             System.out.println("Cannot divide by zero.");
+
         } catch (InputMismatchException e) {
             System.out.println("Please enter integers only.");
+
         } finally {
             System.out.println("Calculator operation completed.");
             sc.close();
         }
     }
-}</pre><h3>Sample Output</h3><div class="output">Enter numerator: 100
+}</pre>
+
+    <h3>Sample Output</h3>
+    <div class="output">Enter numerator: 100
 Enter denominator: 0
 Cannot divide by zero.
-Calculator operation completed.</div><h3>Logic / Dry Run</h3><ol><li>Read numerator and denominator.</li><li>Java evaluates a / b.</li><li>If b is zero, ArithmeticException is thrown.</li><li>The matching catch block handles it; finally executes in either case.</li></ol><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+Calculator operation completed.</div>
 
-<div class="card"><h2>Program 2: Student Marks Validation</h2><span class="tag">throw</span><span class="tag">IllegalArgumentException</span><h3>Problem Statement</h3><p>Accept marks between 0 and 100. Throw an IllegalArgumentException for an invalid value. Otherwise print the grade: A (90–100), B (75–89), C (60–74), D (0–59).</p><h3>Java Solution</h3><pre>import java.util.Scanner;
+    <h3>Logic / Dry Run</h3>
+    <ol>
+        <li>Read numerator and denominator.</li>
+        <li>Java evaluates a / b.</li>
+        <li>If b is zero, ArithmeticException is thrown.</li>
+        <li>The matching catch block handles it; finally executes in either case.</li>
+    </ol>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 2: Student Marks Validation</h2>
+
+    <span class="tag">throw</span>
+    <span class="tag">IllegalArgumentException</span>
+
+    <h3>Problem Statement</h3>
+    <p>Accept marks between 0 and 100. Throw an IllegalArgumentException for an invalid value. Otherwise print the grade: A (90–100), B (75–89), C (60–74), D (0–59).</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.util.Scanner;
 
 public class Main {
+
     static void displayGrade(int marks) {
+
         if (marks < 0 || marks > 100) {
             throw new IllegalArgumentException(
                 "Marks must be between 0 and 100.");
         }
-        if (marks >= 90) System.out.println("Grade A");
-        else if (marks >= 75) System.out.println("Grade B");
-        else if (marks >= 60) System.out.println("Grade C");
-        else System.out.println("Grade D");
+
+        if (marks >= 90)
+            System.out.println("Grade A");
+        else if (marks >= 75)
+            System.out.println("Grade B");
+        else if (marks >= 60)
+            System.out.println("Grade C");
+        else
+            System.out.println("Grade D");
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         try {
             System.out.print("Enter marks: ");
             int marks = sc.nextInt();
+
             displayGrade(marks);
+
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid marks! " + e.getMessage());
+
         } finally {
             sc.close();
         }
     }
-}</pre><h3>Sample Output</h3><div class="output">Enter marks: 105
-Invalid marks! Marks must be between 0 and 100.</div><h3>Logic / Dry Run</h3><p>For 105, the condition marks &gt; 100 is true. The program throws an exception and control moves to the matching catch block. For 82, it prints Grade B.</p><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+}</pre>
 
-<div class="card"><h2>Program 3: Bank Withdrawal with Custom Exception</h2><span class="tag">Custom Exception</span><span class="tag">throw</span><span class="tag">throws</span><h3>Problem Statement</h3><p>Create a bank account with a balance. If a withdrawal amount is greater than the balance, throw InsufficientBalanceException. Otherwise update and display the balance.</p><h3>Java Solution</h3><pre>class InsufficientBalanceException extends Exception {
+    <h3>Sample Output</h3>
+    <div class="output">Enter marks: 105
+Invalid marks! Marks must be between 0 and 100.</div>
+
+    <h3>Logic / Dry Run</h3>
+    <p>For 105, the condition marks &gt; 100 is true. The program throws an exception and control moves to the matching catch block. For 82, it prints Grade B.</p>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 3: Bank Withdrawal with Custom Exception</h2>
+
+    <span class="tag">Custom Exception</span>
+    <span class="tag">throw</span>
+    <span class="tag">throws</span>
+
+    <h3>Problem Statement</h3>
+    <p>Create a bank account with a balance. If a withdrawal amount is greater than the balance, throw InsufficientBalanceException. Otherwise update and display the balance.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>class InsufficientBalanceException extends Exception {
+
     InsufficientBalanceException(String message) {
         super(message);
     }
 }
 
 class BankAccount {
+
     private double balance;
 
     BankAccount(double balance) {
@@ -80,66 +455,125 @@ class BankAccount {
 
     void withdraw(double amount)
             throws InsufficientBalanceException {
+
         if (amount <= 0) {
             throw new IllegalArgumentException(
                 "Amount must be positive.");
         }
+
         if (amount > balance) {
             throw new InsufficientBalanceException(
                 "Insufficient Balance. Available: " + balance);
         }
+
         balance -= amount;
+
         System.out.println("Withdrawal Successful");
         System.out.println("Remaining Balance: " + balance);
     }
 }
 
 public class Main {
+
     public static void main(String[] args) {
+
         BankAccount account = new BankAccount(5000);
+
         try {
             account.withdraw(7000);
+
         } catch (InsufficientBalanceException e) {
             System.out.println("Transaction Failed!");
             System.out.println(e.getMessage());
         }
     }
-}</pre><h3>Sample Output</h3><div class="output">Transaction Failed!
-Insufficient Balance. Available: 5000.0</div><h3>Logic / Dry Run</h3><p>Balance = 5000 and withdrawal = 7000. Since 7000 &gt; 5000, the custom checked exception is thrown. The balance is not changed.</p><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+}</pre>
 
-<div class="card"><h2>Program 4: Employee Age Eligibility Checker</h2><span class="tag">Custom Checked Exception</span><span class="tag">throws</span><h3>Problem Statement</h3><p>Validate employee age. Accept only ages from 18 through 60. Create InvalidAgeException and handle it in main().</p><h3>Java Solution</h3><pre>import java.util.Scanner;
+    <h3>Sample Output</h3>
+    <div class="output">Transaction Failed!
+Insufficient Balance. Available: 5000.0</div>
+
+    <h3>Logic / Dry Run</h3>
+    <p>Balance = 5000 and withdrawal = 7000. Since 7000 &gt; 5000, the custom checked exception is thrown. The balance is not changed.</p>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 4: Employee Age Eligibility Checker</h2>
+
+    <span class="tag">Custom Checked Exception</span>
+    <span class="tag">throws</span>
+
+    <h3>Problem Statement</h3>
+    <p>Validate employee age. Accept only ages from 18 through 60. Create InvalidAgeException and handle it in main().</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.util.Scanner;
 
 class InvalidAgeException extends Exception {
+
     InvalidAgeException(String message) {
         super(message);
     }
 }
 
 public class Main {
+
     static void validateAge(int age) throws InvalidAgeException {
+
         if (age < 18 || age > 60) {
             throw new InvalidAgeException(
                 "Employee must be between 18 and 60.");
         }
+
         System.out.println("Employee is eligible.");
     }
 
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
+
         try {
             System.out.print("Enter employee age: ");
             int age = sc.nextInt();
+
             validateAge(age);
+
         } catch (InvalidAgeException e) {
             System.out.println("Invalid Age: " + e.getMessage());
+
         } finally {
             sc.close();
         }
     }
-}</pre><h3>Sample Output</h3><div class="output">Enter employee age: 16
-Invalid Age: Employee must be between 18 and 60.</div><h3>Logic / Dry Run</h3><p>The method declares throws InvalidAgeException. For age 16, it throws the exception; main catches and prints the message. For age 25, eligibility is confirmed.</p><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+}</pre>
 
-<div class="card"><h2>Program 5: Print Even and Odd Numbers Using Two Threads</h2><span class="tag">Runnable</span><span class="tag">Thread</span><span class="tag">start()</span><h3>Problem Statement</h3><p>Create two threads using Runnable. One prints even numbers and the other prints odd numbers from 1 to 20. The order of the two threads is not guaranteed.</p><h3>Java Solution</h3><pre>class NumberTask implements Runnable {
+    <h3>Sample Output</h3>
+    <div class="output">Enter employee age: 16
+Invalid Age: Employee must be between 18 and 60.</div>
+
+    <h3>Logic / Dry Run</h3>
+    <p>The method declares throws InvalidAgeException. For age 16, it throws the exception; main catches and prints the message. For age 25, eligibility is confirmed.</p>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 5: Print Even and Odd Numbers Using Two Threads</h2>
+
+    <span class="tag">Runnable</span>
+    <span class="tag">Thread</span>
+    <span class="tag">start()</span>
+
+    <h3>Problem Statement</h3>
+    <p>Create two threads using Runnable. One prints even numbers and the other prints odd numbers from 1 to 20. The order of the two threads is not guaranteed.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>class NumberTask implements Runnable {
+
     private int start;
 
     NumberTask(int start) {
@@ -147,37 +581,75 @@ Invalid Age: Employee must be between 18 and 60.</div><h3>Logic / Dry Run</h3><p
     }
 
     public void run() {
+
         String type = (start == 1) ? "Odd" : "Even";
+
         System.out.print(type + " Thread: ");
+
         for (int i = start; i <= 20; i += 2) {
             System.out.print(i + " ");
         }
+
         System.out.println();
     }
 }
 
 public class Main {
+
     public static void main(String[] args) {
+
         Thread odd = new Thread(new NumberTask(1));
         Thread even = new Thread(new NumberTask(2));
+
         odd.start();
         even.start();
     }
-}</pre><h3>Sample Output (one possible order)</h3><div class="output">Odd Thread: 1 3 5 7 9 11 13 15 17 19
-Even Thread: 2 4 6 8 10 12 14 16 18 20</div><div class="note"><b>Important:</b> Output order can change on another run. start() creates a new execution thread; calling run() directly does not.</div><h3>Logic</h3><p>Both Thread objects receive different Runnable tasks. The odd task starts at 1 and increments by 2; the even task starts at 2 and increments by 2.</p><p><b>Complexity:</b> Total time O(n), where n = 20; auxiliary space O(1) excluding thread runtime resources.</p></div>
+}</pre>
 
-<div class="card"><h2>Program 6: Movie Ticket Booking Using Synchronization</h2><span class="tag">synchronized</span><span class="tag">Shared Resource</span><h3>Problem Statement</h3><p>A theatre has 10 seats. Two customers attempt to book 7 seats each. Use synchronization so the available seat count never becomes negative.</p><h3>Java Solution</h3><pre>class Theatre {
+    <h3>Sample Output (one possible order)</h3>
+    <div class="output">Odd Thread: 1 3 5 7 9 11 13 15 17 19
+Even Thread: 2 4 6 8 10 12 14 16 18 20</div>
+
+    <div class="note">
+        <b>Important:</b> Output order can change on another run. start() creates a new execution thread; calling run() directly does not.
+    </div>
+
+    <h3>Logic</h3>
+    <p>Both Thread objects receive different Runnable tasks. The odd task starts at 1 and increments by 2; the even task starts at 2 and increments by 2.</p>
+
+    <p><b>Complexity:</b> Total time O(n), where n = 20; auxiliary space O(1) excluding thread runtime resources.</p>
+</div>
+
+<div class="card">
+    <h2>Program 6: Movie Ticket Booking Using Synchronization</h2>
+
+    <span class="tag">synchronized</span>
+    <span class="tag">Shared Resource</span>
+
+    <h3>Problem Statement</h3>
+    <p>A theatre has 10 seats. Two customers attempt to book 7 seats each. Use synchronization so the available seat count never becomes negative.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>class Theatre {
+
     private int seats = 10;
 
     synchronized void bookSeats(int requested) {
+
         String customer = Thread.currentThread().getName();
+
         if (requested <= seats) {
+
             System.out.println(customer + " booked "
-                    + requested + " seats.");
+                + requested + " seats.");
+
             seats -= requested;
+
         } else {
+
             System.out.println(customer + ": Only "
-                    + seats + " seats available.");
+                + seats + " seats available.");
         }
     }
 
@@ -187,40 +659,77 @@ Even Thread: 2 4 6 8 10 12 14 16 18 20</div><div class="note"><b>Important:</b> 
 }
 
 public class Main {
+
     public static void main(String[] args)
             throws InterruptedException {
+
         Theatre theatre = new Theatre();
+
         Thread t1 = new Thread(
             () -> theatre.bookSeats(7), "Customer 1");
+
         Thread t2 = new Thread(
             () -> theatre.bookSeats(7), "Customer 2");
 
         t1.start();
         t2.start();
+
         t1.join();
         t2.join();
 
         System.out.println("Remaining Seats: "
-                + theatre.getAvailableSeats());
+            + theatre.getAvailableSeats());
     }
-}</pre><h3>Sample Output (one possible order)</h3><div class="output">Customer 1 booked 7 seats.
-Customer 2: Only 3 seats available.
-Remaining Seats: 3</div><h3>Logic / Dry Run</h3><ol><li>Initially seats = 10.</li><li>The first thread enters the synchronized method and books 7.</li><li>Seats become 3.</li><li>The second thread enters after the lock is released; 7 seats are unavailable, so booking is rejected.</li></ol><p><b>Complexity:</b> O(1) per booking attempt; auxiliary space O(1), excluding thread resources.</p></div>
+}</pre>
 
-<div class="card"><h2>Program 7: Bank Transactions Using Multiple Threads</h2><span class="tag">Multithreading</span><span class="tag">Synchronization</span><h3>Problem Statement</h3><p>Start with a balance of 10000. Run three threads: deposit 2000, withdraw 3000 and deposit 1000. Synchronize account operations to prevent inconsistent updates.</p><h3>Java Solution</h3><pre>class BankAccount {
+    <h3>Sample Output (one possible order)</h3>
+    <div class="output">Customer 1 booked 7 seats.
+Customer 2: Only 3 seats available.
+Remaining Seats: 3</div>
+
+    <h3>Logic / Dry Run</h3>
+    <ol>
+        <li>Initially seats = 10.</li>
+        <li>The first thread enters the synchronized method and books 7.</li>
+        <li>Seats become 3.</li>
+        <li>The second thread enters after the lock is released; 7 seats are unavailable, so booking is rejected.</li>
+    </ol>
+
+    <p><b>Complexity:</b> O(1) per booking attempt; auxiliary space O(1), excluding thread resources.</p>
+</div>
+
+<div class="card">
+    <h2>Program 7: Bank Transactions Using Multiple Threads</h2>
+
+    <span class="tag">Multithreading</span>
+    <span class="tag">Synchronization</span>
+
+    <h3>Problem Statement</h3>
+    <p>Start with a balance of 10000. Run three threads: deposit 2000, withdraw 3000 and deposit 1000. Synchronize account operations to prevent inconsistent updates.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>class BankAccount {
+
     private int balance = 10000;
 
     synchronized void deposit(int amount) {
+
         balance += amount;
+
         System.out.println("Deposited: " + amount
-                + " | Balance: " + balance);
+            + " | Balance: " + balance);
     }
 
     synchronized void withdraw(int amount) {
+
         if (amount <= balance) {
+
             balance -= amount;
+
             System.out.println("Withdrawn: " + amount
-                    + " | Balance: " + balance);
+                + " | Balance: " + balance);
+
         } else {
             System.out.println("Insufficient balance");
         }
@@ -232,8 +741,10 @@ Remaining Seats: 3</div><h3>Logic / Dry Run</h3><ol><li>Initially seats = 10.</l
 }
 
 public class Main {
+
     public static void main(String[] args)
             throws InterruptedException {
+
         BankAccount account = new BankAccount();
 
         Thread t1 = new Thread(() -> account.deposit(2000));
@@ -249,108 +760,383 @@ public class Main {
         t3.join();
 
         System.out.println("Final Account Balance: "
-                + account.getBalance());
+            + account.getBalance());
     }
-}</pre><h3>Expected Final Result</h3><div class="output">Initial Balance: 10000
+}</pre>
+
+    <h3>Expected Final Result</h3>
+    <div class="output">Initial Balance: 10000
 Total Deposits: 3000
 Total Withdrawals: 3000
-Final Account Balance: 10000</div><h3>Logic / Dry Run</h3><p>Final balance = 10000 + 2000 - 3000 + 1000 = 10000. The order of transaction messages may vary, but synchronized methods protect each balance update. join() makes main wait for all three threads before printing the final balance.</p><p><b>Complexity:</b> O(1) per transaction; auxiliary space O(1), excluding thread resources.</p></div>
+Final Account Balance: 10000</div>
 
-<div class="card"><h2>Program 8: Calculate Employee Experience</h2><span class="tag">LocalDate</span><span class="tag">Period</span><span class="tag">DateTimeFormatter</span><h3>Problem Statement</h3><p>Read an employee joining date in dd-MM-yyyy format and calculate completed years, months and days of service up to today's date.</p><h3>Java Solution</h3><pre>import java.time.LocalDate;
+    <h3>Logic / Dry Run</h3>
+    <p>Final balance = 10000 + 2000 - 3000 + 1000 = 10000. The order of transaction messages may vary, but synchronized methods protect each balance update. join() makes main wait for all three threads before printing the final balance.</p>
+
+    <p><b>Complexity:</b> O(1) per transaction; auxiliary space O(1), excluding thread resources.</p>
+</div>
+
+<div class="card">
+    <h2>Program 8: Calculate Employee Experience</h2>
+
+    <span class="tag">LocalDate</span>
+    <span class="tag">Period</span>
+    <span class="tag">DateTimeFormatter</span>
+
+    <h3>Problem Statement</h3>
+    <p>Read an employee joining date in dd-MM-yyyy format and calculate completed years, months and days of service up to today's date.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
+
         DateTimeFormatter format =
             DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
         System.out.print("Joining Date (dd-MM-yyyy): ");
+
         LocalDate joiningDate = LocalDate.parse(
             sc.nextLine(), format);
+
         LocalDate today = LocalDate.now();
 
         if (joiningDate.isAfter(today)) {
-            System.out.println("Joining date cannot be in the future.");
+
+            System.out.println(
+                "Joining date cannot be in the future.");
+
         } else {
-            Period experience = Period.between(joiningDate, today);
+
+            Period experience =
+                Period.between(joiningDate, today);
+
             System.out.println("Experience: "
                 + experience.getYears() + " years, "
                 + experience.getMonths() + " months, "
                 + experience.getDays() + " days");
         }
+
         sc.close();
     }
-}</pre><h3>Sample Input</h3><div class="output">Joining Date (dd-MM-yyyy): 15-06-2020</div><h3>Expected Output</h3><div class="output">Experience: Calculated from 15-06-2020 up to the date the program runs.</div><h3>Logic</h3><p>parse() converts the input string into LocalDate. Period.between(start, end) calculates the calendar difference in years, months and days. The result changes with the actual date on which the program runs.</p><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+}</pre>
 
-<div class="card"><h2>Program 9: Date Difference Calculator</h2><span class="tag">LocalDate</span><span class="tag">ChronoUnit</span><h3>Problem Statement</h3><p>Accept two dates in dd-MM-yyyy format and display the number of days between them. The answer is the absolute difference.</p><h3>Java Solution</h3><pre>import java.time.LocalDate;
+    <h3>Sample Input</h3>
+    <div class="output">Joining Date (dd-MM-yyyy): 15-06-2020</div>
+
+    <h3>Expected Output</h3>
+    <div class="output">Experience: Calculated from 15-06-2020 up to the date the program runs.</div>
+
+    <h3>Logic</h3>
+    <p>parse() converts the input string into LocalDate. Period.between(start, end) calculates the calendar difference in years, months and days. The result changes with the actual date on which the program runs.</p>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 9: Date Difference Calculator</h2>
+
+    <span class="tag">LocalDate</span>
+    <span class="tag">ChronoUnit</span>
+
+    <h3>Problem Statement</h3>
+    <p>Accept two dates in dd-MM-yyyy format and display the number of days between them. The answer is the absolute difference.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
+
         DateTimeFormatter format =
             DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
         System.out.print("First Date: ");
-        LocalDate first = LocalDate.parse(sc.nextLine(), format);
-        System.out.print("Second Date: ");
-        LocalDate second = LocalDate.parse(sc.nextLine(), format);
 
-        long days = Math.abs(ChronoUnit.DAYS.between(first, second));
+        LocalDate first =
+            LocalDate.parse(sc.nextLine(), format);
+
+        System.out.print("Second Date: ");
+
+        LocalDate second =
+            LocalDate.parse(sc.nextLine(), format);
+
+        long days = Math.abs(
+            ChronoUnit.DAYS.between(first, second));
+
         System.out.println("Number of Days: " + days);
+
         sc.close();
     }
-}</pre><h3>Sample Output</h3><div class="output">First Date: 01-01-2026
-Second Date: 15-01-2026
-Number of Days: 14</div><h3>Logic / Dry Run</h3><p>ChronoUnit.DAYS.between(first, second) returns the number of day boundaries between the dates. Math.abs() ensures the result is positive even if the dates are entered in reverse order.</p><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+}</pre>
 
-<div class="card"><h2>Program 10: Online Examination Time Calculator</h2><span class="tag">LocalTime</span><span class="tag">Duration</span><span class="tag">DateTimeFormatter</span><h3>Problem Statement</h3><p>Accept exam start time, duration in minutes and current time. Calculate the end time and remaining minutes. Assume the exam starts and ends on the same day.</p><h3>Java Solution</h3><pre>import java.time.LocalTime;
+    <h3>Sample Output</h3>
+    <div class="output">First Date: 01-01-2026
+Second Date: 15-01-2026
+Number of Days: 14</div>
+
+    <h3>Logic / Dry Run</h3>
+    <p>ChronoUnit.DAYS.between(first, second) returns the number of day boundaries between the dates. Math.abs() ensures the result is positive even if the dates are entered in reverse order.</p>
+
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Program 10: Online Examination Time Calculator</h2>
+
+    <span class="tag">LocalTime</span>
+    <span class="tag">Duration</span>
+    <span class="tag">DateTimeFormatter</span>
+
+    <h3>Problem Statement</h3>
+    <p>Accept exam start time, duration in minutes and current time. Calculate the end time and remaining minutes. Assume the exam starts and ends on the same day.</p>
+
+    <h3>Java Solution</h3>
+
+<pre>import java.time.LocalTime;
 import java.time.Duration;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
+
         DateTimeFormatter format =
             DateTimeFormatter.ofPattern("HH:mm");
 
         System.out.print("Exam Start Time (HH:mm): ");
-        LocalTime start = LocalTime.parse(sc.nextLine(), format);
+
+        LocalTime start =
+            LocalTime.parse(sc.nextLine(), format);
+
         System.out.print("Duration in minutes: ");
+
         long minutes = Long.parseLong(sc.nextLine());
+
         System.out.print("Current Time (HH:mm): ");
-        LocalTime current = LocalTime.parse(sc.nextLine(), format);
+
+        LocalTime current =
+            LocalTime.parse(sc.nextLine(), format);
 
         LocalTime end = start.plusMinutes(minutes);
-        long remaining = Duration.between(current, end).toMinutes();
+
+        long remaining =
+            Duration.between(current, end).toMinutes();
 
         System.out.println("Exam End Time: " + end.format(format));
+
         if (remaining > 0) {
-            System.out.println("Time Remaining: " + remaining + " minutes");
+
+            System.out.println(
+                "Time Remaining: " + remaining + " minutes");
+
         } else if (remaining == 0) {
+
             System.out.println("Exam time is over now.");
+
         } else {
+
             System.out.println("Exam time is over by "
-                    + Math.abs(remaining) + " minutes.");
+                + Math.abs(remaining) + " minutes.");
         }
+
         sc.close();
     }
-}</pre><h3>Sample Output</h3><div class="output">Exam Start Time (HH:mm): 10:30
+}</pre>
+
+    <h3>Sample Output</h3>
+    <div class="output">Exam Start Time (HH:mm): 10:30
 Duration in minutes: 120
 Current Time (HH:mm): 11:15
 Exam End Time: 12:30
-Time Remaining: 75 minutes</div><h3>Logic / Dry Run</h3><ol><li>Start time = 10:30.</li><li>Add 120 minutes to get 12:30.</li><li>Calculate Duration between 11:15 and 12:30.</li><li>The remaining time is 75 minutes.</li></ol><div class="note"><b>Boundary note:</b> This simplified version assumes the exam does not cross midnight. For an overnight exam, use LocalDateTime.</div><p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p></div>
+Time Remaining: 75 minutes</div>
 
-<div class="card"><h2>Important Interview Questions</h2><ol><li>What is the difference between throw and throws?</li><li>What is the difference between checked and unchecked exceptions?</li><li>Why do we use finally?</li><li>Can we have multiple catch blocks?</li><li>What is the difference between start() and run()?</li><li>What is the purpose of join()?</li><li>What is synchronization? Why is it required?</li><li>What is the difference between Runnable and Thread?</li><li>What is the difference between Period and Duration?</li><li>Why is java.time preferred over the old Date API?</li></ol></div>
+    <h3>Logic / Dry Run</h3>
+    <ol>
+        <li>Start time = 10:30.</li>
+        <li>Add 120 minutes to get 12:30.</li>
+        <li>Calculate Duration between 11:15 and 12:30.</li>
+        <li>The remaining time is 75 minutes.</li>
+    </ol>
 
-<div class="card"><h2>Homework – Solve Without Looking at the Solution</h2><ol><li>Build a calculator that handles invalid operators and division by zero.</li><li>Create a custom InvalidPasswordException for password validation.</li><li>Build a login attempt counter that throws an exception after three failed attempts.</li><li>Create two threads to print multiplication tables of 5 and 10.</li><li>Use synchronization to update a shared product stock quantity.</li><li>Use sleep() to print a countdown from 5 to 1.</li><li>Calculate a person's age using Period and LocalDate.</li><li>Find the day of the week for a given date.</li><li>Calculate the number of minutes between two LocalTime values.</li><li>Format the current date as dd-MMM-yyyy and the current time as hh:mm a.</li></ol></div>
+    <div class="note">
+        <b>Boundary note:</b> This simplified version assumes the exam does not cross midnight. For an overnight exam, use LocalDateTime.
+    </div>
 
-<div class="card"><h2>Suggested 2-Hour Faculty Plan</h2><table><tr><th>Duration</th><th>Topic</th><th>Classroom Activity</th></tr><tr><td>0–35 min</td><td>Exception Handling</td><td>Explain and code Programs 1–4</td></tr><tr><td>35–85 min</td><td>Multithreading</td><td>Explain and code Programs 5–7</td></tr><tr><td>85–115 min</td><td>Date-Time API</td><td>Explain and code Programs 8–10</td></tr><tr><td>115–120 min</td><td>Quick Assessment</td><td>Ask students to explain one dry run and one concept difference</td></tr></table><div class="note"><b>Student instruction:</b> Type every program, compile it, test the given sample input, and then test at least two boundary cases. For multithreading, do not assume the thread output order will always be identical.</div></div>
-</main><footer>Java Placement Training |  Skill Cluster 1 | Day 07</footer>
-</body></html>
+    <p><b>Complexity:</b> Time O(1), auxiliary space O(1).</p>
+</div>
+
+<div class="card">
+    <h2>Important Interview Questions</h2>
+
+    <ol>
+        <li>What is the difference between throw and throws?</li>
+        <li>What is the difference between checked and unchecked exceptions?</li>
+        <li>Why do we use finally?</li>
+        <li>Can we have multiple catch blocks?</li>
+        <li>What is the difference between start() and run()?</li>
+        <li>What is the purpose of join()?</li>
+        <li>What is synchronization? Why is it required?</li>
+        <li>What is the difference between Runnable and Thread?</li>
+        <li>What is the difference between Period and Duration?</li>
+        <li>Why is java.time preferred over the old Date API?</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Homework – Solve Without Looking at the Solution</h2>
+
+    <ol>
+        <li>Build a calculator that handles invalid operators and division by zero.</li>
+        <li>Create a custom InvalidPasswordException for password validation.</li>
+        <li>Build a login attempt counter that throws an exception after three failed attempts.</li>
+        <li>Create two threads to print multiplication tables of 5 and 10.</li>
+        <li>Use synchronization to update a shared product stock quantity.</li>
+        <li>Use sleep() to print a countdown from 5 to 1.</li>
+        <li>Calculate a person's age using Period and LocalDate.</li>
+        <li>Find the day of the week for a given date.</li>
+        <li>Calculate the number of minutes between two LocalTime values.</li>
+        <li>Format the current date as dd-MMM-yyyy and the current time as hh:mm a.</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Suggested 2-Hour Faculty Plan</h2>
+
+    <table>
+        <tr>
+            <th>Duration</th>
+            <th>Topic</th>
+            <th>Classroom Activity</th>
+        </tr>
+        <tr>
+            <td>0–35 min</td>
+            <td>Exception Handling</td>
+            <td>Explain and code Programs 1–4</td>
+        </tr>
+        <tr>
+            <td>35–85 min</td>
+            <td>Multithreading</td>
+            <td>Explain and code Programs 5–7</td>
+        </tr>
+        <tr>
+            <td>85–115 min</td>
+            <td>Date-Time API</td>
+            <td>Explain and code Programs 8–10</td>
+        </tr>
+        <tr>
+            <td>115–120 min</td>
+            <td>Quick Assessment</td>
+            <td>Ask students to explain one dry run and one concept difference</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <b>Student instruction:</b> Type every program, compile it, test the given sample input, and then test at least two boundary cases. For multithreading, do not assume the thread output order will always be identical.
+    </div>
+</div>
+
+</main>
+
+<footer>
+    Java Placement Training | Skill Cluster 1 | Day 07
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".card pre").forEach(function (pre) {
+
+        const container = document.createElement("div");
+        container.className = "code-container";
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "code-toolbar";
+
+        const title = document.createElement("span");
+        title.className = "code-title";
+        title.textContent = "Java Source Code";
+
+        const button = document.createElement("button");
+        button.className = "copy-btn";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy Java source code");
+        button.innerHTML = '<span aria-hidden="true">▢</span> Copy Code';
+
+        button.addEventListener("click", async function () {
+
+            const code = pre.textContent;
+
+            try {
+
+                if (navigator.clipboard && window.isSecureContext) {
+
+                    await navigator.clipboard.writeText(code);
+
+                } else {
+
+                    const textarea = document.createElement("textarea");
+                    textarea.value = code;
+                    textarea.setAttribute("readonly", "");
+                    textarea.style.position = "fixed";
+                    textarea.style.opacity = "0";
+
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    const copied = document.execCommand("copy");
+                    textarea.remove();
+
+                    if (!copied) {
+                        throw new Error("Copy command failed");
+                    }
+                }
+
+                button.textContent = "✓ Copied!";
+                button.classList.add("copied");
+
+            } catch (error) {
+
+                button.textContent = "Copy failed";
+            }
+
+            window.setTimeout(function () {
+
+                button.innerHTML = '<span aria-hidden="true">▢</span> Copy Code';
+                button.classList.remove("copied");
+
+            }, 1800);
+        });
+
+        toolbar.appendChild(title);
+        toolbar.appendChild(button);
+
+        pre.parentNode.insertBefore(container, pre);
+        container.appendChild(toolbar);
+        container.appendChild(pre);
+
+    });
+
+});
+</script>
+
+</body>
+</html>
