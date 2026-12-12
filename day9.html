@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 | SQL | Cognizant Cluster 1</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#182238;--muted:#68758c;--line:#dfe6f0;--blue:#315efb;--navy:#111d3b;--green:#087f5b;--code:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101a35,#294fae);color:#fff;padding:34px 22px}.wrap{max-width:1150px;margin:auto;padding:0 18px}
+.tag{display:inline-block;border:1px solid #9db4ff;border-radius:30px;padding:4px 11px;font-size:12px;color:#e5ecff}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:14px 0 8px}header p{margin:0;color:#dbe5ff;max-width:850px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.meta span{background:#ffffff18;border:1px solid #ffffff35;border-radius:8px;padding:5px 10px;font-size:13px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:9px max(14px,calc((100% - 1114px)/2));display:flex;gap:6px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#34435f;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:650}nav a:hover{background:#edf2ff;color:var(--blue)}
+main{max-width:1150px;margin:25px auto;padding:0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:15px 0;box-shadow:0 4px 16px #1b2b4908}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:17px 0 7px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:11px;padding:14px}.pill{display:inline-block;background:#edf2ff;color:#294bc0;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:750}
+.callout{background:#eef4ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:12px 0}.warn{background:#fff7ed;border-left-color:#d97706}.good{background:#ecfdf5;border-left-color:#059669}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#eef2f8}
+pre{background:var(--code);color:#e5edf9;padding:15px;border-radius:10px;overflow:auto;font:13px/1.65 Consolas,monospace;margin:10px 0}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.copy{border:0;background:#e6edff;color:#2347bd;border-radius:7px;padding:6px 10px;cursor:pointer;font-weight:650}
+.question{border:1px solid var(--line);border-radius:11px;padding:15px;margin:12px 0;background:#fff}.question summary{font-weight:750;cursor:pointer}.answer{margin-top:10px}.answer p{margin:6px 0}
+button{cursor:pointer}.btn{background:var(--blue);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700}.btn.light{background:#e9efff;color:#2549bf}
+footer{text-align:center;color:var(--muted);padding:28px 10px}
+@media(max-width:650px){header{padding:27px 18px}.card{padding:15px}main{padding:0 11px}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">MEGHA 2027 BATCH · COGNIZANT CLUSTER 1</span>
+<h1>DAY 9 — SQL & DATABASE FUNDAMENTALS</h1>
+<p>First SQL class: start from zero, understand database concepts, master CRUD operations and practise company-oriented SQL questions.</p>
+<div class="meta"><span>⏱ 2.5–3 Hours</span><span>Beginner Friendly</span><span>ANSI SQL</span><span>Placement Preparation</span></div>
+</div></header>
+<nav>
+<a href="#plan">Class Plan</a><a href="#basics">SQL Basics</a><a href="#setup">Company DB</a><a href="#crud">CRUD</a><a href="#ddl">DDL & Constraints</a><a href="#filter">Filtering</a><a href="#functions">Functions</a><a href="#questions">Company Questions</a><a href="#quiz">Test</a><a href="#homework">Homework</a>
+</nav>
+<main>
+<section class="card">
+<div class="callout"><b>Today's target:</b> Every student should be able to create a company database, insert employee records, retrieve records, update employee details, delete records and solve basic SQL placement questions.</div>
+<div class="grid">
+<div class="tile"><span class="pill">01 · Learn</span><h3>SQL fundamentals</h3><p class="muted">DBMS, RDBMS, database, table, rows, columns and data types.</p></div>
+<div class="tile"><span class="pill">02 · Practise</span><h3>Complete CRUD</h3><p class="muted">INSERT, SELECT, UPDATE and DELETE with employee data.</p></div>
+<div class="tile"><span class="pill">03 · Apply</span><h3>Company queries</h3><p class="muted">Salary, department, employee, location and joining-date problems.</p></div>
+</div>
+</section>
+
+<section id="plan" class="card">
+<h2>1. Teaching plan</h2>
+<table><tr><th>Time</th><th>Topic</th></tr>
+<tr><td>0–20 min</td><td>DBMS, RDBMS, SQL and database terminology</td></tr>
+<tr><td>20–35 min</td><td>SQL data types and keys</td></tr>
+<tr><td>35–55 min</td><td>CREATE DATABASE, CREATE TABLE and constraints</td></tr>
+<tr><td>55–95 min</td><td>CRUD operations with live execution</td></tr>
+<tr><td>95–120 min</td><td>WHERE, operators, ORDER BY and DISTINCT</td></tr>
+<tr><td>120–155 min</td><td>Company-oriented SQL questions and assessment</td></tr></table>
+</section>
+
+<section id="basics" class="card">
+<h2>2. SQL fundamentals</h2>
+<p><b>Database:</b> An organised collection of related data.</p>
+<p><b>DBMS:</b> Software used to create, store, manage and retrieve data.</p>
+<p><b>RDBMS:</b> A database management system that stores related data in tables and connects them through relationships.</p>
+<p><b>SQL (Structured Query Language):</b> A language used to define, manipulate and retrieve data in relational databases.</p>
+<table><tr><th>Term</th><th>Meaning</th><th>Company example</th></tr>
+<tr><td>Database</td><td>Collection of tables</td><td>CompanyDB</td></tr><tr><td>Table</td><td>Data arranged in rows and columns</td><td>Employee</td></tr><tr><td>Row / Record</td><td>One complete entry</td><td>One employee</td></tr><tr><td>Column / Field</td><td>One attribute</td><td>salary</td></tr><tr><td>Primary key</td><td>Uniquely identifies a row</td><td>emp_id</td></tr><tr><td>Foreign key</td><td>References a key in another table</td><td>dept_id</td></tr></table>
+<h3>Common SQL data types</h3>
+<table><tr><th>Data type</th><th>Purpose</th><th>Example</th></tr><tr><td>INT</td><td>Whole numbers</td><td>emp_id INT</td></tr><tr><td>VARCHAR(n)</td><td>Variable-length text</td><td>emp_name VARCHAR(50)</td></tr><tr><td>CHAR(n)</td><td>Fixed-length text</td><td>gender CHAR(1)</td></tr><tr><td>DECIMAL(p,s)</td><td>Exact decimal values</td><td>salary DECIMAL(10,2)</td></tr><tr><td>DATE</td><td>Date values</td><td>joining_date DATE</td></tr></table>
+<div class="callout warn"><b>Note:</b> Examples use common SQL syntax and MySQL-style <code>USE</code> and <code>LIMIT</code>. Some syntax varies across MySQL, PostgreSQL, Oracle and SQL Server.</div>
+</section>
+
+<section id="setup" class="card">
+<h2>3. Create a company database</h2>
+<p>We will use one fictional software company database for every practical example.</p>
+<div class="codehead"><b>Create database and employee table</b><button class="copy" onclick="copyPrev(this)">Copy code</button></div>
+<pre>CREATE DATABASE CompanyDB;
+USE CompanyDB;
+
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50) NOT NULL,
+    department VARCHAR(30),
+    job_role VARCHAR(40),
+    salary DECIMAL(10,2),
+    city VARCHAR(30),
+    joining_date DATE
+);</pre>
+<div class="codehead"><b>Insert sample employee records</b><button class="copy" onclick="copyPrev(this)">Copy code</button></div>
+<pre>INSERT INTO Employee
+(emp_id, emp_name, department, job_role, salary, city, joining_date)
+VALUES
+(101, 'Aarav', 'IT', 'Developer', 45000, 'Hyderabad', '2023-06-12'),
+(102, 'Diya', 'HR', 'HR Executive', 35000, 'Bengaluru', '2022-08-20'),
+(103, 'Rahul', 'IT', 'Tester', 40000, 'Hyderabad', '2024-01-15'),
+(104, 'Meera', 'Finance', 'Accountant', 50000, 'Chennai', '2021-11-10'),
+(105, 'Kiran', 'IT', 'Developer', 60000, 'Pune', '2020-03-05'),
+(106, 'Sneha', 'Sales', 'Sales Executive', 32000, 'Hyderabad', '2024-07-01'),
+(107, 'Arjun', 'IT', 'Manager', 80000, 'Bengaluru', '2019-02-18'),
+(108, 'Ishita', 'Finance', 'Analyst', 55000, 'Chennai', '2022-04-22');</pre>
+<h3>Employee table</h3>
+<div style="overflow-x:auto"><table><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Salary</th><th>City</th></tr>
+<tr><td>101</td><td>Aarav</td><td>IT</td><td>Developer</td><td>45,000</td><td>Hyderabad</td></tr><tr><td>102</td><td>Diya</td><td>HR</td><td>HR Executive</td><td>35,000</td><td>Bengaluru</td></tr><tr><td>103</td><td>Rahul</td><td>IT</td><td>Tester</td><td>40,000</td><td>Hyderabad</td></tr><tr><td>104</td><td>Meera</td><td>Finance</td><td>Accountant</td><td>50,000</td><td>Chennai</td></tr><tr><td>105</td><td>Kiran</td><td>IT</td><td>Developer</td><td>60,000</td><td>Pune</td></tr><tr><td>106</td><td>Sneha</td><td>Sales</td><td>Sales Executive</td><td>32,000</td><td>Hyderabad</td></tr><tr><td>107</td><td>Arjun</td><td>IT</td><td>Manager</td><td>80,000</td><td>Bengaluru</td></tr><tr><td>108</td><td>Ishita</td><td>Finance</td><td>Analyst</td><td>55,000</td><td>Chennai</td></tr></table></div>
+</section>
+
+<section id="crud" class="card">
+<h2>4. CRUD operations</h2>
+<p>CRUD stands for <b>Create, Read, Update and Delete</b>. In SQL, these correspond mainly to INSERT, SELECT, UPDATE and DELETE.</p>
+<h3>A. CREATE – INSERT records</h3>
+<pre>-- Insert one employee
+INSERT INTO Employee
+(emp_id, emp_name, department, job_role, salary, city, joining_date)
+VALUES
+(109, 'Varun', 'IT', 'Developer', 48000, 'Hyderabad', '2025-01-10');
+
+-- Insert multiple employees
+INSERT INTO Employee
+(emp_id, emp_name, department, job_role, salary, city, joining_date)
+VALUES
+(110, 'Pooja', 'HR', 'Recruiter', 38000, 'Pune', '2023-05-12'),
+(111, 'Manoj', 'IT', 'Tester', 42000, 'Chennai', '2024-02-01');</pre>
+<h3>B. READ – SELECT records</h3>
+<pre>-- Display all employee details
+SELECT * FROM Employee;
+
+-- Display selected columns
+SELECT emp_name, salary FROM Employee;
+
+-- Display unique departments
+SELECT DISTINCT department FROM Employee;</pre>
+<h3>C. UPDATE – modify existing records</h3>
+<pre>-- Update one employee's salary
+UPDATE Employee
+SET salary = 70000
+WHERE emp_id = 101;
+
+-- Change an employee's department
+UPDATE Employee
+SET department = 'Finance'
+WHERE emp_id = 102;</pre>
+<div class="callout warn"><b>Important:</b> Always check the WHERE condition before UPDATE. Without WHERE, every row in the table may be updated.</div>
+<h3>D. DELETE – remove records</h3>
+<pre>-- Delete one employee
+DELETE FROM Employee
+WHERE emp_id = 109;
+
+-- Delete every row, keeping the table
+DELETE FROM Employee;</pre>
+<div class="callout good"><b>Remember:</b> INSERT adds rows · SELECT reads rows · UPDATE changes values · DELETE removes rows.</div>
+</section>
+
+<section id="ddl" class="card">
+<h2>5. DDL commands and constraints</h2>
+<p><b>DDL – Data Definition Language:</b> commands that define or change database structure.</p>
+<pre>-- CREATE a table
+CREATE TABLE Project (
+    project_id INT PRIMARY KEY,
+    project_name VARCHAR(60)
+);
+
+-- ALTER: add a column
+ALTER TABLE Employee ADD email VARCHAR(100);
+
+-- DROP: remove table and its structure
+DROP TABLE Project;
+
+-- TRUNCATE: remove all rows, retain table structure
+TRUNCATE TABLE Employee;</pre>
+<h3>SQL constraints</h3>
+<table><tr><th>Constraint</th><th>Purpose</th></tr><tr><td>PRIMARY KEY</td><td>Uniquely identifies each row; cannot be NULL.</td></tr><tr><td>FOREIGN KEY</td><td>Maintains a relationship with another table.</td></tr><tr><td>NOT NULL</td><td>Prevents NULL values.</td></tr><tr><td>UNIQUE</td><td>Prevents duplicate values.</td></tr><tr><td>DEFAULT</td><td>Provides a default value.</td></tr><tr><td>CHECK</td><td>Enforces a condition on values.</td></tr></table>
+<pre>CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(40) UNIQUE
+);
+
+CREATE TABLE Staff (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50) NOT NULL,
+    salary DECIMAL(10,2) CHECK (salary >= 0),
+    dept_id INT,
+    city VARCHAR(30) DEFAULT 'Hyderabad',
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);</pre>
+<div class="callout warn"><b>DELETE vs TRUNCATE vs DROP:</b> DELETE removes selected rows and supports WHERE; TRUNCATE removes all rows but retains the table; DROP removes the table itself. Transaction and rollback behaviour depends on the DBMS.</div>
+</section>
+
+<section id="filter" class="card">
+<h2>6. Filtering, operators and sorting</h2>
+<pre>-- WHERE: filter employees
+SELECT * FROM Employee
+WHERE salary > 50000;
+
+-- AND
+SELECT * FROM Employee
+WHERE department = 'IT' AND salary > 50000;
+
+-- OR
+SELECT * FROM Employee
+WHERE department = 'IT' OR department = 'HR';
+
+-- BETWEEN (inclusive)
+SELECT * FROM Employee
+WHERE salary BETWEEN 40000 AND 60000;
+
+-- IN
+SELECT * FROM Employee
+WHERE city IN ('Hyderabad', 'Chennai');
+
+-- LIKE: % means any sequence, _ means one character
+SELECT * FROM Employee WHERE emp_name LIKE 'A%';
+SELECT * FROM Employee WHERE emp_name LIKE '%a';
+SELECT * FROM Employee WHERE emp_name LIKE '_a%';
+
+-- NULL checks
+SELECT * FROM Employee WHERE city IS NULL;
+
+-- Sorting
+SELECT * FROM Employee ORDER BY salary DESC;
+SELECT * FROM Employee ORDER BY salary ASC;
+
+-- Top three highest salaries (MySQL/PostgreSQL)
+SELECT * FROM Employee ORDER BY salary DESC LIMIT 3;</pre>
+<p><b>Operator meanings:</b> = equal, != or &lt;&gt; not equal, &gt; greater than, &lt; less than, &gt;= greater than or equal, &lt;= less than or equal.</p>
+<div class="callout"><b>Exam tip:</b> Use IS NULL rather than = NULL. BETWEEN includes both boundary values. LIKE 'A%' finds names beginning with A.</div>
+</section>
+
+<section id="functions" class="card">
+<h2>7. Aggregate functions and grouping</h2>
+<pre>-- Number of employees
+SELECT COUNT(*) FROM Employee;
+
+-- Total salary
+SELECT SUM(salary) FROM Employee;
+
+-- Average salary
+SELECT AVG(salary) FROM Employee;
+
+-- Highest and lowest salary
+SELECT MAX(salary), MIN(salary) FROM Employee;
+
+-- Count employees department-wise
+SELECT department, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY department;
+
+-- Departments with more than one employee
+SELECT department, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY department
+HAVING COUNT(*) > 1;</pre>
+<p><b>WHERE vs HAVING:</b> WHERE filters individual rows before grouping. HAVING filters grouped results after GROUP BY.</p>
+</section>
+
+<section id="questions" class="card">
+<h2>8. Company-oriented SQL practice questions</h2>
+<p class="muted">These are Cognizant-style company placement practice questions, not claimed to be verbatim official or verified previous-paper questions. Use the Employee table from Section 3.</p>
+<details class="question"><summary>Q1. Display all employees working in the IT department.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+WHERE department = 'IT';</pre><p><b>Logic:</b> WHERE filters only the records whose department is IT.</p></div></details>
+<details class="question"><summary>Q2. Display employee names and salaries in descending order of salary.</summary><div class="answer"><pre>SELECT emp_name, salary
+FROM Employee
+ORDER BY salary DESC;</pre><p><b>Logic:</b> DESC sorts from highest to lowest.</p></div></details>
+<details class="question"><summary>Q3. Find employees earning more than 50,000.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+WHERE salary > 50000;</pre></div></details>
+<details class="question"><summary>Q4. Find the highest-paid employee.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+ORDER BY salary DESC
+LIMIT 1;</pre></div></details>
+<details class="question"><summary>Q5. Find the second-highest distinct salary.</summary><div class="answer"><pre>SELECT DISTINCT salary
+FROM Employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;</pre><p><b>Logic:</b> DISTINCT removes duplicate salaries, DESC sorts them, OFFSET 1 skips the highest.</p></div></details>
+<details class="question"><summary>Q6. Count the total number of employees.</summary><div class="answer"><pre>SELECT COUNT(*) AS total_employees
+FROM Employee;</pre></div></details>
+<details class="question"><summary>Q7. Find the average salary of employees in the IT department.</summary><div class="answer"><pre>SELECT AVG(salary) AS average_salary
+FROM Employee
+WHERE department = 'IT';</pre></div></details>
+<details class="question"><summary>Q8. Display the number of employees in each department.</summary><div class="answer"><pre>SELECT department, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY department;</pre></div></details>
+<details class="question"><summary>Q9. Find departments having more than one employee.</summary><div class="answer"><pre>SELECT department, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY department
+HAVING COUNT(*) > 1;</pre></div></details>
+<details class="question"><summary>Q10. Find the total salary expenditure department-wise.</summary><div class="answer"><pre>SELECT department, SUM(salary) AS total_salary
+FROM Employee
+GROUP BY department;</pre></div></details>
+<details class="question"><summary>Q11. Find the third-highest distinct salary.</summary><div class="answer"><pre>SELECT DISTINCT salary
+FROM Employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;</pre><p><b>Logic:</b> Skip the first two distinct salary values and return the next one.</p></div></details>
+<details class="question"><summary>Q12. Find employees whose salary is greater than the company average salary.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+);</pre><p><b>Logic:</b> The subquery calculates the overall average; the outer query selects employees above it.</p></div></details>
+<details class="question"><summary>Q13. Find employees who joined after 1 January 2023.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+WHERE joining_date > '2023-01-01';</pre></div></details>
+<details class="question"><summary>Q14. Display employees whose names start with A.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+WHERE emp_name LIKE 'A%';</pre></div></details>
+<details class="question"><summary>Q15. Find the employee with the earliest joining date.</summary><div class="answer"><pre>SELECT *
+FROM Employee
+ORDER BY joining_date ASC
+LIMIT 1;</pre></div></details>
+<details class="question"><summary>Q16. Find the second-lowest distinct salary.</summary><div class="answer"><pre>SELECT DISTINCT salary
+FROM Employee
+ORDER BY salary ASC
+LIMIT 1 OFFSET 1;</pre></div></details>
+<details class="question"><summary>Q17. Find the number of employees working in each city.</summary><div class="answer"><pre>SELECT city, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY city;</pre></div></details>
+<details class="question"><summary>Q18. Find the department with the highest average salary.</summary><div class="answer"><pre>SELECT department, AVG(salary) AS average_salary
+FROM Employee
+GROUP BY department
+ORDER BY average_salary DESC
+LIMIT 1;</pre></div></details>
+<details class="question"><summary>Q19. Increase the salary of all IT employees by 10%.</summary><div class="answer"><pre>UPDATE Employee
+SET salary = salary * 1.10
+WHERE department = 'IT';</pre><p><b>Logic:</b> Multiplying by 1.10 adds 10% to the current salary.</p></div></details>
+<details class="question"><summary>Q20. Delete an employee whose employee ID is 108.</summary><div class="answer"><pre>DELETE FROM Employee
+WHERE emp_id = 108;</pre><p><b>Logic:</b> The primary key identifies the exact employee record to remove.</p></div></details>
+</section>
+
+<section id="quiz" class="card">
+<h2>9. Quick assessment</h2>
+<p class="muted">Ask students to answer without looking at the notes.</p>
+<div id="quizArea"></div>
+<button class="btn" onclick="gradeQuiz()">Submit assessment</button>
+<button class="btn light" onclick="resetQuiz()">Retry</button>
+<div id="result" class="callout" style="display:none"></div>
+</section>
+
+<section id="homework" class="card">
+<h2>10. Homework – Company SQL assignment</h2>
+<p>Write and execute SQL queries for the following tasks using the Employee table.</p>
+<ol>
+<li>Display employees who belong to the Finance department.</li>
+<li>Find the maximum salary in the company.</li>
+<li>Find the minimum salary in the IT department.</li>
+<li>Display the top three highest-paid employees.</li>
+<li>Count employees city-wise.</li>
+<li>Find departments having an average salary greater than 45,000.</li>
+<li>Display employees who joined during 2022.</li>
+<li>Find the second-highest distinct salary.</li>
+<li>Increase the salary of all HR employees by 5%.</li>
+<li>Delete an employee using emp_id.</li>
+</ol>
+<div class="callout good"><b>Faculty instruction:</b> Make every student write the query first, predict the output, execute it, and explain the logic. Do not let students memorise only the final query.</div>
+</section>
+</main>
+<footer>DAY 9 · SQL FUNDAMENTALS · COGNIZANT CLUSTER 1</footer>
+<script>
+function copyPrev(button){
+  const pre=button.parentElement.nextElementSibling;
+  const text=pre.innerText;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>{button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1200)});
+  }else{
+    const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1200);
+  }
+}
+const questions=[
+ {q:"Which SQL command retrieves records from a table?",o:["INSERT","SELECT","UPDATE","DELETE"],a:1,e:"SELECT retrieves records."},
+ {q:"Which clause filters individual rows?",o:["HAVING","ORDER BY","WHERE","GROUP BY"],a:2,e:"WHERE filters rows before grouping."},
+ {q:"Which command changes existing employee values?",o:["ALTER","UPDATE","CREATE","DROP"],a:1,e:"UPDATE modifies existing rows."},
+ {q:"Which function counts rows?",o:["SUM()","AVG()","COUNT()","MAX()"],a:2,e:"COUNT() returns a count."},
+ {q:"Which clause filters grouped results?",o:["WHERE","HAVING","DISTINCT","LIMIT"],a:1,e:"HAVING filters groups after GROUP BY."}
+];
+function renderQuiz(){
+ const area=document.getElementById('quizArea');
+ area.innerHTML=questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><div>${q.o.map((v,j)=>`<label style="display:block;padding:5px"><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')}</div><div id="feedback${i}"></div></div>`).join('');
+}
+function gradeQuiz(){
+ let score=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  const f=document.getElementById(`feedback${i}`);
+  if(selected && Number(selected.value)===q.a){score++;f.innerHTML='<span style="color:#087f5b;font-weight:700">Correct</span> — '+q.e}
+  else f.innerHTML='<span style="color:#b42318;font-weight:700">Incorrect</span> — Correct answer: '+q.o[q.a]+'. '+q.e;
+ });
+ const r=document.getElementById('result');r.style.display='block';r.innerHTML=`<b>Your score: ${score} / ${questions.length}</b>`;
+}
+function resetQuiz(){renderQuiz();const r=document.getElementById('result');r.style.display='none';r.innerHTML=''}
+renderQuiz();
+</script>
+</body>
+</html>
