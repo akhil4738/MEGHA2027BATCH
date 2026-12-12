@@ -373,140 +373,136 @@
     const { useState } = React;
 
     // Course data: existing topics, links and statuses are preserved.
-    const courses = [
+   
+const courses = [
+  {
+    title: "Java Programming",
+    icon: "☕",
+    subtitle: "Programming and problem-solving",
+    cards: [
       {
-        title: "Java Programming",
-        icon: "☕",
-        subtitle: "Programming and problem-solving",
-        cards: [
-          {
-            day: "DAY 01",
-            title: "Java Fundamentals & Searching",
-            description: "Even/Odd, Prime, Largest of Three, Factorial, Fibonacci, Arrays, Linear Search and Binary Search.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day1.html"
-          },
-          {
-            day: "DAY 02",
-            title: "Sorting, Arrays & Data Structures",
-            description: "Bubble Sort, Maximum, Minimum, Array Sum, String Palindrome, Matrix Addition, Matrix Multiplication and Stack.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day2.html"
-          },
-          {
-            day: "DAY 03",
-            title: "2D Arrays, Matrix & String Problems",
-            description: "Row-wise maximum, matrix sums, diagonal, transpose, missing number, strings and subarrays.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day3.html"
-          },
-          {
-            day: "DAY 04",
-            title: "Advanced Array Problems",
-            description: "Second and third largest elements, repeating and non-repeating elements, duplicate frequencies, moving zeros, array rotation, intersection and Two Sum.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day4.html"
-          },
-          {
-            day: "DAY 05",
-            title: "Java Collections Framework",
-            description: "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and 10 Cognizant-style coding problems.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day5.html"
-          },
-          {
-            day: "DAY 06",
-            title: "OOP Concepts",
-            description: "Classes, objects, inheritance and polymorphism.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day6.html"
-            
-          },
-          
-{
-    day: "DAY 07",
-    title: "Exception Handling, Multithreading & Date-Time API",
-    description: "Java Exception Handling, Threads, Synchronization and Date-Time API.",
-    status: "Available",
-    link: "https://akhil4738.github.io/MEGHA2027BATCH/day7.html"
-},
-
-          {
-            day: "DAY 08",
-            title: "Java Revision & Practice",
-            description: "Important coding questions and interview practice.",
-            status: "Coming Soon"
-          }
-        ]
+        day: "DAY 01",
+        title: "Java Fundamentals & Searching",
+        description: "Even/Odd, Prime, Largest of Three, Factorial, Fibonacci, Arrays, Linear Search and Binary Search.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day1.html"
       },
       {
-        {
+        day: "DAY 02",
+        title: "Sorting, Arrays & Data Structures",
+        description: "Bubble Sort, Maximum, Minimum, Array Sum, String Palindrome, Matrix Addition, Matrix Multiplication and Stack.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day2.html"
+      },
+      {
+        day: "DAY 03",
+        title: "2D Arrays, Matrix & String Problems",
+        description: "Row-wise maximum, matrix sums, diagonal, transpose, missing number, strings and subarrays.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day3.html"
+      },
+      {
+        day: "DAY 04",
+        title: "Advanced Array Problems",
+        description: "Second and third largest elements, repeating and non-repeating elements, duplicate frequencies, moving zeros, array rotation, intersection and Two Sum.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day4.html"
+      },
+      {
+        day: "DAY 05",
+        title: "Java Collections Framework",
+        description: "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and 10 Cognizant-style coding problems.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day5.html"
+      },
+      {
+        day: "DAY 06",
+        title: "OOP Concepts",
+        description: "Classes, objects, inheritance and polymorphism.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day6.html"
+      },
+      {
+        day: "DAY 07",
+        title: "Exception Handling, Multithreading & Date-Time API",
+        description: "Java Exception Handling, Threads, Synchronization and Date-Time API.",
+        status: "Available",
+        link: "https://akhil4738.github.io/MEGHA2027BATCH/day7.html"
+      },
+      {
+        day: "DAY 08",
+        title: "Java Revision & Practice",
+        description: "Important coding questions and interview practice.",
+        status: "Coming Soon"
+      }
+    ]
+  },
+
+  {
     title: "SQL & Database",
     icon: "🗄️",
     subtitle: "Database concepts and query practice",
     cards: [
-        {
-            day: "SQL – DAY 01",
-            title: "SQL Fundamentals & CRUD",
-            description: "DBMS, RDBMS, DDL, DML, DQL, CRUD operations, constraints, filtering and company-based SQL practice questions.",
-            status: "Available",
-            link: "day9.html"
-        }
-    ]
-}
-          },
-          {
-            day: "SQL – DAY 02",
-            title: "SQL Queries",
-            description: "Conditions, operators, sorting and filtering.",
-            status: "Coming Soon"
-          },
-          {
-            day: "SQL – DAY 03",
-            title: "Joins & Subqueries",
-            description: "Inner, outer joins and nested queries.",
-            status: "Coming Soon"
-          },
-          {
-            day: "SQL – DAY 04",
-            title: "SQL Practice",
-            description: "Important SQL interview questions and exercises.",
-            status: "Coming Soon"
-          }
-        ]
+      {
+        day: "SQL – DAY 01",
+        title: "SQL Fundamentals & CRUD",
+        description: "DBMS, RDBMS, DDL, DML, DQL, CRUD operations, constraints, filtering and company-based SQL practice questions.",
+        status: "Available",
+        link: "day9.html"
       },
       {
-        title: "UI Development & Generative AI",
-        icon: "🤖",
-        subtitle: "Frontend development and AI productivity",
-        cards: [
-          {
-            day: "UI & AI – DAY 01",
-            title: "HTML & CSS",
-            description: "Web page structure, styling and layouts.",
-            status: "Coming Soon"
-          },
-          {
-            day: "UI & AI – DAY 02",
-            title: "JavaScript",
-            description: "JavaScript fundamentals and DOM manipulation.",
-            status: "Coming Soon"
-          },
-          {
-            day: "UI & AI – DAY 03",
-            title: "Generative AI Tools",
-            description: "AI tools, prompting and productivity.",
-            status: "Coming Soon"
-          },
-          {
-            day: "UI & AI – DAY 04",
-            title: "AI-Assisted Development",
-            description: "Building and improving applications using AI.",
-            status: "Coming Soon"
-          }
-        ]
+        day: "SQL – DAY 02",
+        title: "SQL Queries",
+        description: "Conditions, operators, sorting and filtering.",
+        status: "Coming Soon"
+      },
+      {
+        day: "SQL – DAY 03",
+        title: "Joins & Subqueries",
+        description: "Inner, outer joins and nested queries.",
+        status: "Coming Soon"
+      },
+      {
+        day: "SQL – DAY 04",
+        title: "SQL Practice",
+        description: "Important SQL interview questions and exercises.",
+        status: "Coming Soon"
       }
-    ];
+    ]
+  },
+
+  {
+    title: "UI Development & Generative AI",
+    icon: "🤖",
+    subtitle: "Frontend development and AI productivity",
+    cards: [
+      {
+        day: "UI & AI – DAY 01",
+        title: "HTML & CSS",
+        description: "Web page structure, styling and layouts.",
+        status: "Coming Soon"
+      },
+      {
+        day: "UI & AI – DAY 02",
+        title: "JavaScript",
+        description: "JavaScript fundamentals and DOM manipulation.",
+        status: "Coming Soon"
+      },
+      {
+        day: "UI & AI – DAY 03",
+        title: "Generative AI Tools",
+        description: "AI tools, prompting and productivity.",
+        status: "Coming Soon"
+      },
+      {
+        day: "UI & AI – DAY 04",
+        title: "AI-Assisted Development",
+        description: "Building and improving applications using AI.",
+        status: "Coming Soon"
+      }
+    ]
+  }
+];
 
     // Reusable course card component.
     function CourseCard({ card }) {
