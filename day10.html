@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 | Advanced SQL & Joins | Cognizant Cluster 1</title>
+<style>
+:root {
+ --bg:#f4f7fb;--card:#fff;--ink:#182238;--muted:#68758c;
+ --line:#dfe6f0;--blue:#315efb;--code:#111827;--green:#087f5b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101a35,#294fae);
+ color:#fff;padding:34px 22px}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+.tag{display:inline-block;border:1px solid #9db4ff;border-radius:30px;
+ padding:4px 11px;font-size:12px;color:#e5ecff}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:14px 0 8px}
+header p{margin:0;color:#dbe5ff;max-width:850px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.meta span{background:#ffffff18;border:1px solid #ffffff35;
+ border-radius:8px;padding:5px 10px;font-size:13px}
+nav{position:sticky;top:0;z-index:10;background:#fff;
+ border-bottom:1px solid var(--line);padding:9px 14px;
+ display:flex;gap:6px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#34435f;
+ padding:7px 10px;border-radius:8px;font-size:13px;font-weight:650}
+nav a:hover{background:#edf2ff;color:var(--blue)}
+main{max-width:1150px;margin:25px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:20px;margin:15px 0;
+ box-shadow:0 4px 16px #1b2b4908}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:17px;margin:17px 0 7px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:11px;padding:14px}
+.pill{display:inline-block;background:#edf2ff;color:#294bc0;
+ padding:3px 9px;border-radius:20px;font-size:12px;font-weight:750}
+.callout{background:#eef4ff;border-left:4px solid var(--blue);
+ padding:12px 15px;border-radius:8px;margin:12px 0}
+.warn{background:#fff7ed;border-left-color:#d97706}
+.good{background:#ecfdf5;border-left-color:#059669}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;
+ text-align:left;vertical-align:top}
+th{background:#eef2f8}
+pre{background:var(--code);color:#e5edf9;padding:15px;
+ border-radius:10px;overflow:auto;font:13px/1.65 Consolas,monospace;
+ margin:10px 0}
+.codehead{display:flex;justify-content:space-between;
+ align-items:center;margin-top:10px}
+.copy{border:0;background:#e6edff;color:#2347bd;
+ border-radius:7px;padding:6px 10px;cursor:pointer;font-weight:650}
+.question{border:1px solid var(--line);border-radius:11px;
+ padding:15px;margin:12px 0;background:#fff}
+.question summary{font-weight:750;cursor:pointer}
+.answer{margin-top:10px}
+.answer p{margin:6px 0}
+button{cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;
+ padding:10px 14px;border-radius:8px;font-weight:700}
+.btn.light{background:#e9efff;color:#2549bf}
+footer{text-align:center;color:var(--muted);padding:28px 10px}
+@media(max-width:650px){
+ header{padding:27px 18px}
+ .card{padding:15px}
+ main{padding:0 11px}
+ table{font-size:12px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<span class="tag">MEGHA 2027 BATCH · COGNIZANT CLUSTER 1</span>
+<h1>DAY 10 — ADVANCED SQL & JOINS</h1>
+<p>Master advanced filtering, aliases, NULL handling, conditional queries and SQL JOIN operations using practical company database examples.</p>
+<div class="meta">
+<span>⏱ 2.5–3 Hours</span>
+<span>Intermediate Level</span>
+<span>SQL Practice</span>
+<span>Placement Preparation</span>
+</div>
+</div>
+</header>
+
+<nav>
+<a href="#plan">Class Plan</a>
+<a href="#revision">Revision</a>
+<a href="#filter">Advanced Filtering</a>
+<a href="#null">NULL & CASE</a>
+<a href="#setup">Company Database</a>
+<a href="#joins">JOIN Types</a>
+<a href="#questions">Practice Questions</a>
+<a href="#quiz">Test</a>
+<a href="#homework">Homework</a>
+</nav>
+
+<main>
+
+<section class="card">
+<div class="callout">
+<b>Today's target:</b> Students should write conditional SQL queries, sort and label output columns, handle missing values, and retrieve information from multiple tables using JOIN operations.
+</div>
+<div class="grid">
+<div class="tile">
+<span class="pill">01 · Filter</span>
+<h3>Advanced Conditions</h3>
+<p class="muted">Operators, IN, BETWEEN, LIKE, DISTINCT and ORDER BY.</p>
+</div>
+<div class="tile">
+<span class="pill">02 · Handle</span>
+<h3>NULL & CASE</h3>
+<p class="muted">IS NULL, COALESCE and conditional output.</p>
+</div>
+<div class="tile">
+<span class="pill">03 · Combine</span>
+<h3>SQL JOINs</h3>
+<p class="muted">INNER, LEFT, RIGHT and CROSS JOIN.</p>
+</div>
+</div>
+</section>
+
+<section id="plan" class="card">
+<h2>1. Teaching Plan</h2>
+<table>
+<tr><th>Time</th><th>Topic</th><th>Activity</th></tr>
+<tr><td>0–15 min</td><td>Day 9 revision</td><td>WHERE, GROUP BY, HAVING</td></tr>
+<tr><td>15–40 min</td><td>Advanced filtering</td><td>AND, OR, NOT, IN, BETWEEN, LIKE</td></tr>
+<tr><td>40–60 min</td><td>Sorting and aliases</td><td>ORDER BY, DISTINCT, AS</td></tr>
+<tr><td>60–80 min</td><td>NULL and CASE</td><td>IS NULL, COALESCE, CASE</td></tr>
+<tr><td>80–100 min</td><td>Database relationships</td><td>Employee and Department tables</td></tr>
+<tr><td>100–140 min</td><td>SQL JOINs</td><td>INNER, LEFT, RIGHT, CROSS</td></tr>
+<tr><td>140–170 min</td><td>Practice and assessment</td><td>Company queries and quiz</td></tr>
+</table>
+</section>
+
+<section id="revision" class="card">
+<h2>2. Day 9 Quick Revision</h2>
+<pre>
+-- Display all employees
+SELECT * FROM Employee;
+
+-- Employees earning above 40000
+SELECT *
+FROM Employee
+WHERE salary > 40000;
+
+-- Sort employees by salary
+SELECT *
+FROM Employee
+ORDER BY salary DESC;
+
+-- Department-wise employee count
+SELECT department, COUNT(*)
+FROM Employee
+GROUP BY department;
+
+-- Departments with more than one employee
+SELECT department, COUNT(*)
+FROM Employee
+GROUP BY department
+HAVING COUNT(*) > 1;
+</pre>
+<div class="callout good">
+<b>Revision question:</b> What is the difference between WHERE and HAVING?
+<br>WHERE filters rows before grouping. HAVING filters groups after GROUP BY.
+</div>
+</section>
+
+<section id="filter" class="card">
+<h2>3. Advanced SQL Filtering</h2>
+
+<h3>A. Comparison Operators</h3>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>=</td><td>Equal to</td><td>salary = 40000</td></tr>
+<tr><td>&gt;</td><td>Greater than</td><td>salary &gt; 40000</td></tr>
+<tr><td>&lt;</td><td>Less than</td><td>salary &lt; 40000</td></tr>
+<tr><td>&gt;=</td><td>Greater than or equal</td><td>salary &gt;= 40000</td></tr>
+<tr><td>&lt;=</td><td>Less than or equal</td><td>salary &lt;= 40000</td></tr>
+<tr><td>&lt;&gt;</td><td>Not equal</td><td>department &lt;&gt; 'HR'</td></tr>
+</table>
+
+<h3>B. Logical Operators</h3>
+<pre>
+-- AND: Both conditions must be true
+SELECT *
+FROM Employee
+WHERE department = 'IT' AND salary > 40000;
+
+-- OR: At least one condition must be true
+SELECT *
+FROM Employee
+WHERE department = 'IT' OR department = 'HR';
+
+-- NOT: Reverses a condition
+SELECT *
+FROM Employee
+WHERE NOT department = 'IT';
+</pre>
+
+<h3>C. BETWEEN Operator</h3>
+<p>BETWEEN checks whether a value falls within an inclusive range.</p>
+<pre>
+-- Salary between 30000 and 50000
+SELECT *
+FROM Employee
+WHERE salary BETWEEN 30000 AND 50000;
+
+-- Employees who joined during 2023
+SELECT *
+FROM Employee
+WHERE joining_date BETWEEN '2023-01-01' AND '2023-12-31';
+</pre>
+
+<h3>D. IN Operator</h3>
+<p>IN checks whether a value matches any value in a given list.</p>
+<pre>
+SELECT *
+FROM Employee
+WHERE department IN ('IT', 'HR', 'Finance');
+
+-- Exclude selected departments
+SELECT *
+FROM Employee
+WHERE department NOT IN ('HR', 'Sales');
+</pre>
+
+<h3>E. LIKE Operator</h3>
+<table>
+<tr><th>Pattern</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>'A%'</td><td>Starts with A</td><td>Aarav</td></tr>
+<tr><td>'%a'</td><td>Ends with a</td><td>Meera</td></tr>
+<tr><td>'%ar%'</td><td>Contains ar</td><td>Arjun</td></tr>
+<tr><td>'_a%'</td><td>Second character is a</td><td>Rahul</td></tr>
+<tr><td>'A___'</td><td>Four characters, starts with A</td><td>Amit</td></tr>
+</table>
+<pre>
+SELECT *
+FROM Employee
+WHERE emp_name LIKE 'A%';
+
+SELECT *
+FROM Employee
+WHERE emp_name LIKE '%a';
+
+SELECT *
+FROM Employee
+WHERE emp_name LIKE '%ar%';
+</pre>
+
+<h3>F. DISTINCT</h3>
+<p>DISTINCT removes duplicate values from the query result.</p>
+<pre>
+-- Display unique departments
+SELECT DISTINCT department
+FROM Employee;
+
+-- Unique city and department combinations
+SELECT DISTINCT city, department
+FROM Employee;
+</pre>
+
+<h3>G. ORDER BY</h3>
+<pre>
+-- Lowest to highest salary
+SELECT *
+FROM Employee
+ORDER BY salary ASC;
+
+-- Highest to lowest salary
+SELECT *
+FROM Employee
+ORDER BY salary DESC;
+
+-- Sort by department, then salary
+SELECT *
+FROM Employee
+ORDER BY department ASC, salary DESC;
+</pre>
+
+<h3>H. Column Aliases</h3>
+<p>Aliases give temporary names to columns in the output.</p>
+<pre>
+SELECT
+ emp_name AS Employee_Name,
+ salary AS Monthly_Salary
+FROM Employee;
+
+-- Alias with aggregate function
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM Employee
+GROUP BY department;
+</pre>
+
+<div class="callout">
+<b>Important:</b> An alias changes the displayed column heading, not the actual table column name.
+</div>
+</section>
+
+<section id="null" class="card">
+<h2>4. NULL Handling and Conditional Queries</h2>
+
+<h3>A. What is NULL?</h3>
+<p>NULL represents a missing or unknown value. It is not the same as zero or an empty string.</p>
+
+<pre>
+-- Incorrect
+SELECT *
+FROM Employee
+WHERE manager_id = NULL;
+
+-- Correct
+SELECT *
+FROM Employee
+WHERE manager_id IS NULL;
+
+-- Employees having a manager
+SELECT *
+FROM Employee
+WHERE manager_id IS NOT NULL;
+</pre>
+
+<h3>B. COALESCE()</h3>
+<p>COALESCE returns the first non-NULL value from the supplied expressions.</p>
+<pre>
+SELECT
+ emp_name,
+ COALESCE(city, 'Not Assigned') AS Employee_City
+FROM Employee;
+</pre>
+
+<h3>C. CASE Statement</h3>
+<p>CASE is used to return different values depending on conditions.</p>
+<pre>
+SELECT
+ emp_name,
+ salary,
+ CASE
+   WHEN salary >= 70000 THEN 'High Salary'
+   WHEN salary >= 40000 THEN 'Medium Salary'
+   ELSE 'Entry Level'
+ END AS Salary_Category
+FROM Employee;
+</pre>
+
+<h3>D. Multiple conditions using CASE</h3>
+<pre>
+SELECT
+ emp_name,
+ department,
+ CASE
+   WHEN department = 'IT' THEN 'Technical'
+   WHEN department = 'HR' THEN 'Human Resources'
+   WHEN department = 'Finance' THEN 'Accounts'
+   ELSE 'Other Department'
+ END AS Department_Type
+FROM Employee;
+</pre>
+<div class="callout good">
+<b>Remember:</b> CASE evaluates conditions in order and returns the result for the first matching WHEN condition.
+</div>
+</section>
+
+<section id="setup" class="card">
+<h2>5. Company Database – Employee and Department</h2>
+<p>For JOIN operations, we need two related tables.</p>
+
+<h3>A. Create Department Table</h3>
+<pre>
+CREATE DATABASE CompanyDB;
+USE CompanyDB;
+
+CREATE TABLE Department (
+ dept_id INT PRIMARY KEY,
+ dept_name VARCHAR(40),
+ location VARCHAR(40)
+);
+
+INSERT INTO Department VALUES
+(1, 'IT', 'Hyderabad'),
+(2, 'HR', 'Bengaluru'),
+(3, 'Finance', 'Chennai'),
+(4, 'Sales', 'Pune'),
+(5, 'Marketing', 'Mumbai');
+</pre>
+
+<h3>B. Create Employee Table</h3>
+<pre>
+CREATE TABLE Employee (
+ emp_id INT PRIMARY KEY,
+ emp_name VARCHAR(50),
+ salary DECIMAL(10,2),
+ city VARCHAR(40),
+ dept_id INT,
+ manager_id INT,
+ FOREIGN KEY (dept_id)
+ REFERENCES Department(dept_id)
+);
+
+INSERT INTO Employee VALUES
+(101, 'Aarav', 45000, 'Hyderabad', 1, 107),
+(102, 'Diya', 35000, 'Bengaluru', 2, NULL),
+(103, 'Rahul', 40000, 'Hyderabad', 1, 107),
+(104, 'Meera', 50000, 'Chennai', 3, NULL),
+(105, 'Kiran', 60000, 'Pune', 1, 107),
+(106, 'Sneha', 32000, 'Hyderabad', 4, NULL),
+(107, 'Arjun', 80000, 'Bengaluru', 1, NULL),
+(108, 'Ishita', 55000, 'Chennai', 3, NULL),
+(109, 'Varun', 48000, 'Hyderabad', NULL, 101);
+</pre>
+
+<h3>C. Department Table</h3>
+<table>
+<tr><th>dept_id</th><th>dept_name</th><th>location</th></tr>
+<tr><td>1</td><td>IT</td><td>Hyderabad</td></tr>
+<tr><td>2</td><td>HR</td><td>Bengaluru</td></tr>
+<tr><td>3</td><td>Finance</td><td>Chennai</td></tr>
+<tr><td>4</td><td>Sales</td><td>Pune</td></tr>
+<tr><td>5</td><td>Marketing</td><td>Mumbai</td></tr>
+</table>
+
+<h3>D. Employee Table</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Salary</th><th>Department ID</th></tr>
+<tr><td>101</td><td>Aarav</td><td>45000</td><td>1</td></tr>
+<tr><td>102</td><td>Diya</td><td>35000</td><td>2</td></tr>
+<tr><td>103</td><td>Rahul</td><td>40000</td><td>1</td></tr>
+<tr><td>104</td><td>Meera</td><td>50000</td><td>3</td></tr>
+<tr><td>105</td><td>Kiran</td><td>60000</td><td>1</td></tr>
+<tr><td>106</td><td>Sneha</td><td>32000</td><td>4</td></tr>
+<tr><td>107</td><td>Arjun</td><td>80000</td><td>1</td></tr>
+<tr><td>108</td><td>Ishita</td><td>55000</td><td>3</td></tr>
+<tr><td>109</td><td>Varun</td><td>48000</td><td>NULL</td></tr>
+</table>
+
+<div class="callout warn">
+<b>Observe:</b> Employee 109 has no department assigned. Marketing has no employees. These records help us understand LEFT and RIGHT JOIN.
+</div>
+</section>
+
+<section id="joins" class="card">
+<h2>6. SQL JOIN Operations</h2>
+<p>A JOIN combines rows from two or more tables based on a related column.</p>
+
+<h3>A. INNER JOIN</h3>
+<p>Returns only matching records from both tables.</p>
+<pre>
+SELECT
+ e.emp_id,
+ e.emp_name,
+ d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+<p><b>Expected result:</b> Only employees having a matching department are displayed.</p>
+<table>
+<tr><th>Employee</th><th>Department</th></tr>
+<tr><td>Aarav</td><td>IT</td></tr>
+<tr><td>Diya</td><td>HR</td></tr>
+<tr><td>Rahul</td><td>IT</td></tr>
+<tr><td>Meera</td><td>Finance</td></tr>
+<tr><td>Kiran</td><td>IT</td></tr>
+<tr><td>Sneha</td><td>Sales</td></tr>
+<tr><td>Arjun</td><td>IT</td></tr>
+<tr><td>Ishita</td><td>Finance</td></tr>
+</table>
+
+<h3>B. LEFT JOIN (LEFT OUTER JOIN)</h3>
+<p>Returns all records from the left table and matching records from the right table. If no match exists, right-table columns contain NULL.</p>
+<pre>
+SELECT
+ e.emp_id,
+ e.emp_name,
+ d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+<p><b>Important:</b> Varun is included even though he has no matching department.</p>
+<pre>
+-- Find employees without a department
+SELECT e.emp_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL;
+</pre>
+
+<h3>C. RIGHT JOIN (RIGHT OUTER JOIN)</h3>
+<p>Returns all records from the right table and matching records from the left table.</p>
+<pre>
+SELECT
+ e.emp_name,
+ d.dept_name
+FROM Employee e
+RIGHT JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+<p><b>Important:</b> Marketing appears even though it has no employees.</p>
+<pre>
+-- Find departments without employees
+SELECT d.dept_name
+FROM Employee e
+RIGHT JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;
+</pre>
+
+<h3>D. CROSS JOIN</h3>
+<p>Returns every possible combination of rows from both tables. It does not require a matching condition.</p>
+<pre>
+SELECT
+ e.emp_name,
+ d.dept_name
+FROM Employee e
+CROSS JOIN Department d;
+</pre>
+<div class="callout">
+<b>Output calculation:</b> 9 employees × 5 departments = 45 combinations.
+</div>
+
+<h3>E. JOIN Comparison</h3>
+<table>
+<tr><th>JOIN</th><th>What it returns</th><th>Example</th></tr>
+<tr><td>INNER JOIN</td><td>Only matching rows</td><td>Employees with departments</td></tr>
+<tr><td>LEFT JOIN</td><td>All left rows + matching right rows</td><td>All employees, including unassigned</td></tr>
+<tr><td>RIGHT JOIN</td><td>All right rows + matching left rows</td><td>All departments, including empty ones</td></tr>
+<tr><td>CROSS JOIN</td><td>Every possible combination</td><td>All employee-department pairs</td></tr>
+</table>
+
+<h3>F. Multiple Conditions with JOIN</h3>
+<pre>
+-- IT employees earning more than 45000
+SELECT e.emp_name, e.salary, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_name = 'IT'
+AND e.salary > 45000;
+
+-- Employees working in Hyderabad
+SELECT e.emp_name, d.dept_name, d.location
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.location = 'Hyderabad';
+</pre>
+
+<h3>G. Self JOIN</h3>
+<p>A self join joins a table with itself. It is useful for employee-manager relationships.</p>
+<pre>
+SELECT
+ e.emp_name AS Employee,
+ m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;
+</pre>
+<div class="callout good">
+<b>Teaching tip:</b> Explain that e and m are two aliases for the same Employee table. This query connects each employee to their manager.
+</div>
+</section>
+
+<section id="questions" class="card">
+<h2>7. Cognizant-Style SQL Practice Questions</h2>
+<p class="muted">These are placement-oriented practice questions, not claimed to be verbatim official Cognizant questions.</p>
+
+<details class="question">
+<summary>Q1. Display employee names with their department names.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q2. Display all employees, including those without a department.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q3. Find departments that do not have employees.</summary>
+<div class="answer">
+<pre>
+SELECT d.dept_name
+FROM Employee e
+RIGHT JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q4. Find employees earning more than 40000 and working in IT.</summary>
+<div class="answer">
+<pre>
+SELECT *
+FROM Employee
+WHERE salary > 40000
+AND dept_id = 1;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q5. Display unique employee cities.</summary>
+<div class="answer">
+<pre>
+SELECT DISTINCT city
+FROM Employee;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q6. Display employees whose salary is between 35000 and 60000.</summary>
+<div class="answer">
+<pre>
+SELECT *
+FROM Employee
+WHERE salary BETWEEN 35000 AND 60000;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q7. Find employees whose names start with A.</summary>
+<div class="answer">
+<pre>
+SELECT *
+FROM Employee
+WHERE emp_name LIKE 'A%';
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q8. Display employee names and salaries from highest to lowest.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+ORDER BY salary DESC;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q9. Display employees who do not have a manager.</summary>
+<div class="answer">
+<pre>
+SELECT *
+FROM Employee
+WHERE manager_id IS NULL;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q10. Display employees with their department location.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.location
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q11. Find the total salary department-wise.</summary>
+<div class="answer">
+<pre>
+SELECT d.dept_name,
+       SUM(e.salary) AS total_salary
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q12. Find the average salary of each department.</summary>
+<div class="answer">
+<pre>
+SELECT d.dept_name,
+       AVG(e.salary) AS average_salary
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q13. Find departments having more than two employees.</summary>
+<div class="answer">
+<pre>
+SELECT d.dept_name,
+       COUNT(e.emp_id) AS total_employees
+FROM Department d
+INNER JOIN Employee e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_name
+HAVING COUNT(e.emp_id) > 2;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q14. Display employee name and salary category using CASE.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary,
+CASE
+ WHEN salary >= 70000 THEN 'High'
+ WHEN salary >= 40000 THEN 'Medium'
+ ELSE 'Low'
+END AS salary_category
+FROM Employee;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q15. Replace NULL department values with 'Not Assigned'.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name,
+       COALESCE(dept_id, 0) AS department_id
+FROM Employee;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q16. Display employee and manager names using SELF JOIN.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name AS Employee,
+       m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q17. Find employees who work in IT or Finance.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_name IN ('IT', 'Finance');
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q18. Display all possible employee and department combinations.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+CROSS JOIN Department d;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q19. Find the highest-paid employee in each department.</summary>
+<div class="answer">
+<pre>
+SELECT d.dept_name,
+       MAX(e.salary) AS highest_salary
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q20. Display employees earning more than their department's average salary.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, e.salary, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE e.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employee e2
+ WHERE e2.dept_id = e.dept_id
+);
+</pre>
+</div>
+</details>
+</section>
+
+<section id="quiz" class="card">
+<h2>8. Interactive Assessment</h2>
+<p class="muted">Answer all five questions and submit to check your score.</p>
+<div id="quizArea"></div>
+<button class="btn" onclick="gradeQuiz()">Submit Assessment</button>
+<button class="btn light" onclick="resetQuiz()">Retry</button>
+<div id="result" class="callout" style="display:none"></div>
+</section>
+
+<section id="homework" class="card">
+<h2>9. Homework – SQL Assignment</h2>
+<p>Write and execute the following queries using Employee and Department tables.</p>
+<ol>
+<li>Display employee names and department names using INNER JOIN.</li>
+<li>Display all employees using LEFT JOIN.</li>
+<li>Find departments without employees.</li>
+<li>Display employees earning between 40000 and 70000.</li>
+<li>Display employees whose names end with 'a'.</li>
+<li>Display unique department IDs from Employee.</li>
+<li>Find the average salary department-wise.</li>
+<li>Find departments with more than one employee.</li>
+<li>Display employee and manager names using SELF JOIN.</li>
+<li>Display employee names and salary categories using CASE.</li>
+</ol>
+<div class="callout good">
+<b>Faculty instruction:</b> Ask students to draw the two tables, identify the common column, predict the JOIN output and then execute the query. Students must explain why a particular JOIN is used.
+</div>
+</section>
+
+<section class="card">
+<h2>10. Day 10 Key Takeaways</h2>
+<table>
+<tr><th>Concept</th><th>Remember</th></tr>
+<tr><td>WHERE</td><td>Filters individual rows</td></tr>
+<tr><td>DISTINCT</td><td>Removes duplicate result rows</td></tr>
+<tr><td>ORDER BY</td><td>Sorts query results</td></tr>
+<tr><td>AS</td><td>Creates a column or table alias</td></tr>
+<tr><td>IS NULL</td><td>Checks for missing values</td></tr>
+<tr><td>CASE</td><td>Returns conditional values</td></tr>
+<tr><td>INNER JOIN</td><td>Returns matching records</td></tr>
+<tr><td>LEFT JOIN</td><td>Preserves all left-table records</td></tr>
+<tr><td>RIGHT JOIN</td><td>Preserves all right-table records</td></tr>
+<tr><td>CROSS JOIN</td><td>Returns every possible combination</td></tr>
+<tr><td>SELF JOIN</td><td>Joins a table with itself</td></tr>
+</table>
+<div class="callout warn">
+<b>SQL dialect note:</b> Examples use common SQL syntax. RIGHT JOIN is not supported in every database system. MySQL, PostgreSQL and SQL Server support it; an equivalent LEFT JOIN with reversed table order can be used where needed.
+</div>
+</section>
+
+</main>
+
+<footer>
+DAY 10 · ADVANCED SQL & JOINS · COGNIZANT CLUSTER 1
+</footer>
+
+<script>
+function copyPrev(button) {
+ const pre = button.parentElement.nextElementSibling;
+ if (!pre || pre.tagName !== 'PRE') return;
+
+ const text = pre.innerText;
+
+ if (navigator.clipboard && window.isSecureContext) {
+  navigator.clipboard.writeText(text).then(() => {
+   button.textContent = 'Copied!';
+   setTimeout(() => button.textContent = 'Copy code', 1200);
+  });
+ } else {
+  const area = document.createElement('textarea');
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand('copy');
+  area.remove();
+  button.textContent = 'Copied!';
+  setTimeout(() => button.textContent = 'Copy code', 1200);
+ }
+}
+
+const questions = [
+ {
+  q:"Which JOIN returns only matching rows?",
+  o:["LEFT JOIN","RIGHT JOIN","INNER JOIN","CROSS JOIN"],
+  a:2,
+  e:"INNER JOIN returns matching rows from both tables."
+ },
+ {
+  q:"Which operator checks for NULL values?",
+  o:["= NULL","IS NULL","== NULL","NOT NULL"],
+  a:1,
+  e:"Use IS NULL to check for NULL values."
+ },
+ {
+  q:"Which operator removes duplicate result rows?",
+  o:["UNIQUE","REMOVE","DISTINCT","DELETE"],
+  a:2,
+  e:"DISTINCT removes duplicate rows from the query result."
+ },
+ {
+  q:"Which JOIN returns all rows from the left table?",
+  o:["INNER JOIN","CROSS JOIN","RIGHT JOIN","LEFT JOIN"],
+  a:3,
+  e:"LEFT JOIN preserves all rows from the left table."
+ },
+ {
+  q:"Which SQL expression is used for conditional output?",
+  o:["CASE","ORDER BY","GROUP BY","DISTINCT"],
+  a:0,
+  e:"CASE evaluates conditions and returns a matching result."
+ }
+];
+
+function renderQuiz() {
+ const area = document.getElementById('quizArea');
+
+ area.innerHTML = questions.map((q,i) => `
+  <div class="question">
+   <b>${i+1}. ${q.q}</b>
+   <div>
+    ${q.o.map((v,j) => `
+     <label style="display:block;padding:5px">
+      <input type="radio" name="q${i}" value="${j}">
+      ${v}
+     </label>
+    `).join('')}
+   </div>
+   <div id="feedback${i}"></div>
+  </div>
+ `).join('');
+}
+
+function gradeQuiz() {
+ let score = 0;
+
+ questions.forEach((q,i) => {
+  const selected = document.querySelector(
+   'input[name="q'+i+'"]:checked'
+  );
+
+  const feedback = document.getElementById('feedback'+i);
+
+  if (selected && Number(selected.value) === q.a) {
+   score++;
+   feedback.innerHTML =
+    '<span style="color:#087f5b;font-weight:700">Correct!</span> ' + q.e;
+  } else {
+   feedback.innerHTML =
+    '<span style="color:#b42318;font-weight:700">Incorrect.</span> Correct answer: ' +
+    q.o[q.a] + '. ' + q.e;
+  }
+ });
+
+ const result = document.getElementById('result');
+ result.style.display = 'block';
+ result.innerHTML =
+  '<b>Your Score: '+score+' / '+questions.length+'</b>';
+}
+
+function resetQuiz() {
+ renderQuiz();
+
+ const result = document.getElementById('result');
+ result.style.display = 'none';
+ result.innerHTML = '';
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
