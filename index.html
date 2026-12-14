@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -329,6 +328,295 @@
       color: var(--dark);
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 90% 5%, #e8edff 0, transparent 30rem),
+        var(--bg);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 82% 38%, #ffffff12 0 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(120deg, #101a35, #1b397b 58%, #3157c8);
+      padding-bottom: 90px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: 7%;
+      bottom: -340px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06;
+    }
+
+    .hero::after {
+      right: -110px;
+      top: -190px;
+      width: 380px;
+      height: 380px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font: 800 24px 'Manrope', sans-serif;
+      box-shadow: inset 0 0 18px #ffffff10;
+    }
+
+    .brand strong {
+      font: 800 16px 'Manrope', sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .brand-caption {
+      color: #d4defb;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .hero .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 13px;
+      color: #dce5ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #81e6b2;
+      box-shadow: 0 0 0 4px #81e6b220;
+    }
+
+    .hero h1 {
+      letter-spacing: -.045em;
+      line-height: 1.13;
+    }
+
+    .hero-tags span {
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      padding: 12px 17px;
+      border-radius: 10px;
+      background: white;
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px #08153655;
+    }
+
+    .container {
+      margin-top: -35px;
+    }
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      padding: 27px 30px;
+      box-shadow: 0 16px 40px #192a540d;
+    }
+
+    .welcome::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      right: 54px;
+      top: -120px;
+      background: #eef2ff;
+    }
+
+    .welcome > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-icon {
+      font-size: 30px;
+      box-shadow: 0 8px 20px #3157d51a;
+    }
+
+    .toolbar {
+      margin: 30px 0 38px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-wrap {
+      max-width: 680px;
+    }
+
+    .search {
+      padding-right: 45px;
+      box-shadow: 0 3px 12px #192a5405;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-button {
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: #596781;
+      font: 600 12px 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .filter-button:hover,
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .result-count {
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .course-section {
+      scroll-margin-top: 20px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading {
+      margin-bottom: 19px;
+    }
+
+    .section-icon {
+      width: 46px;
+      height: 46px;
+      box-shadow: 0 4px 12px #192a5408;
+    }
+
+    .day-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 278px;
+      padding: 22px;
+      box-shadow: 0 4px 14px #192a5405;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 32px #192a5414;
+    }
+
+    .day {
+      letter-spacing: .04em;
+    }
+
+    .card h3 {
+      letter-spacing: -.02em;
+    }
+
+    .card p {
+      line-height: 1.75;
+    }
+
+    .btn {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn.disabled {
+      width: 100%;
+      border: 0;
+      font: 600 13px 'DM Sans', sans-serif;
+    }
+
+    .no-results {
+      padding: 50px 25px;
+      box-shadow: 0 8px 24px #192a5408;
+    }
+
+    :focus-visible {
+      outline: 3px solid #7c9bff;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+
     @media(max-width: 600px) {
       .hero {
         padding: 38px 18px 65px;
@@ -355,12 +643,26 @@
         flex-direction: column;
       }
 
+      .toolbar-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .search-wrap {
         max-width: none;
       }
 
       .day-grid {
         grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        align-items: flex-start;
+      }
+
+      .welcome-icon {
+        font-size: 23px;
+        padding: 11px;
       }
     }
   </style>
@@ -373,148 +675,143 @@
     const { useState } = React;
 
     // Course data: existing topics, links and statuses are preserved.
-   
-const courses = [
-  {
-    title: "Java Programming",
-    icon: "☕",
-    subtitle: "Programming and problem-solving",
-    cards: [
-      {
-        day: "DAY 01",
-        title: "Java Fundamentals & Searching",
-        description: "Even/Odd, Prime, Largest of Three, Factorial, Fibonacci, Arrays, Linear Search and Binary Search.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day1.html"
-      },
-      {
-        day: "DAY 02",
-        title: "Sorting, Arrays & Data Structures",
-        description: "Bubble Sort, Maximum, Minimum, Array Sum, String Palindrome, Matrix Addition, Matrix Multiplication and Stack.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day2.html"
-      },
-      {
-        day: "DAY 03",
-        title: "2D Arrays, Matrix & String Problems",
-        description: "Row-wise maximum, matrix sums, diagonal, transpose, missing number, strings and subarrays.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day3.html"
-      },
-      {
-        day: "DAY 04",
-        title: "Advanced Array Problems",
-        description: "Second and third largest elements, repeating and non-repeating elements, duplicate frequencies, moving zeros, array rotation, intersection and Two Sum.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day4.html"
-      },
-      {
-        day: "DAY 05",
-        title: "Java Collections Framework",
-        description: "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and 10 Cognizant-style coding problems.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day5.html"
-      },
-      {
-        day: "DAY 06",
-        title: "OOP Concepts",
-        description: "Classes, objects, inheritance and polymorphism.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day6.html"
-      },
-      {
-        day: "DAY 07",
-        title: "Exception Handling, Multithreading & Date-Time API",
-        description: "Java Exception Handling, Threads, Synchronization and Date-Time API.",
-        status: "Available",
-        link: "https://akhil4738.github.io/MEGHA2027BATCH/day7.html"
-      },
-      {
-        day: "DAY 08",
-        title: "Java Revision & Practice",
-        description: "Important coding questions and interview practice.",
-        status: "Coming Soon"
-      }
-    ]
-  },
 
-  {
-    title: "SQL & Database",
-    icon: "🗄️",
-    subtitle: "Database concepts and query practice",
-    cards: [
+    const courses = [
       {
-        day: "SQL – DAY 01",
-        title: "SQL Fundamentals & CRUD",
-        description: "DBMS, RDBMS, DDL, DML, DQL, CRUD operations, constraints, filtering and company-based SQL practice questions.",
-        status: "Available",
-        link: "day9.html"
+        title: "Java Programming",
+        icon: "☕",
+        subtitle: "Programming and problem-solving",
+        cards: [
+          {
+            day: "DAY 01",
+            title: "Java Fundamentals & Searching",
+            description: "Even/Odd, Prime, Largest of Three, Factorial, Fibonacci, Arrays, Linear Search and Binary Search.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day1.html"
+          },
+          {
+            day: "DAY 02",
+            title: "Sorting, Arrays & Data Structures",
+            description: "Bubble Sort, Maximum, Minimum, Array Sum, String Palindrome, Matrix Addition, Matrix Multiplication and Stack.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day2.html"
+          },
+          {
+            day: "DAY 03",
+            title: "2D Arrays, Matrix & String Problems",
+            description: "Row-wise maximum, matrix sums, diagonal, transpose, missing number, strings and subarrays.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day3.html"
+          },
+          {
+            day: "DAY 04",
+            title: "Advanced Array Problems",
+            description: "Second and third largest elements, repeating and non-repeating elements, duplicate frequencies, moving zeros, array rotation, intersection and Two Sum.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day4.html"
+          },
+          {
+            day: "DAY 05",
+            title: "Java Collections Framework",
+            description: "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and 10 Cognizant-style coding problems.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day5.html"
+          },
+          {
+            day: "DAY 06",
+            title: "OOP Concepts",
+            description: "Classes, objects, inheritance and polymorphism.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day6.html"
+          },
+          {
+            day: "DAY 07",
+            title: "Exception Handling, Multithreading & Date-Time API",
+            description: "Java Exception Handling, Threads, Synchronization and Date-Time API.",
+            status: "Available",
+            link: "https://akhil4738.github.io/MEGHA2027BATCH/day7.html"
+          },
+          {
+            day: "DAY 08",
+            title: "Java Revision & Practice",
+            description: "Important coding questions and interview practice.",
+            status: "Coming Soon"
+          }
+        ]
       },
       {
-    day: "SQL – DAY 02",
-    title: "Advanced SQL Queries & Joins",
-    description: "Advanced filtering, operators, sorting, aliases, NULL handling, CASE, INNER JOIN, LEFT JOIN, RIGHT JOIN and CROSS JOIN.",
-    status: "Available",
-    link: "day10.html"
-},
-      {
-        day: "SQL – DAY 03",
-        title: "Joins & Subqueries",
-        description: "Inner, outer joins and nested queries.",
-        status: "Coming Soon"
+        title: "SQL & Database",
+        icon: "🗄️",
+        subtitle: "Database concepts and query practice",
+        cards: [
+          {
+            day: "SQL – DAY 01",
+            title: "SQL Fundamentals & CRUD",
+            description: "DBMS, RDBMS, DDL, DML, DQL, CRUD operations, constraints, filtering and company-based SQL practice questions.",
+            status: "Available",
+            link: "day9.html"
+          },
+          {
+            day: "SQL – DAY 02",
+            title: "Advanced SQL Queries & Joins",
+            description: "Advanced filtering, operators, sorting, aliases, NULL handling, CASE, INNER JOIN, LEFT JOIN, RIGHT JOIN and CROSS JOIN.",
+            status: "Available",
+            link: "day10.html"
+          },
+          {
+            day: "SQL – DAY 03",
+            title: "Joins & Subqueries",
+            description: "Inner, outer joins and nested queries.",
+            status: "Coming Soon"
+          },
+          {
+            day: "SQL – DAY 04",
+            title: "SQL Practice",
+            description: "Important SQL interview questions and exercises.",
+            status: "Coming Soon"
+          }
+        ]
       },
       {
-        day: "SQL – DAY 04",
-        title: "SQL Practice",
-        description: "Important SQL interview questions and exercises.",
-        status: "Coming Soon"
+        title: "UI Development & Generative AI",
+        icon: "🤖",
+        subtitle: "Frontend development and AI productivity",
+        cards: [
+          {
+            day: "UI & AI – DAY 01",
+            title: "HTML & CSS",
+            description: "Web page structure, styling and layouts.",
+            status: "Coming Soon"
+          },
+          {
+            day: "UI & AI – DAY 02",
+            title: "JavaScript",
+            description: "JavaScript fundamentals and DOM manipulation.",
+            status: "Coming Soon"
+          },
+          {
+            day: "UI & AI – DAY 03",
+            title: "Generative AI Tools",
+            description: "AI tools, prompting and productivity.",
+            status: "Coming Soon"
+          },
+          {
+            day: "UI & AI – DAY 04",
+            title: "AI-Assisted Development",
+            description: "Building and improving applications using AI.",
+            status: "Coming Soon"
+          }
+        ]
       }
-    ]
-  },
+    ];
 
-  {
-    title: "UI Development & Generative AI",
-    icon: "🤖",
-    subtitle: "Frontend development and AI productivity",
-    cards: [
-      {
-        day: "UI & AI – DAY 01",
-        title: "HTML & CSS",
-        description: "Web page structure, styling and layouts.",
-        status: "Coming Soon"
-      },
-      {
-        day: "UI & AI – DAY 02",
-        title: "JavaScript",
-        description: "JavaScript fundamentals and DOM manipulation.",
-        status: "Coming Soon"
-      },
-      {
-        day: "UI & AI – DAY 03",
-        title: "Generative AI Tools",
-        description: "AI tools, prompting and productivity.",
-        status: "Coming Soon"
-      },
-      {
-        day: "UI & AI – DAY 04",
-        title: "AI-Assisted Development",
-        description: "Building and improving applications using AI.",
-        status: "Coming Soon"
-      }
-    ]
-  }
-];
-
-    // Reusable course card component.
     function CourseCard({ card }) {
       const available = card.status === "Available";
 
       return (
         <article className="card">
           <div className="day">{card.day}</div>
-
           <h3>{card.title}</h3>
-
           <p>{card.description}</p>
 
           <span className={`status ${available ? "available" : ""}`}>
@@ -526,21 +823,19 @@ const courses = [
               View Materials →
             </a>
           ) : (
-            <a
+            <button
               className="btn disabled"
-              href="#"
-              aria-disabled="true"
-              onClick={(event) => event.preventDefault()}
+              type="button"
+              disabled
             >
               Coming Soon
-            </a>
+            </button>
           )}
         </article>
       );
     }
 
-    // Reusable subject section.
-    function CourseSection({ course, search }) {
+    function CourseSection({ course, search, filter }) {
       const filteredCards = course.cards.filter(card => {
         const content = [
           card.day,
@@ -549,7 +844,10 @@ const courses = [
           card.status
         ].join(" ").toLowerCase();
 
-        return content.includes(search.toLowerCase().trim());
+        const matchesSearch = content.includes(search.toLowerCase().trim());
+        const matchesFilter = filter === "All" || card.status === filter;
+
+        return matchesSearch && matchesFilter;
       });
 
       if (filteredCards.length === 0) return null;
@@ -573,9 +871,9 @@ const courses = [
       );
     }
 
-    // Main React application.
     function App() {
       const [search, setSearch] = useState("");
+      const [filter, setFilter] = useState("All");
 
       const totalCards = courses.reduce(
         (total, course) => total + course.cards.length,
@@ -584,12 +882,19 @@ const courses = [
 
       const matchingCards = courses.reduce(
         (total, course) =>
-          total + course.cards.filter(card =>
-            [card.day, card.title, card.description, card.status]
-              .join(" ")
-              .toLowerCase()
-              .includes(search.toLowerCase().trim())
-          ).length,
+          total + course.cards.filter(card => {
+            const content = [
+              card.day,
+              card.title,
+              card.description,
+              card.status
+            ].join(" ").toLowerCase();
+
+            const matchesSearch = content.includes(search.toLowerCase().trim());
+            const matchesFilter = filter === "All" || card.status === filter;
+
+            return matchesSearch && matchesFilter;
+          }).length,
         0
       );
 
@@ -605,23 +910,26 @@ const courses = [
                 </div>
               </div>
 
-              <h1>Learn. Practice. Succeed.</h1>
+              <div className="hero-copy">
+                <div className="eyebrow">Your classroom, online</div>
+                <h1>Learn. Practice. Succeed.</h1>
+                <p>Final Year Students | Learning & Resource Hub</p>
 
-              <p>
-                Final Year Students | Learning & Resource Hub
-              </p>
+                <div className="hero-tags">
+                  <span>📘 Notes</span>
+                  <span>💻 Programs</span>
+                  <span>📝 Assignments</span>
+                  <span>🎯 Study Materials</span>
+                </div>
 
-              <div className="hero-tags">
-                <span>📘 Notes</span>
-                <span>💻 Programs</span>
-                <span>📝 Assignments</span>
-                <span>🎯 Study Materials</span>
+                <a className="hero-cta" href="#courses">
+                  Explore learning materials <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </header>
 
           <main className="container">
-
             <section className="welcome">
               <div>
                 <h2>Welcome, Students! 👋</h2>
@@ -635,34 +943,60 @@ const courses = [
               <div className="welcome-icon">🎓</div>
             </section>
 
-            {/* Search functionality */}
-            <div className="toolbar">
-              <div className="search-wrap">
-                <span className="search-icon">⌕</span>
-                <input
-                  className="search"
-                  type="text"
-                  placeholder="Search by day, subject or topic..."
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                />
+            <div className="toolbar" id="courses">
+              <div className="toolbar-top">
+                <div className="search-wrap">
+                  <span className="search-icon" aria-hidden="true">⌕</span>
+                  <input
+                    className="search"
+                    type="search"
+                    aria-label="Search learning materials"
+                    placeholder="Search by day, subject or topic..."
+                    value={search}
+                    onChange={event => setSearch(event.target.value)}
+                  />
+
+                  {search && (
+                    <button
+                      className="clear-search"
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => setSearch("")}
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+
+                <span className="result-count" aria-live="polite">
+                  {matchingCards} of {totalCards} materials
+                </span>
               </div>
 
-              <span className="result-count">
-                {matchingCards} / {totalCards} Materials
-              </span>
+              <div className="filter-row" role="group" aria-label="Filter materials">
+                {["All", "Available", "Coming Soon"].map(option => (
+                  <button
+                    className="filter-button"
+                    key={option}
+                    type="button"
+                    aria-pressed={filter === option}
+                    onClick={() => setFilter(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Display all course sections */}
             {courses.map(course => (
               <CourseSection
                 key={course.title}
                 course={course}
                 search={search}
+                filter={filter}
               />
             ))}
 
-            {/* Empty search result */}
             {matchingCards === 0 && (
               <div className="no-results">
                 <h3>🔍 No materials found</h3>
@@ -671,7 +1005,6 @@ const courses = [
                 </p>
               </div>
             )}
-
           </main>
 
           <footer>
@@ -684,7 +1017,6 @@ const courses = [
       );
     }
 
-    // Render the React application.
     ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
 </body>
