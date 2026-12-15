@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Day 03 | SET, Views, Procedures & Functions</title>
+
+<style>
+:root {
+    --bg:#080d19;
+    --card:#111a2c;
+    --inner:#19253b;
+    --text:#e8eefc;
+    --muted:#a0aec5;
+    --primary:#818cf8;
+    --border:#293650;
+    --green:#34d399;
+    --yellow:#fbbf24;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+header{
+    padding:50px 20px;
+    text-align:center;
+    background:linear-gradient(135deg,#172554,#312e81,#111827);
+    border-bottom:1px solid var(--border);
+}
+header h1{font-size:clamp(28px,5vw,43px);margin:12px 0}
+header p{color:#c7d2fe}
+.tag{
+    display:inline-block;
+    background:#4338ca;
+    padding:5px 13px;
+    border-radius:30px;
+    font-size:13px;
+}
+.container{width:min(1100px,92%);margin:auto;padding:25px 0 60px}
+.progress-box{
+    background:var(--card);
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:25px;
+}
+.progress-track{height:8px;background:#26334b;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+nav a{
+    text-decoration:none;color:#c7d2fe;background:var(--card);
+    border:1px solid var(--border);padding:7px 12px;
+    border-radius:8px;font-size:13px
+}
+section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:23px;
+    margin-bottom:22px;
+    scroll-margin-top:20px;
+}
+h2{font-size:22px;color:var(--primary);margin-top:0}
+h3{color:#c7d2fe}
+p,li{color:var(--muted)}
+pre{
+    background:#050914;border:1px solid var(--border);
+    border-radius:9px;padding:17px;overflow-x:auto;
+    color:#a5f3fc;font-size:13px;line-height:1.7
+}
+code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{padding:11px;text-align:left;border:1px solid var(--border)}
+th{background:#202e49;color:#c7d2fe}
+td{color:var(--muted)}
+.note,.warning{
+    padding:13px;border-radius:6px;margin:15px 0
+}
+.note{background:#172b32;border-left:4px solid var(--green);color:#a7f3d0}
+.warning{background:#332b19;border-left:4px solid var(--yellow);color:#fde68a}
+.question{
+    background:var(--inner);padding:17px;border-radius:10px;
+    margin:13px 0;border:1px solid var(--border)
+}
+button{
+    background:#4f46e5;color:white;border:0;border-radius:7px;
+    padding:9px 15px;cursor:pointer;margin:6px 5px 6px 0
+}
+button:hover{background:#6366f1}
+.answer{display:none;margin-top:12px}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
+@media(max-width:600px){
+    section{padding:16px}
+    table{font-size:12px}
+    th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="tag">MEGHA2027BATCH | SQL TRAINING</span>
+    <h1>SQL – DAY 03</h1>
+    <h2 style="color:white">SET Operations, Views, Stored Procedures & Functions</h2>
+    <p>Advanced MySQL Programming and Database Management</p>
+</header>
+
+<div class="container">
+
+<div class="progress-box">
+    <strong>Learning Progress</strong>
+    <p id="progressText">0 of 8 topics visited</p>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<nav>
+    <a href="#setup">Database Setup</a>
+    <a href="#set">SET Operations</a>
+    <a href="#views">Views</a>
+    <a href="#procedures">Procedures</a>
+    <a href="#functions">Functions</a>
+    <a href="#differences">Differences</a>
+    <a href="#problems">Coding Problems</a>
+    <a href="#practice">Practice</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- DATABASE SETUP -->
+
+<section id="setup">
+<h2>01. Database Setup</h2>
+
+<p>We will use an Employee Management Database to understand all four topics.</p>
+
+<h3>Create Database</h3>
+<pre><code>CREATE DATABASE CompanyDB;
+
+USE CompanyDB;</code></pre>
+
+<h3>Create Employee Table</h3>
+<pre><code>CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary DECIMAL(10,2),
+    department VARCHAR(30),
+    city VARCHAR(30)
+);
+
+INSERT INTO Employee VALUES
+(101,'Akhil',60000,'IT','Hyderabad'),
+(102,'Ravi',45000,'IT','Hyderabad'),
+(103,'Priya',75000,'HR','Bangalore'),
+(104,'Kiran',35000,'HR','Bangalore'),
+(105,'Sneha',90000,'Finance','Chennai'),
+(106,'Arjun',55000,'Finance','Chennai'),
+(107,'Manoj',40000,'IT','Hyderabad'),
+(108,'Divya',80000,'Sales','Mumbai'),
+(109,'Rahul',30000,'Sales','Mumbai'),
+(110,'Meena',65000,'Sales','Mumbai');</code></pre>
+
+<h3>Create Second Employee Table</h3>
+<pre><code>CREATE TABLE Former_Employee (
+    emp_id INT,
+    emp_name VARCHAR(50),
+    salary DECIMAL(10,2),
+    department VARCHAR(30),
+    city VARCHAR(30)
+);
+
+INSERT INTO Former_Employee VALUES
+(201,'Suresh',50000,'IT','Hyderabad'),
+(202,'Pavan',42000,'HR','Bangalore'),
+(203,'Nisha',70000,'Finance','Chennai'),
+(204,'Karthik',38000,'Sales','Mumbai');</code></pre>
+
+<h3>Verify Records</h3>
+<pre><code>SELECT * FROM Employee;
+
+SELECT * FROM Former_Employee;</code></pre>
+
+<div class="note">Faculty instruction: Execute all database setup queries first. Use the same database for the examples throughout this lesson.</div>
+</section>
+
+<!-- SET OPERATIONS -->
+
+<section id="set">
+<h2>02. SET Operations in SQL</h2>
+
+<p>SET operations combine the results of two or more SELECT queries into a single result.</p>
+
+<h3>Types of SET Operations</h3>
+
+<table>
+<tr><th>Operation</th><th>Purpose</th></tr>
+<tr><td>UNION</td><td>Combines results and removes duplicates.</td></tr>
+<tr><td>UNION ALL</td><td>Combines results and retains duplicates.</td></tr>
+<tr><td>INTERSECT</td><td>Returns common rows.</td></tr>
+<tr><td>EXCEPT</td><td>Returns rows from the first query that are absent in the second.</td></tr>
+</table>
+
+<h3>Important Rules</h3>
+<ul>
+<li>Both SELECT queries must return the same number of columns.</li>
+<li>Corresponding columns must have compatible data types.</li>
+<li>Column names in the result are generally taken from the first SELECT.</li>
+<li>ORDER BY is applied to the combined result, at the end.</li>
+</ul>
+
+<h3>A. UNION</h3>
+<p>Combines results from two SELECT queries and removes duplicate rows.</p>
+
+<pre><code>SELECT emp_name FROM Employee
+
+UNION
+
+SELECT emp_name FROM Former_Employee;</code></pre>
+
+<p>Example output:</p>
+<table>
+<tr><th>Employee Name</th></tr>
+<tr><td>Akhil</td></tr>
+<tr><td>Ravi</td></tr>
+<tr><td>Priya</td></tr>
+<tr><td>Kiran</td></tr>
+<tr><td>Sneha</td></tr>
+<tr><td>Arjun</td></tr>
+<tr><td>Manoj</td></tr>
+<tr><td>Divya</td></tr>
+<tr><td>Rahul</td></tr>
+<tr><td>Meena</td></tr>
+<tr><td>Suresh</td></tr>
+<tr><td>Pavan</td></tr>
+<tr><td>Nisha</td></tr>
+<tr><td>Karthik</td></tr>
+</table>
+
+<h3>B. UNION ALL</h3>
+<p>Combines results without removing duplicate rows.</p>
+
+<pre><code>SELECT department FROM Employee
+
+UNION ALL
+
+SELECT department FROM Former_Employee;</code></pre>
+
+<div class="note">Remember: UNION removes duplicate complete rows. UNION ALL preserves all rows, including repeated values.</div>
+
+<h3>C. INTERSECT</h3>
+<p>Returns rows common to both SELECT queries.</p>
+
+<pre><code>SELECT department FROM Employee
+
+INTERSECT
+
+SELECT department FROM Former_Employee;</code></pre>
+
+<p>Expected result:</p>
+<table>
+<tr><th>Department</th></tr>
+<tr><td>IT</td></tr>
+<tr><td>HR</td></tr>
+<tr><td>Finance</td></tr>
+<tr><td>Sales</td></tr>
+</table>
+
+<h3>D. EXCEPT</h3>
+<p>Returns distinct rows from the first query that are not present in the second query.</p>
+
+<pre><code>SELECT department FROM Employee
+
+EXCEPT
+
+SELECT department FROM Former_Employee;</code></pre>
+
+<p>Expected result: No rows, because every department in Employee also exists in Former_Employee.</p>
+
+<div class="warning">
+MySQL 8.0.31 and later support INTERSECT and EXCEPT. For older MySQL versions, use JOIN or EXISTS-based alternatives. UNION and UNION ALL are supported in earlier versions too.
+</div>
+
+<h3>Alternative using EXISTS</h3>
+<pre><code>-- Common departments (INTERSECT alternative)
+
+SELECT DISTINCT e.department
+FROM Employee e
+WHERE EXISTS (
+    SELECT 1
+    FROM Former_Employee f
+    WHERE f.department = e.department
+);
+
+-- Departments only in Employee (EXCEPT alternative)
+
+SELECT DISTINCT e.department
+FROM Employee e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Former_Employee f
+    WHERE f.department = e.department
+);</code></pre>
+
+<h3>SET Operations Interview Questions</h3>
+<ol>
+<li>Difference between UNION and UNION ALL?</li>
+<li>Why should SELECT queries have compatible columns?</li>
+<li>How does INTERSECT work?</li>
+<li>What is the difference between EXCEPT and NOT IN?</li>
+<li>Can UNION combine data from different tables?</li>
+</ol>
+</section>
+
+<!-- VIEWS -->
+
+<section id="views">
+<h2>03. Views in SQL</h2>
+
+<p>A VIEW is a virtual table based on the result of a SQL SELECT statement. It allows users to access selected data without repeatedly writing complex queries.</p>
+
+<h3>Why do we use Views?</h3>
+<ul>
+<li>To simplify complex SQL queries.</li>
+<li>To restrict access to sensitive columns.</li>
+<li>To provide customized data to different users.</li>
+<li>To improve query reusability.</li>
+<li>To provide an abstraction over underlying tables.</li>
+</ul>
+
+<h3>Syntax: CREATE VIEW</h3>
+<pre><code>CREATE VIEW view_name AS
+SELECT column1, column2
+FROM table_name
+WHERE condition;</code></pre>
+
+<h3>Example 1: Create an IT Employee View</h3>
+<pre><code>CREATE VIEW IT_Employees AS
+SELECT emp_id, emp_name, salary
+FROM Employee
+WHERE department = 'IT';</code></pre>
+
+<h3>Display View</h3>
+<pre><code>SELECT * FROM IT_Employees;</code></pre>
+
+<p>Expected output:</p>
+<table>
+<tr><th>ID</th><th>Name</th><th>Salary</th></tr>
+<tr><td>101</td><td>Akhil</td><td>60000</td></tr>
+<tr><td>102</td><td>Ravi</td><td>45000</td></tr>
+<tr><td>107</td><td>Manoj</td><td>40000</td></tr>
+</table>
+
+<h3>Example 2: Create a High Salary View</h3>
+<pre><code>CREATE VIEW High_Salary_Employees AS
+SELECT emp_name, salary, department
+FROM Employee
+WHERE salary > 60000;
+
+SELECT * FROM High_Salary_Employees;</code></pre>
+
+<h3>Example 3: View with Aggregate Function</h3>
+<pre><code>CREATE VIEW Department_Salary AS
+SELECT
+    department,
+    COUNT(*) AS total_employees,
+    AVG(salary) AS average_salary
+FROM Employee
+GROUP BY department;
+
+SELECT * FROM Department_Salary;</code></pre>
+
+<h3>Modify a View</h3>
+<pre><code>CREATE OR REPLACE VIEW IT_Employees AS
+SELECT emp_id, emp_name, salary, city
+FROM Employee
+WHERE department = 'IT';</code></pre>
+
+<h3>Delete a View</h3>
+<pre><code>DROP VIEW IT_Employees;</code></pre>
+
+<h3>Update Data Through a View</h3>
+<pre><code>UPDATE IT_Employees
+SET salary = 62000
+WHERE emp_id = 101;</code></pre>
+
+<div class="warning">
+A simple updatable view may allow INSERT, UPDATE and DELETE. Views containing GROUP BY, aggregate functions, DISTINCT, UNION and certain other constructs are generally not updatable. A view does not normally store its own copy of the data.
+</div>
+
+<h3>Real-Time Example: Hide Employee Salary</h3>
+<pre><code>CREATE VIEW Employee_Public AS
+SELECT emp_id, emp_name, department, city
+FROM Employee;
+
+SELECT * FROM Employee_Public;</code></pre>
+
+<p>HR users can access the public employee details without seeing the salary column, provided they are granted access to this view rather than the underlying table.</p>
+</section>
+
+<!-- STORED PROCEDURES -->
+
+<section id="procedures">
+<h2>04. Stored Procedures in SQL</h2>
+
+<p>A Stored Procedure is a group of SQL statements stored inside the database that can be executed whenever required.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Code reusability.</li>
+<li>Reduced repeated SQL code.</li>
+<li>Centralized database logic.</li>
+<li>Can accept input and return output parameters.</li>
+<li>Can contain conditional and looping statements.</li>
+</ul>
+
+<h3>Basic Syntax</h3>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE procedure_name()
+BEGIN
+    SQL statements;
+END //
+
+DELIMITER ;
+
+CALL procedure_name();</code></pre>
+
+<h3>Example 1: Display All Employees</h3>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetEmployees()
+BEGIN
+    SELECT * FROM Employee;
+END //
+
+DELIMITER ;
+
+CALL GetEmployees();</code></pre>
+
+<h3>Example 2: Procedure with IN Parameter</h3>
+<p>IN parameter sends a value into the procedure.</p>
+
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetEmployeeByID(
+    IN p_id INT
+)
+BEGIN
+    SELECT *
+    FROM Employee
+    WHERE emp_id = p_id;
+END //
+
+DELIMITER ;
+
+CALL GetEmployeeByID(101);</code></pre>
+
+<h3>Example 3: Procedure with IN Parameter for Salary</h3>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetEmployeesBySalary(
+    IN min_salary DECIMAL(10,2)
+)
+BEGIN
+    SELECT emp_name, salary
+    FROM Employee
+    WHERE salary >= min_salary;
+END //
+
+DELIMITER ;
+
+CALL GetEmployeesBySalary(50000);</code></pre>
+
+<h3>Example 4: Procedure with OUT Parameter</h3>
+<p>OUT parameter returns a value from the procedure.</p>
+
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE GetTotalEmployees(
+    OUT total INT
+)
+BEGIN
+    SELECT COUNT(*)
+    INTO total
+    FROM Employee;
+END //
+
+DELIMITER ;
+
+CALL GetTotalEmployees(@total);
+
+SELECT @total AS TotalEmployees;</code></pre>
+
+<p>Output: 10</p>
+
+<h3>Example 5: Procedure with INOUT Parameter</h3>
+<p>INOUT parameter receives a value and returns its modified value.</p>
+
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE DoubleNumber(
+    INOUT num INT
+)
+BEGIN
+    SET num = num * 2;
+END //
+
+DELIMITER ;
+
+SET @value = 10;
+
+CALL DoubleNumber(@value);
+
+SELECT @value;</code></pre>
+
+<p>Output: 20</p>
+
+<h3>Example 6: Procedure with IF ELSE</h3>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE CheckSalary(
+    IN p_salary DECIMAL(10,2)
+)
+BEGIN
+    IF p_salary >= 60000 THEN
+        SELECT 'High Salary' AS Result;
+    ELSE
+        SELECT 'Normal Salary' AS Result;
+    END IF;
+END //
+
+DELIMITER ;
+
+CALL CheckSalary(75000);</code></pre>
+
+<h3>Delete a Stored Procedure</h3>
+<pre><code>DROP PROCEDURE GetEmployees;</code></pre>
+
+<h3>View Stored Procedures</h3>
+<pre><code>SHOW PROCEDURE STATUS
+WHERE Db = 'CompanyDB';</code></pre>
+
+<div class="note">DELIMITER // is a MySQL client command used to change the statement terminator temporarily so that semicolons inside the procedure body do not end the CREATE PROCEDURE statement.</div>
+</section>
+
+<!-- FUNCTIONS -->
+
+<section id="functions">
+<h2>05. Stored Functions in SQL</h2>
+
+<p>A Stored Function is a database program that accepts parameters, performs operations and returns a single value using RETURN.</p>
+
+<h3>Syntax</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION function_name(parameters)
+RETURNS data_type
+DETERMINISTIC
+BEGIN
+    DECLARE variable_name data_type;
+
+    -- SQL statements
+
+    RETURN variable_name;
+END //
+
+DELIMITER ;</code></pre>
+
+<h3>Example 1: Function to Add Two Numbers</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION AddNumbers(
+    a INT,
+    b INT
+)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN a + b;
+END //
+
+DELIMITER ;
+
+SELECT AddNumbers(10,20) AS Result;</code></pre>
+
+<p>Output: 30</p>
+
+<h3>Example 2: Function to Calculate Annual Salary</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION AnnualSalary(
+    monthly_salary DECIMAL(10,2)
+)
+RETURNS DECIMAL(12,2)
+DETERMINISTIC
+BEGIN
+    RETURN monthly_salary * 12;
+END //
+
+DELIMITER ;
+
+SELECT AnnualSalary(50000) AS AnnualSalary;</code></pre>
+
+<p>Output: 600000</p>
+
+<h3>Example 3: Function to Calculate Bonus</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION CalculateBonus(
+    salary DECIMAL(10,2)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    RETURN salary * 0.10;
+END //
+
+DELIMITER ;
+
+SELECT
+    emp_name,
+    salary,
+    CalculateBonus(salary) AS Bonus
+FROM Employee;</code></pre>
+
+<h3>Example 4: Function with IF ELSE</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION SalaryGrade(
+    salary DECIMAL(10,2)
+)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF salary >= 80000 THEN
+        RETURN 'Grade A';
+    ELSEIF salary >= 50000 THEN
+        RETURN 'Grade B';
+    ELSE
+        RETURN 'Grade C';
+    END IF;
+END //
+
+DELIMITER ;
+
+SELECT
+    emp_name,
+    salary,
+    SalaryGrade(salary) AS Grade
+FROM Employee;</code></pre>
+
+<h3>Example 5: Function to Count Employees in a Department</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION DepartmentCount(
+    p_department VARCHAR(30)
+)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE total INT;
+
+    SELECT COUNT(*)
+    INTO total
+    FROM Employee
+    WHERE department = p_department;
+
+    RETURN total;
+END //
+
+DELIMITER ;
+
+SELECT DepartmentCount('IT') AS TotalITEmployees;</code></pre>
+
+<p>Output: 3</p>
+
+<h3>Example 6: Function to Calculate Tax</h3>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION CalculateTax(
+    salary DECIMAL(10,2)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE tax DECIMAL(10,2);
+
+    IF salary > 70000 THEN
+        SET tax = salary * 0.10;
+    ELSE
+        SET tax = salary * 0.05;
+    END IF;
+
+    RETURN tax;
+END //
+
+DELIMITER ;
+
+SELECT
+    emp_name,
+    salary,
+    CalculateTax(salary) AS Tax
+FROM Employee;</code></pre>
+
+<h3>Delete a Function</h3>
+<pre><code>DROP FUNCTION AddNumbers;</code></pre>
+
+<h3>View Stored Functions</h3>
+<pre><code>SHOW FUNCTION STATUS
+WHERE Db = 'CompanyDB';</code></pre>
+
+<div class="warning">
+DETERMINISTIC means the same inputs produce the same result. Use it only when that is actually true. Functions that read database data can use READS SQL DATA. Stored function creation and execution may also depend on server privileges and binary logging configuration.
+</div>
+</section>
+
+<!-- DIFFERENCES -->
+
+<section id="differences">
+<h2>06. Important Differences</h2>
+
+<h3>UNION vs UNION ALL</h3>
+<table>
+<tr><th>UNION</th><th>UNION ALL</th></tr>
+<tr><td>Removes duplicate rows.</td><td>Retains duplicate rows.</td></tr>
+<tr><td>Usually performs duplicate elimination.</td><td>Usually requires less processing.</td></tr>
+<tr><td>Used when unique results are required.</td><td>Used when all records are required.</td></tr>
+</table>
+
+<h3>View vs Table</h3>
+<table>
+<tr><th>Table</th><th>View</th></tr>
+<tr><td>Stores actual data.</td><td>Stores a query definition.</td></tr>
+<tr><td>Contains records.</td><td>Displays query results.</td></tr>
+<tr><td>Can have indexes.</td><td>Regular views do not have independent indexes.</td></tr>
+</table>
+
+<h3>Stored Procedure vs Stored Function</h3>
+<table>
+<tr><th>Stored Procedure</th><th>Stored Function</th></tr>
+<tr><td>Created using CREATE PROCEDURE.</td><td>Created using CREATE FUNCTION.</td></tr>
+<tr><td>Executed using CALL.</td><td>Used in SQL expressions.</td></tr>
+<tr><td>Can return result sets.</td><td>Returns a single value.</td></tr>
+<tr><td>Supports IN, OUT, INOUT parameters.</td><td>Uses input parameters.</td></tr>
+<tr><td>Does not require RETURN.</td><td>Requires RETURN.</td></tr>
+<tr><td>Can be used for multi-step operations.</td><td>Useful for reusable calculations.</td></tr>
+</table>
+
+<h3>IN vs OUT vs INOUT</h3>
+<table>
+<tr><th>Parameter</th><th>Purpose</th></tr>
+<tr><td>IN</td><td>Pass input into a procedure.</td></tr>
+<tr><td>OUT</td><td>Return output from a procedure.</td></tr>
+<tr><td>INOUT</td><td>Pass input and return modified output.</td></tr>
+</table>
+
+<h3>Procedure vs Function: Interview Example</h3>
+<pre><code>-- Procedure
+CALL GetEmployeeByID(101);
+
+-- Function
+SELECT AnnualSalary(50000);</code></pre>
+
+</section>
+
+<!-- CODING PROBLEMS -->
+
+<section id="problems">
+<h2>07. Company-Based SQL Coding Problems with Solutions</h2>
+
+<div class="question">
+<strong>Q1. Combine current and former employee names without duplicates.</strong>
+<pre><code>SELECT emp_name FROM Employee
+UNION
+SELECT emp_name FROM Former_Employee;</code></pre>
+<button onclick="toggle('a1')">Show Explanation</button>
+<div class="answer" id="a1">UNION combines both query results and eliminates duplicate complete rows.</div>
+</div>
+
+<div class="question">
+<strong>Q2. Display all employee records including duplicates from both tables.</strong>
+<pre><code>SELECT emp_name, salary FROM Employee
+UNION ALL
+SELECT emp_name, salary FROM Former_Employee;</code></pre>
+<button onclick="toggle('a2')">Show Explanation</button>
+<div class="answer" id="a2">UNION ALL retains every matching row, including duplicates.</div>
+</div>
+
+<div class="question">
+<strong>Q3. Create a view for employees earning above 50000.</strong>
+<pre><code>CREATE VIEW Salary_View AS
+SELECT emp_id, emp_name, salary
+FROM Employee
+WHERE salary > 50000;
+
+SELECT * FROM Salary_View;</code></pre>
+<button onclick="toggle('a3')">Show Explanation</button>
+<div class="answer" id="a3">The view stores the SELECT definition and displays employees whose current salary exceeds 50000.</div>
+</div>
+
+<div class="question">
+<strong>Q4. Create a procedure to display employees by department.</strong>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE EmployeesByDepartment(
+    IN p_department VARCHAR(30)
+)
+BEGIN
+    SELECT *
+    FROM Employee
+    WHERE department = p_department;
+END //
+
+DELIMITER ;
+
+CALL EmployeesByDepartment('IT');</code></pre>
+<button onclick="toggle('a4')">Show Explanation</button>
+<div class="answer" id="a4">The department is supplied as an IN parameter. The procedure returns matching employees.</div>
+</div>
+
+<div class="question">
+<strong>Q5. Create a procedure to return total salary.</strong>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE TotalSalary(
+    OUT total DECIMAL(12,2)
+)
+BEGIN
+    SELECT SUM(salary)
+    INTO total
+    FROM Employee;
+END //
+
+DELIMITER ;
+
+CALL TotalSalary(@result);
+SELECT @result;</code></pre>
+<button onclick="toggle('a5')">Show Explanation</button>
+<div class="answer" id="a5">SUM calculates the total salary and INTO assigns it to the OUT parameter.</div>
+</div>
+
+<div class="question">
+<strong>Q6. Create a function to calculate 15% bonus.</strong>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION Bonus15(
+    salary DECIMAL(10,2)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    RETURN salary * 0.15;
+END //
+
+DELIMITER ;
+
+SELECT Bonus15(60000);</code></pre>
+<button onclick="toggle('a6')">Show Explanation</button>
+<div class="answer" id="a6">The function returns 15% of the given salary. Result: 9000.</div>
+</div>
+
+<div class="question">
+<strong>Q7. Create a function to check whether a number is even or odd.</strong>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION EvenOdd(n INT)
+RETURNS VARCHAR(10)
+DETERMINISTIC
+BEGIN
+    IF n % 2 = 0 THEN
+        RETURN 'Even';
+    ELSE
+        RETURN 'Odd';
+    END IF;
+END //
+
+DELIMITER ;
+
+SELECT EvenOdd(25);</code></pre>
+<button onclick="toggle('a7')">Show Explanation</button>
+<div class="answer" id="a7">The modulus operator checks the remainder after division by 2. Result: Odd.</div>
+</div>
+
+<div class="question">
+<strong>Q8. Create a function to find the experience category based on years.</strong>
+<pre><code>DELIMITER //
+
+CREATE FUNCTION ExperienceLevel(years INT)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF years < 2 THEN
+        RETURN 'Fresher';
+    ELSEIF years <= 5 THEN
+        RETURN 'Mid Level';
+    ELSE
+        RETURN 'Senior';
+    END IF;
+END //
+
+DELIMITER ;
+
+SELECT ExperienceLevel(4);</code></pre>
+<button onclick="toggle('a8')">Show Explanation</button>
+<div class="answer" id="a8">The function checks the years of experience and returns a category. Result: Mid Level.</div>
+</div>
+
+<div class="question">
+<strong>Q9. Create a view showing department-wise maximum salary.</strong>
+<pre><code>CREATE VIEW Department_Max_Salary AS
+SELECT department, MAX(salary) AS max_salary
+FROM Employee
+GROUP BY department;
+
+SELECT * FROM Department_Max_Salary;</code></pre>
+<button onclick="toggle('a9')">Show Explanation</button>
+<div class="answer" id="a9">GROUP BY groups employees by department and MAX finds the highest salary in each group.</div>
+</div>
+
+<div class="question">
+<strong>Q10. Create a procedure that checks whether an employee exists.</strong>
+<pre><code>DELIMITER //
+
+CREATE PROCEDURE CheckEmployee(
+    IN p_id INT
+)
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM Employee
+        WHERE emp_id = p_id
+    ) THEN
+        SELECT 'Employee Found' AS Result;
+    ELSE
+        SELECT 'Employee Not Found' AS Result;
+    END IF;
+END //
+
+DELIMITER ;
+
+CALL CheckEmployee(101);</code></pre>
+<button onclick="toggle('a10')">Show Explanation</button>
+<div class="answer" id="a10">EXISTS checks whether the employee ID is present in the Employee table.</div>
+</div>
+
+</section>
+
+<!-- PRACTICE -->
+
+<section id="practice">
+<h2>08. Student Practice Questions</h2>
+
+<p>Write SQL queries independently. These questions cover the concepts taught in this session.</p>
+
+<h3>SET Operations</h3>
+<ol>
+<li>Display all unique department names from Employee and Former_Employee.</li>
+<li>Display all employee names using UNION ALL.</li>
+<li>Find departments common to both employee tables using INTERSECT.</li>
+<li>Find departments present only in Employee using EXCEPT.</li>
+</ol>
+
+<h3>Views</h3>
+<ol start="5">
+<li>Create a view displaying employees earning above 70000.</li>
+<li>Create a view displaying employee ID, name and department only.</li>
+<li>Create a view showing department-wise average salary.</li>
+<li>Modify an existing view to include employee city.</li>
+<li>Delete a view from the database.</li>
+</ol>
+
+<h3>Stored Procedures</h3>
+<ol start="10">
+<li>Write a procedure to display all employees.</li>
+<li>Write a procedure to search an employee using ID.</li>
+<li>Write a procedure to find employees earning above a given salary.</li>
+<li>Write a procedure to return total employee count using OUT.</li>
+<li>Write a procedure to calculate the square of a number using INOUT.</li>
+</ol>
+
+<h3>Stored Functions</h3>
+<ol start="15">
+<li>Create a function to calculate the square of a number.</li>
+<li>Create a function to calculate annual salary.</li>
+<li>Create a function to calculate 20% bonus.</li>
+<li>Create a function to return salary grade.</li>
+<li>Create a function to check whether a number is prime.</li>
+<li>Create a function to calculate the total employees in a department.</li>
+</ol>
+
+<div class="note">
+<strong>Faculty Activity:</strong> Allocate 40 minutes for coding. Ask students to execute their stored procedures using CALL and stored functions using SELECT.
+</div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+<h2>09. Interactive SQL Quiz</h2>
+<p>Test your understanding of SET operations, views, stored procedures and functions.</p>
+
+<div id="quizQuestions"></div>
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+<button onclick="location.reload()">Reset Quiz</button>
+
+<div id="quizResult"></div>
+</section>
+
+<section>
+<h2>10. Learning Outcomes</h2>
+<ul>
+<li>Understand and apply UNION and UNION ALL.</li>
+<li>Understand INTERSECT and EXCEPT.</li>
+<li>Create, modify and drop SQL views.</li>
+<li>Write stored procedures with IN, OUT and INOUT parameters.</li>
+<li>Use IF ELSE inside stored procedures.</li>
+<li>Create stored functions using RETURN.</li>
+<li>Use functions for calculations and reusable business logic.</li>
+<li>Solve practical SQL interview problems.</li>
+</ul>
+
+<div class="note">
+<strong>Faculty Challenge:</strong> Ask each student to create one view, one procedure with an IN parameter, one procedure with an OUT parameter and two stored functions without referring to notes.
+</div>
+</section>
+
+</div>
+
+<footer>
+<h3>MEGHA2027BATCH</h3>
+<p>SQL Training | Day 03</p>
+<p>Learn • Practice • Execute • Succeed</p>
+</footer>
+
+<script>
+function toggle(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+const topics = [
+    "setup","set","views","procedures",
+    "functions","differences","problems","practice"
+];
+
+const completed = new Set();
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            completed.add(entry.target.id);
+            const count = completed.size;
+            document.getElementById("progressText").textContent =
+                `${count} of ${topics.length} topics visited`;
+            document.getElementById("progressFill").style.width =
+                (count/topics.length*100) + "%";
+        }
+    });
+},{threshold:0.3});
+
+topics.forEach(id => {
+    const section = document.getElementById(id);
+    if(section) observer.observe(section);
+});
+
+const questions = [
+{
+q:"Which SET operator removes duplicate rows?",
+o:["UNION ALL","UNION","JOIN","ORDER BY"],
+a:1,
+e:"UNION removes duplicate complete rows."
+},
+{
+q:"Which operator retains duplicate rows?",
+o:["UNION","INTERSECT","UNION ALL","EXCEPT"],
+a:2,
+e:"UNION ALL retains duplicates."
+},
+{
+q:"What is a SQL View?",
+o:["Physical database copy","Virtual table based on a query","Stored procedure","Database index"],
+a:1,
+e:"A regular view is based on a stored SELECT query."
+},
+{
+q:"Which command creates a view?",
+o:["MAKE VIEW","CREATE VIEW","NEW VIEW","ADD VIEW"],
+a:1,
+e:"CREATE VIEW creates a view."
+},
+{
+q:"Which command executes a stored procedure?",
+o:["RUN","EXECUTE FUNCTION","CALL","SELECT PROCEDURE"],
+a:2,
+e:"CALL executes a stored procedure in MySQL."
+},
+{
+q:"Which parameter returns a value from a procedure?",
+o:["IN","OUT","INPUT","RETURN"],
+a:1,
+e:"OUT sends a value back from the procedure."
+},
+{
+q:"Which parameter accepts input and returns modified output?",
+o:["IN","OUT","INOUT","NONE"],
+a:2,
+e:"INOUT accepts and returns a value."
+},
+{
+q:"Which statement is required in a stored function?",
+o:["RETURN","CALL","UNION","DROP"],
+a:0,
+e:"A stored function returns a value using RETURN."
+},
+{
+q:"Which command deletes a view?",
+o:["DELETE VIEW","REMOVE VIEW","DROP VIEW","CLEAR VIEW"],
+a:2,
+e:"DROP VIEW deletes the view definition."
+},
+{
+q:"Can a stored function be used inside SELECT?",
+o:["No","Yes","Only with CALL","Only with JOIN"],
+a:1,
+e:"Stored functions can be used in SQL expressions such as SELECT."
+},
+{
+q:"Which MySQL version introduced INTERSECT and EXCEPT support?",
+o:["5.7","8.0.15","8.0.31","5.5"],
+a:2,
+e:"MySQL 8.0.31 introduced INTERSECT and EXCEPT."
+},
+{
+q:"What does DETERMINISTIC mean?",
+o:["Always returns NULL","Same input produces same output","Deletes data","Creates a table"],
+a:1,
+e:"A deterministic function returns the same result for the same inputs."
+}
+];
+
+const quizContainer = document.getElementById("quizQuestions");
+
+questions.forEach((q,i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+
+    const heading = document.createElement("strong");
+    heading.textContent = `${i+1}. ${q.q}`;
+    div.appendChild(heading);
+
+    q.o.forEach((option,j) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.marginTop = "8px";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q"+i;
+        input.value = j;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" "+option));
+        div.appendChild(label);
+    });
+
+    quizContainer.appendChild(div);
+});
+
+function submitQuiz() {
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if(selected) {
+            attempted++;
+            if(Number(selected.value) === q.a) score++;
+        }
+    });
+
+    const result = document.getElementById("quizResult");
+    result.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Your Score: ${score}/${questions.length}`;
+    result.appendChild(heading);
+
+    const summary = document.createElement("p");
+    summary.textContent =
+        `Attempted: ${attempted}/${questions.length} | Correct: ${score} | Incorrect: ${attempted-score}`;
+    result.appendChild(summary);
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        const feedback = document.createElement("p");
+        feedback.textContent =
+            `${i+1}. ${selected && Number(selected.value) === q.a
+            ? "Correct"
+            : "Incorrect"} – ${q.e}`;
+
+        result.appendChild(feedback);
+    });
+
+    result.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
