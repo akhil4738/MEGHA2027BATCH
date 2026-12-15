@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SQL Day 03 | SET, Views, Procedures & Functions</title>
+<title>SQL Day 03 | Joins & Subqueries</title>
 
 <style>
 :root {
@@ -107,8 +107,8 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 <header>
     <span class="tag">MEGHA2027BATCH | SQL TRAINING</span>
     <h1>SQL – DAY 03</h1>
-    <h2 style="color:white">SET Operations, Views, Stored Procedures & Functions</h2>
-    <p>Advanced MySQL Programming and Database Management</p>
+    <h2 style="color:white">Joins & Subqueries</h2>
+    <p>Master table relationships, nested queries and company-based SQL problems.</p>
 </header>
 
 <div class="container">
@@ -123,11 +123,11 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 
 <nav>
     <a href="#setup">Database Setup</a>
-    <a href="#set">SET Operations</a>
-    <a href="#views">Views</a>
-    <a href="#procedures">Procedures</a>
-    <a href="#functions">Functions</a>
-    <a href="#differences">Differences</a>
+    <a href="#joins">SQL Joins</a>
+    <a href="#types">Join Types</a>
+    <a href="#subqueries">Subqueries</a>
+    <a href="#operators">Operators</a>
+    <a href="#correlated">Correlated Queries</a>
     <a href="#problems">Coding Problems</a>
     <a href="#practice">Practice</a>
     <a href="#quiz">Quiz</a>
@@ -138,815 +138,649 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 <section id="setup">
 <h2>01. Database Setup</h2>
 
-<p>We will use an Employee Management Database to understand all four topics.</p>
+<p>We will use Employee and Department tables throughout this lesson.</p>
 
 <h3>Create Database</h3>
 <pre><code>CREATE DATABASE CompanyDB;
-
 USE CompanyDB;</code></pre>
+
+<h3>Create Department Table</h3>
+<pre><code>CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    location VARCHAR(50)
+);
+
+INSERT INTO Department VALUES
+(10, 'IT', 'Hyderabad'),
+(20, 'HR', 'Bangalore'),
+(30, 'Finance', 'Chennai'),
+(40, 'Sales', 'Mumbai'),
+(50, 'Marketing', 'Pune');</code></pre>
 
 <h3>Create Employee Table</h3>
 <pre><code>CREATE TABLE Employee (
     emp_id INT PRIMARY KEY,
     emp_name VARCHAR(50),
     salary DECIMAL(10,2),
-    department VARCHAR(30),
-    city VARCHAR(30)
+    dept_id INT,
+    manager_id INT
 );
 
 INSERT INTO Employee VALUES
-(101,'Akhil',60000,'IT','Hyderabad'),
-(102,'Ravi',45000,'IT','Hyderabad'),
-(103,'Priya',75000,'HR','Bangalore'),
-(104,'Kiran',35000,'HR','Bangalore'),
-(105,'Sneha',90000,'Finance','Chennai'),
-(106,'Arjun',55000,'Finance','Chennai'),
-(107,'Manoj',40000,'IT','Hyderabad'),
-(108,'Divya',80000,'Sales','Mumbai'),
-(109,'Rahul',30000,'Sales','Mumbai'),
-(110,'Meena',65000,'Sales','Mumbai');</code></pre>
-
-<h3>Create Second Employee Table</h3>
-<pre><code>CREATE TABLE Former_Employee (
-    emp_id INT,
-    emp_name VARCHAR(50),
-    salary DECIMAL(10,2),
-    department VARCHAR(30),
-    city VARCHAR(30)
-);
-
-INSERT INTO Former_Employee VALUES
-(201,'Suresh',50000,'IT','Hyderabad'),
-(202,'Pavan',42000,'HR','Bangalore'),
-(203,'Nisha',70000,'Finance','Chennai'),
-(204,'Karthik',38000,'Sales','Mumbai');</code></pre>
+(101,'Akhil',60000,10,NULL),
+(102,'Ravi',45000,10,101),
+(103,'Priya',75000,20,NULL),
+(104,'Kiran',35000,20,103),
+(105,'Sneha',90000,30,NULL),
+(106,'Arjun',55000,30,105),
+(107,'Manoj',40000,10,101),
+(108,'Divya',80000,40,NULL),
+(109,'Rahul',30000,NULL,101),
+(110,'Meena',65000,40,108);</code></pre>
 
 <h3>Verify Records</h3>
 <pre><code>SELECT * FROM Employee;
+SELECT * FROM Department;</code></pre>
 
-SELECT * FROM Former_Employee;</code></pre>
+<table>
+<tr><th>ID</th><th>Employee</th><th>Salary</th><th>Dept ID</th></tr>
+<tr><td>101</td><td>Akhil</td><td>60000</td><td>10</td></tr>
+<tr><td>102</td><td>Ravi</td><td>45000</td><td>10</td></tr>
+<tr><td>103</td><td>Priya</td><td>75000</td><td>20</td></tr>
+<tr><td>104</td><td>Kiran</td><td>35000</td><td>20</td></tr>
+<tr><td>105</td><td>Sneha</td><td>90000</td><td>30</td></tr>
+<tr><td>106</td><td>Arjun</td><td>55000</td><td>30</td></tr>
+<tr><td>107</td><td>Manoj</td><td>40000</td><td>10</td></tr>
+<tr><td>108</td><td>Divya</td><td>80000</td><td>40</td></tr>
+<tr><td>109</td><td>Rahul</td><td>30000</td><td>NULL</td></tr>
+<tr><td>110</td><td>Meena</td><td>65000</td><td>40</td></tr>
+</table>
 
-<div class="note">Faculty instruction: Execute all database setup queries first. Use the same database for the examples throughout this lesson.</div>
+<div class="note">Execute the CREATE TABLE and INSERT statements before practising the queries.</div>
 </section>
 
-<!-- SET OPERATIONS -->
+<!-- JOINS -->
 
-<section id="set">
-<h2>02. SET Operations in SQL</h2>
+<section id="joins">
+<h2>02. Introduction to SQL Joins</h2>
 
-<p>SET operations combine the results of two or more SELECT queries into a single result.</p>
+<p>A JOIN combines records from two or more tables using a related column between them.</p>
 
-<h3>Types of SET Operations</h3>
-
-<table>
-<tr><th>Operation</th><th>Purpose</th></tr>
-<tr><td>UNION</td><td>Combines results and removes duplicates.</td></tr>
-<tr><td>UNION ALL</td><td>Combines results and retains duplicates.</td></tr>
-<tr><td>INTERSECT</td><td>Returns common rows.</td></tr>
-<tr><td>EXCEPT</td><td>Returns rows from the first query that are absent in the second.</td></tr>
-</table>
-
-<h3>Important Rules</h3>
+<h3>Why do we use Joins?</h3>
 <ul>
-<li>Both SELECT queries must return the same number of columns.</li>
-<li>Corresponding columns must have compatible data types.</li>
-<li>Column names in the result are generally taken from the first SELECT.</li>
-<li>ORDER BY is applied to the combined result, at the end.</li>
-</ul>
-
-<h3>A. UNION</h3>
-<p>Combines results from two SELECT queries and removes duplicate rows.</p>
-
-<pre><code>SELECT emp_name FROM Employee
-
-UNION
-
-SELECT emp_name FROM Former_Employee;</code></pre>
-
-<p>Example output:</p>
-<table>
-<tr><th>Employee Name</th></tr>
-<tr><td>Akhil</td></tr>
-<tr><td>Ravi</td></tr>
-<tr><td>Priya</td></tr>
-<tr><td>Kiran</td></tr>
-<tr><td>Sneha</td></tr>
-<tr><td>Arjun</td></tr>
-<tr><td>Manoj</td></tr>
-<tr><td>Divya</td></tr>
-<tr><td>Rahul</td></tr>
-<tr><td>Meena</td></tr>
-<tr><td>Suresh</td></tr>
-<tr><td>Pavan</td></tr>
-<tr><td>Nisha</td></tr>
-<tr><td>Karthik</td></tr>
-</table>
-
-<h3>B. UNION ALL</h3>
-<p>Combines results without removing duplicate rows.</p>
-
-<pre><code>SELECT department FROM Employee
-
-UNION ALL
-
-SELECT department FROM Former_Employee;</code></pre>
-
-<div class="note">Remember: UNION removes duplicate complete rows. UNION ALL preserves all rows, including repeated values.</div>
-
-<h3>C. INTERSECT</h3>
-<p>Returns rows common to both SELECT queries.</p>
-
-<pre><code>SELECT department FROM Employee
-
-INTERSECT
-
-SELECT department FROM Former_Employee;</code></pre>
-
-<p>Expected result:</p>
-<table>
-<tr><th>Department</th></tr>
-<tr><td>IT</td></tr>
-<tr><td>HR</td></tr>
-<tr><td>Finance</td></tr>
-<tr><td>Sales</td></tr>
-</table>
-
-<h3>D. EXCEPT</h3>
-<p>Returns distinct rows from the first query that are not present in the second query.</p>
-
-<pre><code>SELECT department FROM Employee
-
-EXCEPT
-
-SELECT department FROM Former_Employee;</code></pre>
-
-<p>Expected result: No rows, because every department in Employee also exists in Former_Employee.</p>
-
-<div class="warning">
-MySQL 8.0.31 and later support INTERSECT and EXCEPT. For older MySQL versions, use JOIN or EXISTS-based alternatives. UNION and UNION ALL are supported in earlier versions too.
-</div>
-
-<h3>Alternative using EXISTS</h3>
-<pre><code>-- Common departments (INTERSECT alternative)
-
-SELECT DISTINCT e.department
-FROM Employee e
-WHERE EXISTS (
-    SELECT 1
-    FROM Former_Employee f
-    WHERE f.department = e.department
-);
-
--- Departments only in Employee (EXCEPT alternative)
-
-SELECT DISTINCT e.department
-FROM Employee e
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Former_Employee f
-    WHERE f.department = e.department
-);</code></pre>
-
-<h3>SET Operations Interview Questions</h3>
-<ol>
-<li>Difference between UNION and UNION ALL?</li>
-<li>Why should SELECT queries have compatible columns?</li>
-<li>How does INTERSECT work?</li>
-<li>What is the difference between EXCEPT and NOT IN?</li>
-<li>Can UNION combine data from different tables?</li>
-</ol>
-</section>
-
-<!-- VIEWS -->
-
-<section id="views">
-<h2>03. Views in SQL</h2>
-
-<p>A VIEW is a virtual table based on the result of a SQL SELECT statement. It allows users to access selected data without repeatedly writing complex queries.</p>
-
-<h3>Why do we use Views?</h3>
-<ul>
-<li>To simplify complex SQL queries.</li>
-<li>To restrict access to sensitive columns.</li>
-<li>To provide customized data to different users.</li>
-<li>To improve query reusability.</li>
-<li>To provide an abstraction over underlying tables.</li>
-</ul>
-
-<h3>Syntax: CREATE VIEW</h3>
-<pre><code>CREATE VIEW view_name AS
-SELECT column1, column2
-FROM table_name
-WHERE condition;</code></pre>
-
-<h3>Example 1: Create an IT Employee View</h3>
-<pre><code>CREATE VIEW IT_Employees AS
-SELECT emp_id, emp_name, salary
-FROM Employee
-WHERE department = 'IT';</code></pre>
-
-<h3>Display View</h3>
-<pre><code>SELECT * FROM IT_Employees;</code></pre>
-
-<p>Expected output:</p>
-<table>
-<tr><th>ID</th><th>Name</th><th>Salary</th></tr>
-<tr><td>101</td><td>Akhil</td><td>60000</td></tr>
-<tr><td>102</td><td>Ravi</td><td>45000</td></tr>
-<tr><td>107</td><td>Manoj</td><td>40000</td></tr>
-</table>
-
-<h3>Example 2: Create a High Salary View</h3>
-<pre><code>CREATE VIEW High_Salary_Employees AS
-SELECT emp_name, salary, department
-FROM Employee
-WHERE salary > 60000;
-
-SELECT * FROM High_Salary_Employees;</code></pre>
-
-<h3>Example 3: View with Aggregate Function</h3>
-<pre><code>CREATE VIEW Department_Salary AS
-SELECT
-    department,
-    COUNT(*) AS total_employees,
-    AVG(salary) AS average_salary
-FROM Employee
-GROUP BY department;
-
-SELECT * FROM Department_Salary;</code></pre>
-
-<h3>Modify a View</h3>
-<pre><code>CREATE OR REPLACE VIEW IT_Employees AS
-SELECT emp_id, emp_name, salary, city
-FROM Employee
-WHERE department = 'IT';</code></pre>
-
-<h3>Delete a View</h3>
-<pre><code>DROP VIEW IT_Employees;</code></pre>
-
-<h3>Update Data Through a View</h3>
-<pre><code>UPDATE IT_Employees
-SET salary = 62000
-WHERE emp_id = 101;</code></pre>
-
-<div class="warning">
-A simple updatable view may allow INSERT, UPDATE and DELETE. Views containing GROUP BY, aggregate functions, DISTINCT, UNION and certain other constructs are generally not updatable. A view does not normally store its own copy of the data.
-</div>
-
-<h3>Real-Time Example: Hide Employee Salary</h3>
-<pre><code>CREATE VIEW Employee_Public AS
-SELECT emp_id, emp_name, department, city
-FROM Employee;
-
-SELECT * FROM Employee_Public;</code></pre>
-
-<p>HR users can access the public employee details without seeing the salary column, provided they are granted access to this view rather than the underlying table.</p>
-</section>
-
-<!-- STORED PROCEDURES -->
-
-<section id="procedures">
-<h2>04. Stored Procedures in SQL</h2>
-
-<p>A Stored Procedure is a group of SQL statements stored inside the database that can be executed whenever required.</p>
-
-<h3>Advantages</h3>
-<ul>
-<li>Code reusability.</li>
-<li>Reduced repeated SQL code.</li>
-<li>Centralized database logic.</li>
-<li>Can accept input and return output parameters.</li>
-<li>Can contain conditional and looping statements.</li>
+<li>Retrieve related data from multiple tables.</li>
+<li>Connect employees with departments.</li>
+<li>Generate reports using multiple tables.</li>
+<li>Avoid unnecessary data duplication.</li>
 </ul>
 
 <h3>Basic Syntax</h3>
-<pre><code>DELIMITER //
+<pre><code>SELECT columns
+FROM table1
+JOIN table2
+ON table1.common_column = table2.common_column;</code></pre>
 
-CREATE PROCEDURE procedure_name()
-BEGIN
-    SQL statements;
-END //
+<h3>Example: Display employee names with department names.</h3>
+<pre><code>SELECT
+    e.emp_name,
+    d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
 
-DELIMITER ;
+<p>Dry Run:</p>
+<pre><code>Step 1: Read Employee table.
+Step 2: Read Department table.
+Step 3: Compare Employee.dept_id
+        with Department.dept_id.
+Step 4: Display matching employee
+        and department details.</code></pre>
 
-CALL procedure_name();</code></pre>
+<table>
+<tr><th>Employee</th><th>Department</th></tr>
+<tr><td>Akhil</td><td>IT</td></tr>
+<tr><td>Ravi</td><td>IT</td></tr>
+<tr><td>Priya</td><td>HR</td></tr>
+<tr><td>Kiran</td><td>HR</td></tr>
+<tr><td>Sneha</td><td>Finance</td></tr>
+<tr><td>Arjun</td><td>Finance</td></tr>
+<tr><td>Manoj</td><td>IT</td></tr>
+<tr><td>Divya</td><td>Sales</td></tr>
+<tr><td>Meena</td><td>Sales</td></tr>
+</table>
+</section>
 
-<h3>Example 1: Display All Employees</h3>
-<pre><code>DELIMITER //
+<!-- JOIN TYPES -->
 
-CREATE PROCEDURE GetEmployees()
-BEGIN
-    SELECT * FROM Employee;
-END //
+<section id="types">
+<h2>03. Types of SQL Joins</h2>
 
-DELIMITER ;
+<h3>A. INNER JOIN</h3>
+<p>Returns only matching rows from both tables.</p>
 
-CALL GetEmployees();</code></pre>
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
 
-<h3>Example 2: Procedure with IN Parameter</h3>
-<p>IN parameter sends a value into the procedure.</p>
+<div class="note">Rahul is excluded because his department ID is NULL. Marketing is also excluded because no employee belongs to that department.</div>
 
-<pre><code>DELIMITER //
+<h3>B. LEFT JOIN (LEFT OUTER JOIN)</h3>
+<p>Returns all records from the left table and matching records from the right table. Unmatched right-side values appear as NULL.</p>
 
-CREATE PROCEDURE GetEmployeeByID(
-    IN p_id INT
-)
-BEGIN
-    SELECT *
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
+
+<p>Important output:</p>
+<table>
+<tr><th>Employee</th><th>Department</th></tr>
+<tr><td>Akhil</td><td>IT</td></tr>
+<tr><td>Ravi</td><td>IT</td></tr>
+<tr><td>Rahul</td><td>NULL</td></tr>
+</table>
+
+<h3>C. RIGHT JOIN (RIGHT OUTER JOIN)</h3>
+<p>Returns all records from the right table and matching records from the left table.</p>
+
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+RIGHT JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
+
+<p>Important output:</p>
+<table>
+<tr><th>Employee</th><th>Department</th></tr>
+<tr><td>Akhil</td><td>IT</td></tr>
+<tr><td>Priya</td><td>HR</td></tr>
+<tr><td>Divya</td><td>Sales</td></tr>
+<tr><td>NULL</td><td>Marketing</td></tr>
+</table>
+
+<h3>D. CROSS JOIN</h3>
+<p>Returns every possible combination of rows from both tables. This is called a Cartesian product.</p>
+
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+CROSS JOIN Department d;</code></pre>
+
+<div class="warning">There are 10 employees and 5 departments. CROSS JOIN returns 10 × 5 = 50 rows.</div>
+
+<h3>E. SELF JOIN</h3>
+<p>A Self JOIN joins a table with itself. It is useful for employee-manager relationships.</p>
+
+<pre><code>SELECT
+    e.emp_name AS Employee,
+    m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;</code></pre>
+
+<p>Expected output:</p>
+<table>
+<tr><th>Employee</th><th>Manager</th></tr>
+<tr><td>Akhil</td><td>NULL</td></tr>
+<tr><td>Ravi</td><td>Akhil</td></tr>
+<tr><td>Priya</td><td>NULL</td></tr>
+<tr><td>Kiran</td><td>Priya</td></tr>
+<tr><td>Sneha</td><td>NULL</td></tr>
+<tr><td>Arjun</td><td>Sneha</td></tr>
+<tr><td>Manoj</td><td>Akhil</td></tr>
+<tr><td>Divya</td><td>NULL</td></tr>
+<tr><td>Rahul</td><td>Akhil</td></tr>
+<tr><td>Meena</td><td>Divya</td></tr>
+</table>
+
+<h3>Join Comparison</h3>
+<table>
+<tr><th>Join</th><th>Result</th></tr>
+<tr><td>INNER JOIN</td><td>Only matching rows.</td></tr>
+<tr><td>LEFT JOIN</td><td>All left rows and matching right rows.</td></tr>
+<tr><td>RIGHT JOIN</td><td>All right rows and matching left rows.</td></tr>
+<tr><td>CROSS JOIN</td><td>All possible combinations.</td></tr>
+<tr><td>SELF JOIN</td><td>Joins a table with itself.</td></tr>
+</table>
+</section>
+
+<!-- SUBQUERIES -->
+
+<section id="subqueries">
+<h2>04. Introduction to Subqueries</h2>
+
+<p>A subquery is a SQL query written inside another SQL query. The inner query supplies a value or result set to the outer query.</p>
+
+<h3>General Syntax</h3>
+<pre><code>SELECT column_name
+FROM table_name
+WHERE column_name = (
+    SELECT column_name
+    FROM another_table
+);</code></pre>
+
+<h3>Example 1: Employees earning more than average salary.</h3>
+
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
     FROM Employee
-    WHERE emp_id = p_id;
-END //
+);</code></pre>
 
-DELIMITER ;
+<p>Dry Run:</p>
+<pre><code>Step 1: Inner query calculates AVG(salary).
 
-CALL GetEmployeeByID(101);</code></pre>
+Average = 57500
 
-<h3>Example 3: Procedure with IN Parameter for Salary</h3>
-<pre><code>DELIMITER //
+Step 2: Outer query checks each salary.
 
-CREATE PROCEDURE GetEmployeesBySalary(
-    IN min_salary DECIMAL(10,2)
-)
-BEGIN
-    SELECT emp_name, salary
+Step 3: Display salaries greater than 57500.</code></pre>
+
+<table>
+<tr><th>Employee</th><th>Salary</th></tr>
+<tr><td>Akhil</td><td>60000</td></tr>
+<tr><td>Priya</td><td>75000</td></tr>
+<tr><td>Sneha</td><td>90000</td></tr>
+<tr><td>Divya</td><td>80000</td></tr>
+<tr><td>Meena</td><td>65000</td></tr>
+</table>
+
+<h3>Example 2: Find employees working in IT.</h3>
+<pre><code>SELECT emp_name
+FROM Employee
+WHERE dept_id = (
+    SELECT dept_id
+    FROM Department
+    WHERE dept_name = 'IT'
+);</code></pre>
+
+<h3>Example 3: Find the highest-paid employee.</h3>
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+    SELECT MAX(salary)
     FROM Employee
-    WHERE salary >= min_salary;
-END //
+);</code></pre>
 
-DELIMITER ;
+<h3>Example 4: Find employees earning less than average salary.</h3>
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary < (
+    SELECT AVG(salary)
+    FROM Employee
+);</code></pre>
 
-CALL GetEmployeesBySalary(50000);</code></pre>
+<h3>Example 5: Find employees earning more than Akhil.</h3>
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+    SELECT salary
+    FROM Employee
+    WHERE emp_name = 'Akhil'
+);</code></pre>
 
-<h3>Example 4: Procedure with OUT Parameter</h3>
-<p>OUT parameter returns a value from the procedure.</p>
+</section>
 
-<pre><code>DELIMITER //
+<!-- SUBQUERY TYPES -->
 
-CREATE PROCEDURE GetTotalEmployees(
-    OUT total INT
-)
-BEGIN
+<section id="operators">
+<h2>05. Types of Subqueries & Operators</h2>
+
+<h3>A. Single-Row Subquery</h3>
+<p>Returns only one row.</p>
+
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM Employee
+);</code></pre>
+
+<h3>B. Multiple-Row Subquery</h3>
+<p>Returns multiple rows. Use IN, ANY or ALL as appropriate.</p>
+
+<pre><code>SELECT emp_name
+FROM Employee
+WHERE dept_id IN (
+    SELECT dept_id
+    FROM Department
+    WHERE location IN ('Hyderabad', 'Mumbai')
+);</code></pre>
+
+<h3>C. Nested Subquery</h3>
+<p>A subquery inside another subquery.</p>
+
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+    WHERE dept_id IN (
+        SELECT dept_id
+        FROM Department
+        WHERE location = 'Hyderabad'
+    )
+);</code></pre>
+
+<h3>D. Subquery in FROM</h3>
+<p>A subquery can act as a derived table.</p>
+
+<pre><code>SELECT dept_id, avg_salary
+FROM (
+    SELECT dept_id,
+           AVG(salary) AS avg_salary
+    FROM Employee
+    GROUP BY dept_id
+) AS DepartmentSalary
+WHERE avg_salary > 50000;</code></pre>
+
+<h3>E. IN Operator</h3>
+<p>Checks whether a value matches any value returned by a subquery.</p>
+
+<pre><code>SELECT emp_name
+FROM Employee
+WHERE dept_id IN (
+    SELECT dept_id
+    FROM Department
+    WHERE location = 'Hyderabad'
+);</code></pre>
+
+<h3>F. NOT IN Operator</h3>
+
+<pre><code>SELECT emp_name
+FROM Employee
+WHERE dept_id NOT IN (
+    SELECT dept_id
+    FROM Department
+);</code></pre>
+
+<div class="warning">NOT IN can behave unexpectedly if its subquery returns NULL. NOT EXISTS is generally safer for exclusion queries.</div>
+
+<h3>G. ANY Operator</h3>
+<p>Condition must be true for at least one value returned by the subquery.</p>
+
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > ANY (
+    SELECT salary
+    FROM Employee
+    WHERE dept_id = 20
+);</code></pre>
+
+<p>Department 20 salaries are 75000 and 35000. The salary must exceed at least one of these values.</p>
+
+<h3>H. ALL Operator</h3>
+<p>Condition must be true for every value returned by the subquery.</p>
+
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > ALL (
+    SELECT salary
+    FROM Employee
+    WHERE dept_id = 20
+);</code></pre>
+
+<p>The salary must exceed both 75000 and 35000.</p>
+
+<h3>I. EXISTS Operator</h3>
+<p>Returns TRUE when the subquery returns at least one row.</p>
+
+<pre><code>SELECT dept_name
+FROM Department d
+WHERE EXISTS (
+    SELECT 1
+    FROM Employee e
+    WHERE e.dept_id = d.dept_id
+);</code></pre>
+
+<h3>J. NOT EXISTS Operator</h3>
+<p>Find departments without employees.</p>
+
+<pre><code>SELECT dept_name
+FROM Department d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Employee e
+    WHERE e.dept_id = d.dept_id
+);</code></pre>
+
+<p>Output: Marketing</p>
+</section>
+
+<!-- CORRELATED SUBQUERIES -->
+
+<section id="correlated">
+<h2>06. Correlated Subqueries</h2>
+
+<p>A correlated subquery references a column from the outer query. Its result depends on the current row of the outer query.</p>
+
+<h3>Example 1: Employees earning more than their department average.</h3>
+
+<pre><code>SELECT e.emp_name, e.salary, e.dept_id
+FROM Employee e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM Employee e2
+    WHERE e2.dept_id = e.dept_id
+);</code></pre>
+
+<p>Dry Run:</p>
+<table>
+<tr><th>Department</th><th>Average Salary</th><th>Above Average</th></tr>
+<tr><td>IT</td><td>48333.33</td><td>Akhil</td></tr>
+<tr><td>HR</td><td>55000</td><td>Priya</td></tr>
+<tr><td>Finance</td><td>72500</td><td>Sneha</td></tr>
+<tr><td>Sales</td><td>72500</td><td>Divya</td></tr>
+</table>
+
+<h3>Example 2: Highest-paid employee in each department.</h3>
+
+<pre><code>SELECT e.emp_name, e.salary, e.dept_id
+FROM Employee e
+WHERE e.salary = (
+    SELECT MAX(e2.salary)
+    FROM Employee e2
+    WHERE e2.dept_id = e.dept_id
+);</code></pre>
+
+<h3>Example 3: Departments having more than one employee.</h3>
+
+<pre><code>SELECT d.dept_name
+FROM Department d
+WHERE (
     SELECT COUNT(*)
-    INTO total
-    FROM Employee;
-END //
+    FROM Employee e
+    WHERE e.dept_id = d.dept_id
+) > 1;</code></pre>
 
-DELIMITER ;
+<h3>Example 4: Employees who do not belong to any department.</h3>
 
-CALL GetTotalEmployees(@total);
+<pre><code>SELECT e.emp_name
+FROM Employee e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Department d
+    WHERE d.dept_id = e.dept_id
+);</code></pre>
 
-SELECT @total AS TotalEmployees;</code></pre>
+<h3>Example 5: Employees earning more than every employee in HR.</h3>
 
-<p>Output: 10</p>
-
-<h3>Example 5: Procedure with INOUT Parameter</h3>
-<p>INOUT parameter receives a value and returns its modified value.</p>
-
-<pre><code>DELIMITER //
-
-CREATE PROCEDURE DoubleNumber(
-    INOUT num INT
-)
-BEGIN
-    SET num = num * 2;
-END //
-
-DELIMITER ;
-
-SET @value = 10;
-
-CALL DoubleNumber(@value);
-
-SELECT @value;</code></pre>
-
-<p>Output: 20</p>
-
-<h3>Example 6: Procedure with IF ELSE</h3>
-<pre><code>DELIMITER //
-
-CREATE PROCEDURE CheckSalary(
-    IN p_salary DECIMAL(10,2)
-)
-BEGIN
-    IF p_salary >= 60000 THEN
-        SELECT 'High Salary' AS Result;
-    ELSE
-        SELECT 'Normal Salary' AS Result;
-    END IF;
-END //
-
-DELIMITER ;
-
-CALL CheckSalary(75000);</code></pre>
-
-<h3>Delete a Stored Procedure</h3>
-<pre><code>DROP PROCEDURE GetEmployees;</code></pre>
-
-<h3>View Stored Procedures</h3>
-<pre><code>SHOW PROCEDURE STATUS
-WHERE Db = 'CompanyDB';</code></pre>
-
-<div class="note">DELIMITER // is a MySQL client command used to change the statement terminator temporarily so that semicolons inside the procedure body do not end the CREATE PROCEDURE statement.</div>
-</section>
-
-<!-- FUNCTIONS -->
-
-<section id="functions">
-<h2>05. Stored Functions in SQL</h2>
-
-<p>A Stored Function is a database program that accepts parameters, performs operations and returns a single value using RETURN.</p>
-
-<h3>Syntax</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION function_name(parameters)
-RETURNS data_type
-DETERMINISTIC
-BEGIN
-    DECLARE variable_name data_type;
-
-    -- SQL statements
-
-    RETURN variable_name;
-END //
-
-DELIMITER ;</code></pre>
-
-<h3>Example 1: Function to Add Two Numbers</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION AddNumbers(
-    a INT,
-    b INT
-)
-RETURNS INT
-DETERMINISTIC
-BEGIN
-    RETURN a + b;
-END //
-
-DELIMITER ;
-
-SELECT AddNumbers(10,20) AS Result;</code></pre>
-
-<p>Output: 30</p>
-
-<h3>Example 2: Function to Calculate Annual Salary</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION AnnualSalary(
-    monthly_salary DECIMAL(10,2)
-)
-RETURNS DECIMAL(12,2)
-DETERMINISTIC
-BEGIN
-    RETURN monthly_salary * 12;
-END //
-
-DELIMITER ;
-
-SELECT AnnualSalary(50000) AS AnnualSalary;</code></pre>
-
-<p>Output: 600000</p>
-
-<h3>Example 3: Function to Calculate Bonus</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION CalculateBonus(
-    salary DECIMAL(10,2)
-)
-RETURNS DECIMAL(10,2)
-DETERMINISTIC
-BEGIN
-    RETURN salary * 0.10;
-END //
-
-DELIMITER ;
-
-SELECT
-    emp_name,
-    salary,
-    CalculateBonus(salary) AS Bonus
-FROM Employee;</code></pre>
-
-<h3>Example 4: Function with IF ELSE</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION SalaryGrade(
-    salary DECIMAL(10,2)
-)
-RETURNS VARCHAR(20)
-DETERMINISTIC
-BEGIN
-    IF salary >= 80000 THEN
-        RETURN 'Grade A';
-    ELSEIF salary >= 50000 THEN
-        RETURN 'Grade B';
-    ELSE
-        RETURN 'Grade C';
-    END IF;
-END //
-
-DELIMITER ;
-
-SELECT
-    emp_name,
-    salary,
-    SalaryGrade(salary) AS Grade
-FROM Employee;</code></pre>
-
-<h3>Example 5: Function to Count Employees in a Department</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION DepartmentCount(
-    p_department VARCHAR(30)
-)
-RETURNS INT
-READS SQL DATA
-BEGIN
-    DECLARE total INT;
-
-    SELECT COUNT(*)
-    INTO total
+<pre><code>SELECT emp_name, salary
+FROM Employee
+WHERE salary > ALL (
+    SELECT salary
     FROM Employee
-    WHERE department = p_department;
+    WHERE dept_id = 20
+);</code></pre>
 
-    RETURN total;
-END //
-
-DELIMITER ;
-
-SELECT DepartmentCount('IT') AS TotalITEmployees;</code></pre>
-
-<p>Output: 3</p>
-
-<h3>Example 6: Function to Calculate Tax</h3>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION CalculateTax(
-    salary DECIMAL(10,2)
-)
-RETURNS DECIMAL(10,2)
-DETERMINISTIC
-BEGIN
-    DECLARE tax DECIMAL(10,2);
-
-    IF salary > 70000 THEN
-        SET tax = salary * 0.10;
-    ELSE
-        SET tax = salary * 0.05;
-    END IF;
-
-    RETURN tax;
-END //
-
-DELIMITER ;
-
-SELECT
-    emp_name,
-    salary,
-    CalculateTax(salary) AS Tax
-FROM Employee;</code></pre>
-
-<h3>Delete a Function</h3>
-<pre><code>DROP FUNCTION AddNumbers;</code></pre>
-
-<h3>View Stored Functions</h3>
-<pre><code>SHOW FUNCTION STATUS
-WHERE Db = 'CompanyDB';</code></pre>
-
-<div class="warning">
-DETERMINISTIC means the same inputs produce the same result. Use it only when that is actually true. Functions that read database data can use READS SQL DATA. Stored function creation and execution may also depend on server privileges and binary logging configuration.
-</div>
+<div class="note">Remember: A correlated subquery uses values from the outer query. A normal subquery can execute independently of the outer query.</div>
 </section>
 
-<!-- DIFFERENCES -->
-
-<section id="differences">
-<h2>06. Important Differences</h2>
-
-<h3>UNION vs UNION ALL</h3>
-<table>
-<tr><th>UNION</th><th>UNION ALL</th></tr>
-<tr><td>Removes duplicate rows.</td><td>Retains duplicate rows.</td></tr>
-<tr><td>Usually performs duplicate elimination.</td><td>Usually requires less processing.</td></tr>
-<tr><td>Used when unique results are required.</td><td>Used when all records are required.</td></tr>
-</table>
-
-<h3>View vs Table</h3>
-<table>
-<tr><th>Table</th><th>View</th></tr>
-<tr><td>Stores actual data.</td><td>Stores a query definition.</td></tr>
-<tr><td>Contains records.</td><td>Displays query results.</td></tr>
-<tr><td>Can have indexes.</td><td>Regular views do not have independent indexes.</td></tr>
-</table>
-
-<h3>Stored Procedure vs Stored Function</h3>
-<table>
-<tr><th>Stored Procedure</th><th>Stored Function</th></tr>
-<tr><td>Created using CREATE PROCEDURE.</td><td>Created using CREATE FUNCTION.</td></tr>
-<tr><td>Executed using CALL.</td><td>Used in SQL expressions.</td></tr>
-<tr><td>Can return result sets.</td><td>Returns a single value.</td></tr>
-<tr><td>Supports IN, OUT, INOUT parameters.</td><td>Uses input parameters.</td></tr>
-<tr><td>Does not require RETURN.</td><td>Requires RETURN.</td></tr>
-<tr><td>Can be used for multi-step operations.</td><td>Useful for reusable calculations.</td></tr>
-</table>
-
-<h3>IN vs OUT vs INOUT</h3>
-<table>
-<tr><th>Parameter</th><th>Purpose</th></tr>
-<tr><td>IN</td><td>Pass input into a procedure.</td></tr>
-<tr><td>OUT</td><td>Return output from a procedure.</td></tr>
-<tr><td>INOUT</td><td>Pass input and return modified output.</td></tr>
-</table>
-
-<h3>Procedure vs Function: Interview Example</h3>
-<pre><code>-- Procedure
-CALL GetEmployeeByID(101);
-
--- Function
-SELECT AnnualSalary(50000);</code></pre>
-
-</section>
-
-<!-- CODING PROBLEMS -->
+<!-- COMPANY PROBLEMS -->
 
 <section id="problems">
 <h2>07. Company-Based SQL Coding Problems with Solutions</h2>
 
 <div class="question">
-<strong>Q1. Combine current and former employee names without duplicates.</strong>
-<pre><code>SELECT emp_name FROM Employee
-UNION
-SELECT emp_name FROM Former_Employee;</code></pre>
-<button onclick="toggle('a1')">Show Explanation</button>
-<div class="answer" id="a1">UNION combines both query results and eliminates duplicate complete rows.</div>
-</div>
-
-<div class="question">
-<strong>Q2. Display all employee records including duplicates from both tables.</strong>
-<pre><code>SELECT emp_name, salary FROM Employee
-UNION ALL
-SELECT emp_name, salary FROM Former_Employee;</code></pre>
-<button onclick="toggle('a2')">Show Explanation</button>
-<div class="answer" id="a2">UNION ALL retains every matching row, including duplicates.</div>
-</div>
-
-<div class="question">
-<strong>Q3. Create a view for employees earning above 50000.</strong>
-<pre><code>CREATE VIEW Salary_View AS
-SELECT emp_id, emp_name, salary
+<strong>Q1. Find the second-highest distinct salary.</strong>
+<pre><code>SELECT MAX(salary) AS second_highest
 FROM Employee
-WHERE salary > 50000;
-
-SELECT * FROM Salary_View;</code></pre>
-<button onclick="toggle('a3')">Show Explanation</button>
-<div class="answer" id="a3">The view stores the SELECT definition and displays employees whose current salary exceeds 50000.</div>
-</div>
-
-<div class="question">
-<strong>Q4. Create a procedure to display employees by department.</strong>
-<pre><code>DELIMITER //
-
-CREATE PROCEDURE EmployeesByDepartment(
-    IN p_department VARCHAR(30)
-)
-BEGIN
-    SELECT *
+WHERE salary < (
+    SELECT MAX(salary)
     FROM Employee
-    WHERE department = p_department;
-END //
+);</code></pre>
+<p>Output: 80000</p>
+<button onclick="toggle('a1')">Show Explanation</button>
+<div class="answer" id="a1">The inner query finds the maximum salary (90000). The outer query finds the maximum salary below 90000.</div>
+</div>
 
-DELIMITER ;
+<div class="question">
+<strong>Q2. Find the third-highest distinct salary.</strong>
+<pre><code>SELECT DISTINCT salary
+FROM Employee e1
+WHERE 2 = (
+    SELECT COUNT(DISTINCT e2.salary)
+    FROM Employee e2
+    WHERE e2.salary > e1.salary
+);</code></pre>
+<p>Output: 75000</p>
+<button onclick="toggle('a2')">Show Explanation</button>
+<div class="answer" id="a2">The query counts how many distinct salary values are greater than each employee's salary. Exactly two greater values means third-highest.</div>
+</div>
 
-CALL EmployeesByDepartment('IT');</code></pre>
+<div class="question">
+<strong>Q3. Display employees with their department names.</strong>
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
+<button onclick="toggle('a3')">Show Explanation</button>
+<div class="answer" id="a3">INNER JOIN displays only employees having a matching department.</div>
+</div>
+
+<div class="question">
+<strong>Q4. Display all employees, including those without departments.</strong>
+<pre><code>SELECT e.emp_name, d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;</code></pre>
 <button onclick="toggle('a4')">Show Explanation</button>
-<div class="answer" id="a4">The department is supplied as an IN parameter. The procedure returns matching employees.</div>
+<div class="answer" id="a4">LEFT JOIN retains every employee even if no matching department exists.</div>
 </div>
 
 <div class="question">
-<strong>Q5. Create a procedure to return total salary.</strong>
-<pre><code>DELIMITER //
-
-CREATE PROCEDURE TotalSalary(
-    OUT total DECIMAL(12,2)
-)
-BEGIN
-    SELECT SUM(salary)
-    INTO total
-    FROM Employee;
-END //
-
-DELIMITER ;
-
-CALL TotalSalary(@result);
-SELECT @result;</code></pre>
+<strong>Q5. Find departments without employees.</strong>
+<pre><code>SELECT d.dept_name
+FROM Department d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Employee e
+    WHERE e.dept_id = d.dept_id
+);</code></pre>
+<p>Output: Marketing</p>
 <button onclick="toggle('a5')">Show Explanation</button>
-<div class="answer" id="a5">SUM calculates the total salary and INTO assigns it to the OUT parameter.</div>
+<div class="answer" id="a5">NOT EXISTS returns departments for which no matching employee exists.</div>
 </div>
 
 <div class="question">
-<strong>Q6. Create a function to calculate 15% bonus.</strong>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION Bonus15(
-    salary DECIMAL(10,2)
-)
-RETURNS DECIMAL(10,2)
-DETERMINISTIC
-BEGIN
-    RETURN salary * 0.15;
-END //
-
-DELIMITER ;
-
-SELECT Bonus15(60000);</code></pre>
+<strong>Q6. Find employees earning more than their managers.</strong>
+<pre><code>SELECT
+    e.emp_name AS Employee,
+    e.salary AS EmployeeSalary,
+    m.emp_name AS Manager,
+    m.salary AS ManagerSalary
+FROM Employee e
+JOIN Employee m
+ON e.manager_id = m.emp_id
+WHERE e.salary > m.salary;</code></pre>
 <button onclick="toggle('a6')">Show Explanation</button>
-<div class="answer" id="a6">The function returns 15% of the given salary. Result: 9000.</div>
+<div class="answer" id="a6">This is a Self JOIN. It compares employee salary with the corresponding manager salary.</div>
 </div>
 
 <div class="question">
-<strong>Q7. Create a function to check whether a number is even or odd.</strong>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION EvenOdd(n INT)
-RETURNS VARCHAR(10)
-DETERMINISTIC
-BEGIN
-    IF n % 2 = 0 THEN
-        RETURN 'Even';
-    ELSE
-        RETURN 'Odd';
-    END IF;
-END //
-
-DELIMITER ;
-
-SELECT EvenOdd(25);</code></pre>
-<button onclick="toggle('a7')">Show Explanation</button>
-<div class="answer" id="a7">The modulus operator checks the remainder after division by 2. Result: Odd.</div>
-</div>
-
-<div class="question">
-<strong>Q8. Create a function to find the experience category based on years.</strong>
-<pre><code>DELIMITER //
-
-CREATE FUNCTION ExperienceLevel(years INT)
-RETURNS VARCHAR(20)
-DETERMINISTIC
-BEGIN
-    IF years < 2 THEN
-        RETURN 'Fresher';
-    ELSEIF years <= 5 THEN
-        RETURN 'Mid Level';
-    ELSE
-        RETURN 'Senior';
-    END IF;
-END //
-
-DELIMITER ;
-
-SELECT ExperienceLevel(4);</code></pre>
-<button onclick="toggle('a8')">Show Explanation</button>
-<div class="answer" id="a8">The function checks the years of experience and returns a category. Result: Mid Level.</div>
-</div>
-
-<div class="question">
-<strong>Q9. Create a view showing department-wise maximum salary.</strong>
-<pre><code>CREATE VIEW Department_Max_Salary AS
-SELECT department, MAX(salary) AS max_salary
+<strong>Q7. Find employees earning more than company average.</strong>
+<pre><code>SELECT emp_name, salary
 FROM Employee
-GROUP BY department;
-
-SELECT * FROM Department_Max_Salary;</code></pre>
-<button onclick="toggle('a9')">Show Explanation</button>
-<div class="answer" id="a9">GROUP BY groups employees by department and MAX finds the highest salary in each group.</div>
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+);</code></pre>
+<button onclick="toggle('a7')">Show Explanation</button>
+<div class="answer" id="a7">The subquery calculates company average salary. The outer query filters employees above that average.</div>
 </div>
 
 <div class="question">
-<strong>Q10. Create a procedure that checks whether an employee exists.</strong>
-<pre><code>DELIMITER //
+<strong>Q8. Find employees earning more than their department average.</strong>
+<pre><code>SELECT e.emp_name, e.salary
+FROM Employee e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM Employee e2
+    WHERE e2.dept_id = e.dept_id
+);</code></pre>
+<button onclick="toggle('a8')">Show Explanation</button>
+<div class="answer" id="a8">The correlated subquery calculates the average for the current employee's department.</div>
+</div>
 
-CREATE PROCEDURE CheckEmployee(
-    IN p_id INT
-)
-BEGIN
-    IF EXISTS (
-        SELECT 1
-        FROM Employee
-        WHERE emp_id = p_id
-    ) THEN
-        SELECT 'Employee Found' AS Result;
-    ELSE
-        SELECT 'Employee Not Found' AS Result;
-    END IF;
-END //
+<div class="question">
+<strong>Q9. Find the highest-paid employee in each department.</strong>
+<pre><code>SELECT e.emp_name, e.salary, e.dept_id
+FROM Employee e
+WHERE e.salary = (
+    SELECT MAX(e2.salary)
+    FROM Employee e2
+    WHERE e2.dept_id = e.dept_id
+);</code></pre>
+<button onclick="toggle('a9')">Show Explanation</button>
+<div class="answer" id="a9">The inner query finds the maximum salary for the department associated with each outer employee.</div>
+</div>
 
-DELIMITER ;
-
-CALL CheckEmployee(101);</code></pre>
+<div class="question">
+<strong>Q10. Find departments having more than one employee.</strong>
+<pre><code>SELECT d.dept_name
+FROM Department d
+WHERE (
+    SELECT COUNT(*)
+    FROM Employee e
+    WHERE e.dept_id = d.dept_id
+) > 1;</code></pre>
 <button onclick="toggle('a10')">Show Explanation</button>
-<div class="answer" id="a10">EXISTS checks whether the employee ID is present in the Employee table.</div>
+<div class="answer" id="a10">The correlated subquery counts employees in each department and checks whether the count is greater than one.</div>
+</div>
+
+<div class="question">
+<strong>Q11. Find employees working in the same department as Ravi.</strong>
+<pre><code>SELECT emp_name, dept_id
+FROM Employee
+WHERE dept_id = (
+    SELECT dept_id
+    FROM Employee
+    WHERE emp_name = 'Ravi'
+)
+AND emp_name <> 'Ravi';</code></pre>
+<button onclick="toggle('a11')">Show Explanation</button>
+<div class="answer" id="a11">The inner query gets Ravi's department ID (10). The outer query retrieves other employees in department 10.</div>
+</div>
+
+<div class="question">
+<strong>Q12. Find the department with the maximum average salary.</strong>
+<pre><code>SELECT d.dept_name, AVG(e.salary) AS avg_salary
+FROM Employee e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING AVG(e.salary) = (
+    SELECT MAX(dept_avg)
+    FROM (
+        SELECT AVG(salary) AS dept_avg
+        FROM Employee
+        WHERE dept_id IS NOT NULL
+        GROUP BY dept_id
+    ) AS temp
+);</code></pre>
+<button onclick="toggle('a12')">Show Explanation</button>
+<div class="answer" id="a12">The derived table calculates department averages. The outer query returns the department with the highest average salary.</div>
 </div>
 
 </section>
@@ -956,46 +790,42 @@ CALL CheckEmployee(101);</code></pre>
 <section id="practice">
 <h2>08. Student Practice Questions</h2>
 
-<p>Write SQL queries independently. These questions cover the concepts taught in this session.</p>
+<p>Solve these questions independently without looking at the solutions.</p>
 
-<h3>SET Operations</h3>
+<h3>SQL Joins</h3>
 <ol>
-<li>Display all unique department names from Employee and Former_Employee.</li>
-<li>Display all employee names using UNION ALL.</li>
-<li>Find departments common to both employee tables using INTERSECT.</li>
-<li>Find departments present only in Employee using EXCEPT.</li>
+<li>Display employee names with their department names using INNER JOIN.</li>
+<li>Display all employees, including employees without departments.</li>
+<li>Display all departments, including departments without employees.</li>
+<li>Display employee and manager names using SELF JOIN.</li>
+<li>Generate all possible employee-department combinations.</li>
+<li>Find employees whose department is not available.</li>
 </ol>
 
-<h3>Views</h3>
-<ol start="5">
-<li>Create a view displaying employees earning above 70000.</li>
-<li>Create a view displaying employee ID, name and department only.</li>
-<li>Create a view showing department-wise average salary.</li>
-<li>Modify an existing view to include employee city.</li>
-<li>Delete a view from the database.</li>
+<h3>Subqueries</h3>
+<ol start="7">
+<li>Find the fourth-highest distinct salary.</li>
+<li>Find employees earning less than company average.</li>
+<li>Find employees earning more than Akhil.</li>
+<li>Find employees working in departments located in Bangalore.</li>
+<li>Find employees earning more than the highest-paid HR employee.</li>
+<li>Find employees earning exactly the department average salary.</li>
+<li>Find employees who earn more than ANY employee in Finance.</li>
+<li>Find employees who earn more than ALL employees in HR.</li>
 </ol>
 
-<h3>Stored Procedures</h3>
-<ol start="10">
-<li>Write a procedure to display all employees.</li>
-<li>Write a procedure to search an employee using ID.</li>
-<li>Write a procedure to find employees earning above a given salary.</li>
-<li>Write a procedure to return total employee count using OUT.</li>
-<li>Write a procedure to calculate the square of a number using INOUT.</li>
-</ol>
-
-<h3>Stored Functions</h3>
+<h3>Correlated Subqueries</h3>
 <ol start="15">
-<li>Create a function to calculate the square of a number.</li>
-<li>Create a function to calculate annual salary.</li>
-<li>Create a function to calculate 20% bonus.</li>
-<li>Create a function to return salary grade.</li>
-<li>Create a function to check whether a number is prime.</li>
-<li>Create a function to calculate the total employees in a department.</li>
+<li>Find the highest-paid employee in every department.</li>
+<li>Find the second-highest salary in each department.</li>
+<li>Find departments having at least two employees.</li>
+<li>Find employees earning more than their department average.</li>
+<li>Find employees whose salary is greater than their manager's salary.</li>
+<li>Find departments where no employee earns below 40000.</li>
 </ol>
 
 <div class="note">
-<strong>Faculty Activity:</strong> Allocate 40 minutes for coding. Ask students to execute their stored procedures using CALL and stored functions using SELECT.
+<strong>Faculty Activity:</strong> Allocate 40 minutes for independent SQL coding. Ask students to explain the inner query, outer query and JOIN condition separately.
 </div>
 </section>
 
@@ -1003,12 +833,12 @@ CALL CheckEmployee(101);</code></pre>
 
 <section id="quiz">
 <h2>09. Interactive SQL Quiz</h2>
-<p>Test your understanding of SET operations, views, stored procedures and functions.</p>
+<p>Test your understanding of SQL Joins and Subqueries.</p>
 
 <div id="quizQuestions"></div>
 
 <button onclick="submitQuiz()">Submit Quiz</button>
-<button onclick="location.reload()">Reset Quiz</button>
+<button onclick="resetQuiz()">Reset Quiz</button>
 
 <div id="quizResult"></div>
 </section>
@@ -1016,18 +846,18 @@ CALL CheckEmployee(101);</code></pre>
 <section>
 <h2>10. Learning Outcomes</h2>
 <ul>
-<li>Understand and apply UNION and UNION ALL.</li>
-<li>Understand INTERSECT and EXCEPT.</li>
-<li>Create, modify and drop SQL views.</li>
-<li>Write stored procedures with IN, OUT and INOUT parameters.</li>
-<li>Use IF ELSE inside stored procedures.</li>
-<li>Create stored functions using RETURN.</li>
-<li>Use functions for calculations and reusable business logic.</li>
-<li>Solve practical SQL interview problems.</li>
+<li>Understand INNER, LEFT, RIGHT and CROSS JOIN.</li>
+<li>Understand and implement SELF JOIN.</li>
+<li>Write single-row and multiple-row subqueries.</li>
+<li>Understand nested subqueries.</li>
+<li>Use IN, NOT IN, ANY, ALL and EXISTS.</li>
+<li>Understand correlated subqueries.</li>
+<li>Solve second-highest and Nth-highest salary problems.</li>
+<li>Solve department-wise salary analysis problems.</li>
 </ul>
 
 <div class="note">
-<strong>Faculty Challenge:</strong> Ask each student to create one view, one procedure with an IN parameter, one procedure with an OUT parameter and two stored functions without referring to notes.
+<strong>Faculty Challenge:</strong> Ask every student to solve the second-highest salary, employee-manager JOIN and department-wise average salary questions without assistance.
 </div>
 </section>
 
@@ -1035,19 +865,22 @@ CALL CheckEmployee(101);</code></pre>
 
 <footer>
 <h3>MEGHA2027BATCH</h3>
-<p>SQL Training | Day 03</p>
+<p>SQL Training | Day 03 | Joins & Subqueries</p>
 <p>Learn • Practice • Execute • Succeed</p>
 </footer>
 
 <script>
+
 function toggle(id) {
     const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
 }
 
+// Progress tracker
+
 const topics = [
-    "setup","set","views","procedures",
-    "functions","differences","problems","practice"
+    "setup","joins","types","subqueries",
+    "operators","correlated","problems","practice"
 ];
 
 const completed = new Set();
@@ -1056,9 +889,12 @@ const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if(entry.isIntersecting) {
             completed.add(entry.target.id);
+
             const count = completed.size;
+
             document.getElementById("progressText").textContent =
                 `${count} of ${topics.length} topics visited`;
+
             document.getElementById("progressFill").style.width =
                 (count/topics.length*100) + "%";
         }
@@ -1070,108 +906,117 @@ topics.forEach(id => {
     if(section) observer.observe(section);
 });
 
+// Quiz questions
+
 const questions = [
 {
-q:"Which SET operator removes duplicate rows?",
-o:["UNION ALL","UNION","JOIN","ORDER BY"],
-a:1,
-e:"UNION removes duplicate complete rows."
-},
-{
-q:"Which operator retains duplicate rows?",
-o:["UNION","INTERSECT","UNION ALL","EXCEPT"],
+q:"Which JOIN returns only matching rows from both tables?",
+o:["LEFT JOIN","RIGHT JOIN","INNER JOIN","CROSS JOIN"],
 a:2,
-e:"UNION ALL retains duplicates."
+e:"INNER JOIN returns rows that match in both tables."
 },
 {
-q:"What is a SQL View?",
-o:["Physical database copy","Virtual table based on a query","Stored procedure","Database index"],
+q:"Which JOIN returns all rows from the left table?",
+o:["INNER JOIN","LEFT JOIN","CROSS JOIN","SELF JOIN"],
 a:1,
-e:"A regular view is based on a stored SELECT query."
+e:"LEFT JOIN preserves all rows from the left table."
 },
 {
-q:"Which command creates a view?",
-o:["MAKE VIEW","CREATE VIEW","NEW VIEW","ADD VIEW"],
-a:1,
-e:"CREATE VIEW creates a view."
-},
-{
-q:"Which command executes a stored procedure?",
-o:["RUN","EXECUTE FUNCTION","CALL","SELECT PROCEDURE"],
+q:"Which JOIN produces a Cartesian product?",
+o:["INNER JOIN","LEFT JOIN","CROSS JOIN","RIGHT JOIN"],
 a:2,
-e:"CALL executes a stored procedure in MySQL."
+e:"CROSS JOIN produces every possible combination."
 },
 {
-q:"Which parameter returns a value from a procedure?",
-o:["IN","OUT","INPUT","RETURN"],
+q:"What is a SELF JOIN?",
+o:["Joining two databases","Joining a table with itself","Joining two views","Joining without ON"],
 a:1,
-e:"OUT sends a value back from the procedure."
+e:"SELF JOIN joins a table with itself."
 },
 {
-q:"Which parameter accepts input and returns modified output?",
-o:["IN","OUT","INOUT","NONE"],
-a:2,
-e:"INOUT accepts and returns a value."
-},
-{
-q:"Which statement is required in a stored function?",
-o:["RETURN","CALL","UNION","DROP"],
+q:"What is a subquery?",
+o:["Query inside another query","A database","A table constraint","A column alias"],
 a:0,
-e:"A stored function returns a value using RETURN."
+e:"A subquery is a query nested inside another SQL statement."
 },
 {
-q:"Which command deletes a view?",
-o:["DELETE VIEW","REMOVE VIEW","DROP VIEW","CLEAR VIEW"],
-a:2,
-e:"DROP VIEW deletes the view definition."
-},
-{
-q:"Can a stored function be used inside SELECT?",
-o:["No","Yes","Only with CALL","Only with JOIN"],
+q:"Which operator is used when a subquery returns multiple values?",
+o:["=","IN","IS NULL","LIKE"],
 a:1,
-e:"Stored functions can be used in SQL expressions such as SELECT."
+e:"IN checks whether a value matches any value in the returned list."
 },
 {
-q:"Which MySQL version introduced INTERSECT and EXCEPT support?",
-o:["5.7","8.0.15","8.0.31","5.5"],
+q:"Which operator requires a condition to be true for every returned value?",
+o:["ANY","IN","ALL","EXISTS"],
 a:2,
-e:"MySQL 8.0.31 introduced INTERSECT and EXCEPT."
+e:"ALL requires the comparison to be true for all returned values."
 },
 {
-q:"What does DETERMINISTIC mean?",
-o:["Always returns NULL","Same input produces same output","Deletes data","Creates a table"],
+q:"Which operator checks whether a subquery returns at least one row?",
+o:["EXISTS","BETWEEN","DISTINCT","ORDER BY"],
+a:0,
+e:"EXISTS returns TRUE when the subquery returns at least one row."
+},
+{
+q:"Which subquery refers to a column from the outer query?",
+o:["Single-row","Nested","Correlated","Scalar"],
+a:2,
+e:"A correlated subquery references the outer query."
+},
+{
+q:"Which aggregate function finds the highest salary?",
+o:["COUNT()","AVG()","MAX()","SUM()"],
+a:2,
+e:"MAX() returns the maximum value."
+},
+{
+q:"Which query pattern finds employees earning above department average?",
+o:["Simple ORDER BY","Correlated subquery","LIMIT only","CROSS JOIN"],
 a:1,
-e:"A deterministic function returns the same result for the same inputs."
+e:"A correlated subquery calculates the average for the current employee's department."
+},
+{
+q:"What is the second-highest salary in the sample data?",
+o:["90000","80000","75000","65000"],
+a:1,
+e:"The highest salary is 90000 and the next highest is 80000."
 }
 ];
 
 const quizContainer = document.getElementById("quizQuestions");
 
-questions.forEach((q,i) => {
-    const div = document.createElement("div");
-    div.className = "question";
+function renderQuiz() {
+    quizContainer.innerHTML = "";
 
-    const heading = document.createElement("strong");
-    heading.textContent = `${i+1}. ${q.q}`;
-    div.appendChild(heading);
+    questions.forEach((q,i) => {
+        const div = document.createElement("div");
+        div.className = "question";
 
-    q.o.forEach((option,j) => {
-        const label = document.createElement("label");
-        label.style.display = "block";
-        label.style.marginTop = "8px";
+        const heading = document.createElement("strong");
+        heading.textContent = `${i+1}. ${q.q}`;
+        div.appendChild(heading);
 
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = "q"+i;
-        input.value = j;
+        q.o.forEach((option,j) => {
+            const label = document.createElement("label");
+            label.style.display = "block";
+            label.style.marginTop = "8px";
 
-        label.appendChild(input);
-        label.appendChild(document.createTextNode(" "+option));
-        div.appendChild(label);
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "q"+i;
+            input.value = j;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" "+option));
+
+            div.appendChild(label);
+        });
+
+        quizContainer.appendChild(div);
     });
+}
 
-    quizContainer.appendChild(div);
-});
+renderQuiz();
 
 function submitQuiz() {
     let score = 0;
@@ -1184,7 +1029,9 @@ function submitQuiz() {
 
         if(selected) {
             attempted++;
-            if(Number(selected.value) === q.a) score++;
+            if(Number(selected.value) === q.a) {
+                score++;
+            }
         }
     });
 
@@ -1198,6 +1045,7 @@ function submitQuiz() {
     const summary = document.createElement("p");
     summary.textContent =
         `Attempted: ${attempted}/${questions.length} | Correct: ${score} | Incorrect: ${attempted-score}`;
+
     result.appendChild(summary);
 
     questions.forEach((q,i) => {
@@ -1206,16 +1054,25 @@ function submitQuiz() {
         );
 
         const feedback = document.createElement("p");
+
         feedback.textContent =
-            `${i+1}. ${selected && Number(selected.value) === q.a
-            ? "Correct"
-            : "Incorrect"} – ${q.e}`;
+            `${i+1}. ${
+                selected && Number(selected.value) === q.a
+                ? "Correct"
+                : "Incorrect"
+            } – ${q.e}`;
 
         result.appendChild(feedback);
     });
 
     result.scrollIntoView({behavior:"smooth"});
 }
+
+function resetQuiz() {
+    renderQuiz();
+    document.getElementById("quizResult").innerHTML = "";
+}
+
 </script>
 
 </body>
