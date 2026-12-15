@@ -4,100 +4,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SQL Day 03 | Joins & Subqueries</title>
+<title>Day 11 | SQL Joins & Subqueries | Cluster 1</title>
 
 <style>
 :root {
-    --bg:#080d19;
-    --card:#111a2c;
-    --inner:#19253b;
-    --text:#e8eefc;
-    --muted:#a0aec5;
-    --primary:#818cf8;
-    --border:#293650;
-    --green:#34d399;
-    --yellow:#fbbf24;
+ --bg:#f4f7fb;--card:#fff;--ink:#182238;--muted:#68758c;
+ --line:#dfe6f0;--blue:#315efb;--code:#111827;--green:#087f5b;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-    margin:0;
-    font-family:Inter,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.7;
+ margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.65 Inter,Segoe UI,Arial,sans-serif
 }
 header{
-    padding:50px 20px;
-    text-align:center;
-    background:linear-gradient(135deg,#172554,#312e81,#111827);
-    border-bottom:1px solid var(--border);
+ background:linear-gradient(120deg,#101a35,#294fae);
+ color:#fff;padding:34px 22px
 }
-header h1{font-size:clamp(28px,5vw,43px);margin:12px 0}
-header p{color:#c7d2fe}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
 .tag{
-    display:inline-block;
-    background:#4338ca;
-    padding:5px 13px;
-    border-radius:30px;
-    font-size:13px;
+ display:inline-block;border:1px solid #9db4ff;border-radius:30px;
+ padding:4px 11px;font-size:12px;color:#e5ecff
 }
-.container{width:min(1100px,92%);margin:auto;padding:25px 0 60px}
-.progress-box{
-    background:var(--card);
-    padding:18px;
-    border:1px solid var(--border);
-    border-radius:12px;
-    margin-bottom:25px;
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:14px 0 8px}
+header p{margin:0;color:#dbe5ff;max-width:850px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.meta span{
+ background:#ffffff18;border:1px solid #ffffff35;
+ border-radius:8px;padding:5px 10px;font-size:13px
 }
-.progress-track{height:8px;background:#26334b;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+nav{
+ position:sticky;top:0;z-index:10;background:#fff;
+ border-bottom:1px solid var(--line);padding:9px 14px;
+ display:flex;gap:6px;overflow-x:auto
+}
 nav a{
-    text-decoration:none;color:#c7d2fe;background:var(--card);
-    border:1px solid var(--border);padding:7px 12px;
-    border-radius:8px;font-size:13px
+ white-space:nowrap;text-decoration:none;color:#34435f;
+ padding:7px 10px;border-radius:8px;font-size:13px;font-weight:650
 }
-section{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:23px;
-    margin-bottom:22px;
-    scroll-margin-top:20px;
+nav a:hover{background:#edf2ff;color:var(--blue)}
+main{max-width:1150px;margin:25px auto;padding:0 18px}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:20px;margin:15px 0;
+ box-shadow:0 4px 16px #1b2b4908
 }
-h2{font-size:22px;color:var(--primary);margin-top:0}
-h3{color:#c7d2fe}
-p,li{color:var(--muted)}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:17px;margin:17px 0 7px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:11px;padding:14px}
+.pill{
+ display:inline-block;background:#edf2ff;color:#294bc0;
+ padding:3px 9px;border-radius:20px;font-size:12px;font-weight:750
+}
+.callout{
+ background:#eef4ff;border-left:4px solid var(--blue);
+ padding:12px 15px;border-radius:8px;margin:12px 0
+}
+.warn{background:#fff7ed;border-left-color:#d97706}
+.good{background:#ecfdf5;border-left-color:#059669}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{
+ border:1px solid var(--line);padding:9px 11px;
+ text-align:left;vertical-align:top
+}
+th{background:#eef2f8}
 pre{
-    background:#050914;border:1px solid var(--border);
-    border-radius:9px;padding:17px;overflow-x:auto;
-    color:#a5f3fc;font-size:13px;line-height:1.7
+ background:var(--code);color:#e5edf9;padding:15px;
+ border-radius:10px;overflow:auto;font:13px/1.65 Consolas,monospace;
+ margin:10px 0
 }
-code{font-family:Consolas,monospace}
-table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
-th,td{padding:11px;text-align:left;border:1px solid var(--border)}
-th{background:#202e49;color:#c7d2fe}
-td{color:var(--muted)}
-.note,.warning{
-    padding:13px;border-radius:6px;margin:15px 0
+.codehead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:10px
 }
-.note{background:#172b32;border-left:4px solid var(--green);color:#a7f3d0}
-.warning{background:#332b19;border-left:4px solid var(--yellow);color:#fde68a}
+.copy{
+ border:0;background:#e6edff;color:#2347bd;
+ border-radius:7px;padding:6px 10px;cursor:pointer;font-weight:650
+}
 .question{
-    background:var(--inner);padding:17px;border-radius:10px;
-    margin:13px 0;border:1px solid var(--border)
+ border:1px solid var(--line);border-radius:11px;
+ padding:15px;margin:12px 0;background:#fff
 }
-button{
-    background:#4f46e5;color:white;border:0;border-radius:7px;
-    padding:9px 15px;cursor:pointer;margin:6px 5px 6px 0
+.question summary{font-weight:750;cursor:pointer}
+.answer{margin-top:10px}
+.answer p{margin:6px 0}
+button{cursor:pointer}
+.btn{
+ background:var(--blue);color:#fff;border:0;
+ padding:10px 14px;border-radius:8px;font-weight:700
 }
-button:hover{background:#6366f1}
-.answer{display:none;margin-top:12px}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
-@media(max-width:600px){
-    section{padding:16px}
-    table{font-size:12px}
-    th,td{padding:7px}
+.btn.light{background:#e9efff;color:#2549bf}
+footer{text-align:center;color:var(--muted);padding:28px 10px}
+@media(max-width:650px){
+ header{padding:27px 18px}
+ .card{padding:15px}
+ main{padding:0 11px}
+ table{font-size:12px}
+ th,td{padding:7px}
 }
 </style>
 </head>
@@ -105,974 +110,1024 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 <body>
 
 <header>
-    <span class="tag">MEGHA2027BATCH | SQL TRAINING</span>
-    <h1>SQL – DAY 03</h1>
-    <h2 style="color:white">Joins & Subqueries</h2>
-    <p>Master table relationships, nested queries and company-based SQL problems.</p>
+<div class="wrap">
+<span class="tag">MEGHA 2027 BATCH · CLUSTER 1</span>
+<h1>DAY 11 — SQL JOINS & SUBQUERIES</h1>
+<p>Master multi-table queries, advanced JOIN operations, nested SELECT statements, correlated subqueries and placement-oriented SQL problems using a practical company database.</p>
+<div class="meta">
+<span>⏱ 2.5–3 Hours</span>
+<span>Intermediate Level</span>
+<span>SQL Practice</span>
+<span>Placement Preparation</span>
+</div>
+</div>
 </header>
 
-<div class="container">
-
-<div class="progress-box">
-    <strong>Learning Progress</strong>
-    <p id="progressText">0 of 8 topics visited</p>
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-    </div>
-</div>
-
 <nav>
-    <a href="#setup">Database Setup</a>
-    <a href="#joins">SQL Joins</a>
-    <a href="#types">Join Types</a>
-    <a href="#subqueries">Subqueries</a>
-    <a href="#operators">Operators</a>
-    <a href="#correlated">Correlated Queries</a>
-    <a href="#problems">Coding Problems</a>
-    <a href="#practice">Practice</a>
-    <a href="#quiz">Quiz</a>
+<a href="#plan">Class Plan</a>
+<a href="#revision">Revision</a>
+<a href="#database">Database</a>
+<a href="#joins">Advanced JOINs</a>
+<a href="#subqueries">Subqueries</a>
+<a href="#correlated">Correlated Queries</a>
+<a href="#questions">Practice</a>
+<a href="#quiz">Test</a>
+<a href="#homework">Homework</a>
 </nav>
 
-<!-- DATABASE SETUP -->
+<main>
 
-<section id="setup">
-<h2>01. Database Setup</h2>
+<section class="card">
+<div class="callout">
+<b>Today's target:</b> Students should be able to retrieve information from multiple tables, write nested SQL queries, compare employee salaries with department averages and solve company-based SQL coding problems.
+</div>
 
-<p>We will use Employee and Department tables throughout this lesson.</p>
-
-<h3>Create Database</h3>
-<pre><code>CREATE DATABASE CompanyDB;
-USE CompanyDB;</code></pre>
-
-<h3>Create Department Table</h3>
-<pre><code>CREATE TABLE Department (
-    dept_id INT PRIMARY KEY,
-    dept_name VARCHAR(50),
-    location VARCHAR(50)
-);
-
-INSERT INTO Department VALUES
-(10, 'IT', 'Hyderabad'),
-(20, 'HR', 'Bangalore'),
-(30, 'Finance', 'Chennai'),
-(40, 'Sales', 'Mumbai'),
-(50, 'Marketing', 'Pune');</code></pre>
-
-<h3>Create Employee Table</h3>
-<pre><code>CREATE TABLE Employee (
-    emp_id INT PRIMARY KEY,
-    emp_name VARCHAR(50),
-    salary DECIMAL(10,2),
-    dept_id INT,
-    manager_id INT
-);
-
-INSERT INTO Employee VALUES
-(101,'Akhil',60000,10,NULL),
-(102,'Ravi',45000,10,101),
-(103,'Priya',75000,20,NULL),
-(104,'Kiran',35000,20,103),
-(105,'Sneha',90000,30,NULL),
-(106,'Arjun',55000,30,105),
-(107,'Manoj',40000,10,101),
-(108,'Divya',80000,40,NULL),
-(109,'Rahul',30000,NULL,101),
-(110,'Meena',65000,40,108);</code></pre>
-
-<h3>Verify Records</h3>
-<pre><code>SELECT * FROM Employee;
-SELECT * FROM Department;</code></pre>
-
-<table>
-<tr><th>ID</th><th>Employee</th><th>Salary</th><th>Dept ID</th></tr>
-<tr><td>101</td><td>Akhil</td><td>60000</td><td>10</td></tr>
-<tr><td>102</td><td>Ravi</td><td>45000</td><td>10</td></tr>
-<tr><td>103</td><td>Priya</td><td>75000</td><td>20</td></tr>
-<tr><td>104</td><td>Kiran</td><td>35000</td><td>20</td></tr>
-<tr><td>105</td><td>Sneha</td><td>90000</td><td>30</td></tr>
-<tr><td>106</td><td>Arjun</td><td>55000</td><td>30</td></tr>
-<tr><td>107</td><td>Manoj</td><td>40000</td><td>10</td></tr>
-<tr><td>108</td><td>Divya</td><td>80000</td><td>40</td></tr>
-<tr><td>109</td><td>Rahul</td><td>30000</td><td>NULL</td></tr>
-<tr><td>110</td><td>Meena</td><td>65000</td><td>40</td></tr>
-</table>
-
-<div class="note">Execute the CREATE TABLE and INSERT statements before practising the queries.</div>
+<div class="grid">
+<div class="tile">
+<span class="pill">01 · JOIN</span>
+<h3>Advanced JOIN Operations</h3>
+<p class="muted">Multi-table JOIN, SELF JOIN, anti JOIN and aggregate JOIN queries.</p>
+</div>
+<div class="tile">
+<span class="pill">02 · SUBQUERY</span>
+<h3>Nested Queries</h3>
+<p class="muted">Single-row, multiple-row and multi-level subqueries.</p>
+</div>
+<div class="tile">
+<span class="pill">03 · APPLY</span>
+<h3>Placement Problems</h3>
+<p class="muted">Highest salary, above-average salary, EXISTS and correlated queries.</p>
+</div>
+</div>
 </section>
 
-<!-- JOINS -->
-
-<section id="joins">
-<h2>02. Introduction to SQL Joins</h2>
-
-<p>A JOIN combines records from two or more tables using a related column between them.</p>
-
-<h3>Why do we use Joins?</h3>
-<ul>
-<li>Retrieve related data from multiple tables.</li>
-<li>Connect employees with departments.</li>
-<li>Generate reports using multiple tables.</li>
-<li>Avoid unnecessary data duplication.</li>
-</ul>
-
-<h3>Basic Syntax</h3>
-<pre><code>SELECT columns
-FROM table1
-JOIN table2
-ON table1.common_column = table2.common_column;</code></pre>
-
-<h3>Example: Display employee names with department names.</h3>
-<pre><code>SELECT
-    e.emp_name,
-    d.dept_name
-FROM Employee e
-INNER JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
-
-<p>Dry Run:</p>
-<pre><code>Step 1: Read Employee table.
-Step 2: Read Department table.
-Step 3: Compare Employee.dept_id
-        with Department.dept_id.
-Step 4: Display matching employee
-        and department details.</code></pre>
-
+<section id="plan" class="card">
+<h2>1. Learning Plan</h2>
 <table>
-<tr><th>Employee</th><th>Department</th></tr>
-<tr><td>Akhil</td><td>IT</td></tr>
-<tr><td>Ravi</td><td>IT</td></tr>
-<tr><td>Priya</td><td>HR</td></tr>
-<tr><td>Kiran</td><td>HR</td></tr>
-<tr><td>Sneha</td><td>Finance</td></tr>
-<tr><td>Arjun</td><td>Finance</td></tr>
-<tr><td>Manoj</td><td>IT</td></tr>
-<tr><td>Divya</td><td>Sales</td></tr>
-<tr><td>Meena</td><td>Sales</td></tr>
+<tr><th>Time</th><th>Topic</th><th>Activity</th></tr>
+<tr><td>0–15 min</td><td>Day 10 revision</td><td>JOIN types and table relationships</td></tr>
+<tr><td>15–40 min</td><td>Advanced JOINs</td><td>Multiple-table and SELF JOIN</td></tr>
+<tr><td>40–60 min</td><td>JOIN applications</td><td>Aggregate and unmatched records</td></tr>
+<tr><td>60–85 min</td><td>Subquery fundamentals</td><td>Single-row and multiple-row queries</td></tr>
+<tr><td>85–110 min</td><td>Subquery operators</td><td>IN, EXISTS, ANY and ALL</td></tr>
+<tr><td>110–135 min</td><td>Correlated subqueries</td><td>Department-wise salary comparisons</td></tr>
+<tr><td>135–170 min</td><td>Practice and assessment</td><td>Company-based SQL problems</td></tr>
 </table>
 </section>
 
-<!-- JOIN TYPES -->
-
-<section id="types">
-<h2>03. Types of SQL Joins</h2>
+<section id="revision" class="card">
+<h2>2. Day 10 Quick Revision</h2>
 
 <h3>A. INNER JOIN</h3>
-<p>Returns only matching rows from both tables.</p>
-
-<pre><code>SELECT e.emp_name, d.dept_name
+<pre>
+SELECT e.emp_name, d.dept_name
 FROM Employee e
 INNER JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
+ON e.dept_id = d.dept_id;
+</pre>
 
-<div class="note">Rahul is excluded because his department ID is NULL. Marketing is also excluded because no employee belongs to that department.</div>
-
-<h3>B. LEFT JOIN (LEFT OUTER JOIN)</h3>
-<p>Returns all records from the left table and matching records from the right table. Unmatched right-side values appear as NULL.</p>
-
-<pre><code>SELECT e.emp_name, d.dept_name
+<h3>B. LEFT JOIN</h3>
+<pre>
+SELECT e.emp_name, d.dept_name
 FROM Employee e
 LEFT JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
+ON e.dept_id = d.dept_id;
+</pre>
 
-<p>Important output:</p>
-<table>
-<tr><th>Employee</th><th>Department</th></tr>
-<tr><td>Akhil</td><td>IT</td></tr>
-<tr><td>Ravi</td><td>IT</td></tr>
-<tr><td>Rahul</td><td>NULL</td></tr>
-</table>
+<h3>C. Find departments without employees</h3>
+<pre>
+SELECT d.dept_name
+FROM Department d
+LEFT JOIN Employee e
+ON d.dept_id = e.dept_id
+WHERE e.emp_id IS NULL;
+</pre>
 
-<h3>C. RIGHT JOIN (RIGHT OUTER JOIN)</h3>
-<p>Returns all records from the right table and matching records from the left table.</p>
-
-<pre><code>SELECT e.emp_name, d.dept_name
-FROM Employee e
-RIGHT JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
-
-<p>Important output:</p>
-<table>
-<tr><th>Employee</th><th>Department</th></tr>
-<tr><td>Akhil</td><td>IT</td></tr>
-<tr><td>Priya</td><td>HR</td></tr>
-<tr><td>Divya</td><td>Sales</td></tr>
-<tr><td>NULL</td><td>Marketing</td></tr>
-</table>
-
-<h3>D. CROSS JOIN</h3>
-<p>Returns every possible combination of rows from both tables. This is called a Cartesian product.</p>
-
-<pre><code>SELECT e.emp_name, d.dept_name
-FROM Employee e
-CROSS JOIN Department d;</code></pre>
-
-<div class="warning">There are 10 employees and 5 departments. CROSS JOIN returns 10 × 5 = 50 rows.</div>
-
-<h3>E. SELF JOIN</h3>
-<p>A Self JOIN joins a table with itself. It is useful for employee-manager relationships.</p>
-
-<pre><code>SELECT
-    e.emp_name AS Employee,
-    m.emp_name AS Manager
+<h3>D. SELF JOIN</h3>
+<pre>
+SELECT e.emp_name AS Employee,
+       m.emp_name AS Manager
 FROM Employee e
 LEFT JOIN Employee m
-ON e.manager_id = m.emp_id;</code></pre>
+ON e.manager_id = m.emp_id;
+</pre>
 
-<p>Expected output:</p>
-<table>
-<tr><th>Employee</th><th>Manager</th></tr>
-<tr><td>Akhil</td><td>NULL</td></tr>
-<tr><td>Ravi</td><td>Akhil</td></tr>
-<tr><td>Priya</td><td>NULL</td></tr>
-<tr><td>Kiran</td><td>Priya</td></tr>
-<tr><td>Sneha</td><td>NULL</td></tr>
-<tr><td>Arjun</td><td>Sneha</td></tr>
-<tr><td>Manoj</td><td>Akhil</td></tr>
-<tr><td>Divya</td><td>NULL</td></tr>
-<tr><td>Rahul</td><td>Akhil</td></tr>
-<tr><td>Meena</td><td>Divya</td></tr>
-</table>
-
-<h3>Join Comparison</h3>
-<table>
-<tr><th>Join</th><th>Result</th></tr>
-<tr><td>INNER JOIN</td><td>Only matching rows.</td></tr>
-<tr><td>LEFT JOIN</td><td>All left rows and matching right rows.</td></tr>
-<tr><td>RIGHT JOIN</td><td>All right rows and matching left rows.</td></tr>
-<tr><td>CROSS JOIN</td><td>All possible combinations.</td></tr>
-<tr><td>SELF JOIN</td><td>Joins a table with itself.</td></tr>
-</table>
+<div class="callout good">
+<b>Revision question:</b> What is the difference between INNER JOIN and LEFT JOIN?
+<br>INNER JOIN returns matching records. LEFT JOIN returns every row from the left table and matching rows from the right table.
+</div>
 </section>
 
-<!-- SUBQUERIES -->
+<section id="database" class="card">
+<h2>3. Company Database Setup</h2>
+<p>Continue using the same company database from Day 10. Do not recreate the tables if you have already executed the Day 10 SQL script.</p>
 
-<section id="subqueries">
-<h2>04. Introduction to Subqueries</h2>
-
-<p>A subquery is a SQL query written inside another SQL query. The inner query supplies a value or result set to the outer query.</p>
-
-<h3>General Syntax</h3>
-<pre><code>SELECT column_name
-FROM table_name
-WHERE column_name = (
-    SELECT column_name
-    FROM another_table
-);</code></pre>
-
-<h3>Example 1: Employees earning more than average salary.</h3>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > (
-    SELECT AVG(salary)
-    FROM Employee
-);</code></pre>
-
-<p>Dry Run:</p>
-<pre><code>Step 1: Inner query calculates AVG(salary).
-
-Average = 57500
-
-Step 2: Outer query checks each salary.
-
-Step 3: Display salaries greater than 57500.</code></pre>
-
+<h3>A. Employee Table</h3>
 <table>
-<tr><th>Employee</th><th>Salary</th></tr>
-<tr><td>Akhil</td><td>60000</td></tr>
-<tr><td>Priya</td><td>75000</td></tr>
-<tr><td>Sneha</td><td>90000</td></tr>
-<tr><td>Divya</td><td>80000</td></tr>
-<tr><td>Meena</td><td>65000</td></tr>
+<tr><th>ID</th><th>Name</th><th>Salary</th><th>Department ID</th><th>Manager ID</th></tr>
+<tr><td>101</td><td>Aarav</td><td>45000</td><td>1</td><td>107</td></tr>
+<tr><td>102</td><td>Diya</td><td>35000</td><td>2</td><td>NULL</td></tr>
+<tr><td>103</td><td>Rahul</td><td>40000</td><td>1</td><td>107</td></tr>
+<tr><td>104</td><td>Meera</td><td>50000</td><td>3</td><td>NULL</td></tr>
+<tr><td>105</td><td>Kiran</td><td>60000</td><td>1</td><td>107</td></tr>
+<tr><td>106</td><td>Sneha</td><td>32000</td><td>4</td><td>NULL</td></tr>
+<tr><td>107</td><td>Arjun</td><td>80000</td><td>1</td><td>NULL</td></tr>
+<tr><td>108</td><td>Ishita</td><td>55000</td><td>3</td><td>NULL</td></tr>
+<tr><td>109</td><td>Varun</td><td>48000</td><td>NULL</td><td>101</td></tr>
 </table>
 
-<h3>Example 2: Find employees working in IT.</h3>
-<pre><code>SELECT emp_name
-FROM Employee
-WHERE dept_id = (
-    SELECT dept_id
-    FROM Department
-    WHERE dept_name = 'IT'
-);</code></pre>
-
-<h3>Example 3: Find the highest-paid employee.</h3>
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary = (
-    SELECT MAX(salary)
-    FROM Employee
-);</code></pre>
-
-<h3>Example 4: Find employees earning less than average salary.</h3>
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary < (
-    SELECT AVG(salary)
-    FROM Employee
-);</code></pre>
-
-<h3>Example 5: Find employees earning more than Akhil.</h3>
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > (
-    SELECT salary
-    FROM Employee
-    WHERE emp_name = 'Akhil'
-);</code></pre>
-
-</section>
-
-<!-- SUBQUERY TYPES -->
-
-<section id="operators">
-<h2>05. Types of Subqueries & Operators</h2>
-
-<h3>A. Single-Row Subquery</h3>
-<p>Returns only one row.</p>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary = (
-    SELECT MAX(salary)
-    FROM Employee
-);</code></pre>
-
-<h3>B. Multiple-Row Subquery</h3>
-<p>Returns multiple rows. Use IN, ANY or ALL as appropriate.</p>
-
-<pre><code>SELECT emp_name
-FROM Employee
-WHERE dept_id IN (
-    SELECT dept_id
-    FROM Department
-    WHERE location IN ('Hyderabad', 'Mumbai')
-);</code></pre>
-
-<h3>C. Nested Subquery</h3>
-<p>A subquery inside another subquery.</p>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > (
-    SELECT AVG(salary)
-    FROM Employee
-    WHERE dept_id IN (
-        SELECT dept_id
-        FROM Department
-        WHERE location = 'Hyderabad'
-    )
-);</code></pre>
-
-<h3>D. Subquery in FROM</h3>
-<p>A subquery can act as a derived table.</p>
-
-<pre><code>SELECT dept_id, avg_salary
-FROM (
-    SELECT dept_id,
-           AVG(salary) AS avg_salary
-    FROM Employee
-    GROUP BY dept_id
-) AS DepartmentSalary
-WHERE avg_salary > 50000;</code></pre>
-
-<h3>E. IN Operator</h3>
-<p>Checks whether a value matches any value returned by a subquery.</p>
-
-<pre><code>SELECT emp_name
-FROM Employee
-WHERE dept_id IN (
-    SELECT dept_id
-    FROM Department
-    WHERE location = 'Hyderabad'
-);</code></pre>
-
-<h3>F. NOT IN Operator</h3>
-
-<pre><code>SELECT emp_name
-FROM Employee
-WHERE dept_id NOT IN (
-    SELECT dept_id
-    FROM Department
-);</code></pre>
-
-<div class="warning">NOT IN can behave unexpectedly if its subquery returns NULL. NOT EXISTS is generally safer for exclusion queries.</div>
-
-<h3>G. ANY Operator</h3>
-<p>Condition must be true for at least one value returned by the subquery.</p>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > ANY (
-    SELECT salary
-    FROM Employee
-    WHERE dept_id = 20
-);</code></pre>
-
-<p>Department 20 salaries are 75000 and 35000. The salary must exceed at least one of these values.</p>
-
-<h3>H. ALL Operator</h3>
-<p>Condition must be true for every value returned by the subquery.</p>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > ALL (
-    SELECT salary
-    FROM Employee
-    WHERE dept_id = 20
-);</code></pre>
-
-<p>The salary must exceed both 75000 and 35000.</p>
-
-<h3>I. EXISTS Operator</h3>
-<p>Returns TRUE when the subquery returns at least one row.</p>
-
-<pre><code>SELECT dept_name
-FROM Department d
-WHERE EXISTS (
-    SELECT 1
-    FROM Employee e
-    WHERE e.dept_id = d.dept_id
-);</code></pre>
-
-<h3>J. NOT EXISTS Operator</h3>
-<p>Find departments without employees.</p>
-
-<pre><code>SELECT dept_name
-FROM Department d
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Employee e
-    WHERE e.dept_id = d.dept_id
-);</code></pre>
-
-<p>Output: Marketing</p>
-</section>
-
-<!-- CORRELATED SUBQUERIES -->
-
-<section id="correlated">
-<h2>06. Correlated Subqueries</h2>
-
-<p>A correlated subquery references a column from the outer query. Its result depends on the current row of the outer query.</p>
-
-<h3>Example 1: Employees earning more than their department average.</h3>
-
-<pre><code>SELECT e.emp_name, e.salary, e.dept_id
-FROM Employee e
-WHERE e.salary > (
-    SELECT AVG(e2.salary)
-    FROM Employee e2
-    WHERE e2.dept_id = e.dept_id
-);</code></pre>
-
-<p>Dry Run:</p>
+<h3>B. Department Table</h3>
 <table>
-<tr><th>Department</th><th>Average Salary</th><th>Above Average</th></tr>
-<tr><td>IT</td><td>48333.33</td><td>Akhil</td></tr>
-<tr><td>HR</td><td>55000</td><td>Priya</td></tr>
-<tr><td>Finance</td><td>72500</td><td>Sneha</td></tr>
-<tr><td>Sales</td><td>72500</td><td>Divya</td></tr>
+<tr><th>Department ID</th><th>Department</th><th>Location</th></tr>
+<tr><td>1</td><td>IT</td><td>Hyderabad</td></tr>
+<tr><td>2</td><td>HR</td><td>Bengaluru</td></tr>
+<tr><td>3</td><td>Finance</td><td>Chennai</td></tr>
+<tr><td>4</td><td>Sales</td><td>Pune</td></tr>
+<tr><td>5</td><td>Marketing</td><td>Mumbai</td></tr>
 </table>
 
-<h3>Example 2: Highest-paid employee in each department.</h3>
-
-<pre><code>SELECT e.emp_name, e.salary, e.dept_id
-FROM Employee e
-WHERE e.salary = (
-    SELECT MAX(e2.salary)
-    FROM Employee e2
-    WHERE e2.dept_id = e.dept_id
-);</code></pre>
-
-<h3>Example 3: Departments having more than one employee.</h3>
-
-<pre><code>SELECT d.dept_name
-FROM Department d
-WHERE (
-    SELECT COUNT(*)
-    FROM Employee e
-    WHERE e.dept_id = d.dept_id
-) > 1;</code></pre>
-
-<h3>Example 4: Employees who do not belong to any department.</h3>
-
-<pre><code>SELECT e.emp_name
-FROM Employee e
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Department d
-    WHERE d.dept_id = e.dept_id
-);</code></pre>
-
-<h3>Example 5: Employees earning more than every employee in HR.</h3>
-
-<pre><code>SELECT emp_name, salary
-FROM Employee
-WHERE salary > ALL (
-    SELECT salary
-    FROM Employee
-    WHERE dept_id = 20
-);</code></pre>
-
-<div class="note">Remember: A correlated subquery uses values from the outer query. A normal subquery can execute independently of the outer query.</div>
-</section>
-
-<!-- COMPANY PROBLEMS -->
-
-<section id="problems">
-<h2>07. Company-Based SQL Coding Problems with Solutions</h2>
-
-<div class="question">
-<strong>Q1. Find the second-highest distinct salary.</strong>
-<pre><code>SELECT MAX(salary) AS second_highest
-FROM Employee
-WHERE salary < (
-    SELECT MAX(salary)
-    FROM Employee
-);</code></pre>
-<p>Output: 80000</p>
-<button onclick="toggle('a1')">Show Explanation</button>
-<div class="answer" id="a1">The inner query finds the maximum salary (90000). The outer query finds the maximum salary below 90000.</div>
+<div class="callout warn">
+<b>Important:</b> The examples below assume the Day 10 Employee and Department tables exist in your MySQL database. The Employee table contains employees without departments, and the Department table contains a department without employees.
 </div>
 
-<div class="question">
-<strong>Q2. Find the third-highest distinct salary.</strong>
-<pre><code>SELECT DISTINCT salary
-FROM Employee e1
-WHERE 2 = (
-    SELECT COUNT(DISTINCT e2.salary)
-    FROM Employee e2
-    WHERE e2.salary > e1.salary
-);</code></pre>
-<p>Output: 75000</p>
-<button onclick="toggle('a2')">Show Explanation</button>
-<div class="answer" id="a2">The query counts how many distinct salary values are greater than each employee's salary. Exactly two greater values means third-highest.</div>
-</div>
+<h3>C. Check Your Tables</h3>
+<pre>
+USE CompanyDB;
 
-<div class="question">
-<strong>Q3. Display employees with their department names.</strong>
-<pre><code>SELECT e.emp_name, d.dept_name
+SELECT * FROM Employee;
+SELECT * FROM Department;
+</pre>
+</section>
+
+<section id="joins" class="card">
+<h2>4. Advanced SQL JOIN Operations</h2>
+
+<h3>A. Joining Three Tables</h3>
+<p>Sometimes company information is distributed across multiple tables. We can join three or more tables using their common columns.</p>
+
+<pre>
+-- Employee, Department and Location details
+SELECT
+ e.emp_name,
+ e.salary,
+ d.dept_name,
+ d.location
 FROM Employee e
 INNER JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
-<button onclick="toggle('a3')">Show Explanation</button>
-<div class="answer" id="a3">INNER JOIN displays only employees having a matching department.</div>
+ON e.dept_id = d.dept_id;
+</pre>
+
+<div class="callout">
+<b>Explanation:</b>
+<ul>
+<li>Employee contains employee details.</li>
+<li>Department contains department details.</li>
+<li>dept_id connects the two tables.</li>
+<li>The query displays employee and department information together.</li>
+</ul>
 </div>
 
-<div class="question">
-<strong>Q4. Display all employees, including those without departments.</strong>
-<pre><code>SELECT e.emp_name, d.dept_name
+<h3>B. SELF JOIN – Employee and Manager</h3>
+<p>A SELF JOIN joins a table with itself. It is commonly used to display employee-manager relationships.</p>
+
+<pre>
+SELECT
+ e.emp_name AS Employee,
+ m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;
+</pre>
+
+<h3>Dry Run</h3>
+<table>
+<tr><th>Employee</th><th>Manager ID</th><th>Manager</th></tr>
+<tr><td>Aarav</td><td>107</td><td>Arjun</td></tr>
+<tr><td>Diya</td><td>NULL</td><td>NULL</td></tr>
+<tr><td>Rahul</td><td>107</td><td>Arjun</td></tr>
+<tr><td>Kiran</td><td>107</td><td>Arjun</td></tr>
+</table>
+
+<h3>C. Find Unmatched Records</h3>
+<p>An anti-join style query identifies records in one table that do not have a matching record in another table.</p>
+
+<pre>
+-- Employees without a department
+SELECT e.emp_id, e.emp_name
 FROM Employee e
 LEFT JOIN Department d
-ON e.dept_id = d.dept_id;</code></pre>
-<button onclick="toggle('a4')">Show Explanation</button>
-<div class="answer" id="a4">LEFT JOIN retains every employee even if no matching department exists.</div>
-</div>
+ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL;
+</pre>
 
-<div class="question">
-<strong>Q5. Find departments without employees.</strong>
-<pre><code>SELECT d.dept_name
+<pre>
+-- Departments without employees
+SELECT d.dept_id, d.dept_name
 FROM Department d
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Employee e
-    WHERE e.dept_id = d.dept_id
-);</code></pre>
-<p>Output: Marketing</p>
-<button onclick="toggle('a5')">Show Explanation</button>
-<div class="answer" id="a5">NOT EXISTS returns departments for which no matching employee exists.</div>
+LEFT JOIN Employee e
+ON d.dept_id = e.dept_id
+WHERE e.emp_id IS NULL;
+</pre>
+
+<h3>D. JOIN with GROUP BY</h3>
+<p>Find the number of employees in each department.</p>
+
+<pre>
+SELECT
+ d.dept_name,
+ COUNT(e.emp_id) AS total_employees
+FROM Department d
+LEFT JOIN Employee e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+</pre>
+
+<div class="callout good">
+<b>Why LEFT JOIN?</b> It includes departments even when no employees are assigned to them. COUNT(e.emp_id) returns zero for an unmatched department.
 </div>
 
-<div class="question">
-<strong>Q6. Find employees earning more than their managers.</strong>
-<pre><code>SELECT
-    e.emp_name AS Employee,
-    e.salary AS EmployeeSalary,
-    m.emp_name AS Manager,
-    m.salary AS ManagerSalary
+<h3>E. JOIN with HAVING</h3>
+<p>Find departments having more than one employee.</p>
+
+<pre>
+SELECT
+ d.dept_name,
+ COUNT(e.emp_id) AS employee_count
+FROM Department d
+INNER JOIN Employee e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING COUNT(e.emp_id) > 1;
+</pre>
+
+<h3>F. JOIN with Multiple Conditions</h3>
+<pre>
+-- IT employees earning more than 45000
+SELECT
+ e.emp_name,
+ e.salary,
+ d.dept_name
 FROM Employee e
-JOIN Employee m
-ON e.manager_id = m.emp_id
-WHERE e.salary > m.salary;</code></pre>
-<button onclick="toggle('a6')">Show Explanation</button>
-<div class="answer" id="a6">This is a Self JOIN. It compares employee salary with the corresponding manager salary.</div>
-</div>
+INNER JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_name = 'IT'
+AND e.salary > 45000;
+</pre>
 
-<div class="question">
-<strong>Q7. Find employees earning more than company average.</strong>
-<pre><code>SELECT emp_name, salary
+<h3>G. JOIN Summary</h3>
+<table>
+<tr><th>Operation</th><th>Purpose</th></tr>
+<tr><td>INNER JOIN</td><td>Only matching records</td></tr>
+<tr><td>LEFT JOIN</td><td>All left-side records and matches</td></tr>
+<tr><td>RIGHT JOIN</td><td>All right-side records and matches</td></tr>
+<tr><td>CROSS JOIN</td><td>All possible combinations</td></tr>
+<tr><td>SELF JOIN</td><td>Join a table with itself</td></tr>
+<tr><td>Anti JOIN pattern</td><td>Find records without a match</td></tr>
+</table>
+</section>
+
+<section id="subqueries" class="card">
+<h2>5. SQL Subqueries</h2>
+
+<h3>A. What is a Subquery?</h3>
+<p>A subquery is a query written inside another SQL query. The inner query provides a result that the outer query uses.</p>
+
+<pre>
+SELECT *
 FROM Employee
 WHERE salary > (
-    SELECT AVG(salary)
-    FROM Employee
-);</code></pre>
-<button onclick="toggle('a7')">Show Explanation</button>
-<div class="answer" id="a7">The subquery calculates company average salary. The outer query filters employees above that average.</div>
+ SELECT AVG(salary)
+ FROM Employee
+);
+</pre>
+
+<div class="callout">
+<b>Execution idea:</b>
+<ol>
+<li>The inner query calculates the average salary.</li>
+<li>The outer query compares each employee's salary with that average.</li>
+<li>Employees earning more than the average are returned.</li>
+</ol>
 </div>
 
-<div class="question">
-<strong>Q8. Find employees earning more than their department average.</strong>
-<pre><code>SELECT e.emp_name, e.salary
+<h3>B. Single-Row Subquery</h3>
+<p>A single-row subquery returns one value. Operators such as =, greater than and less than can be used.</p>
+
+<pre>
+-- Find employees earning more than the average salary
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+ SELECT AVG(salary)
+ FROM Employee
+);
+</pre>
+
+<pre>
+-- Find employees earning the maximum salary
+SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+ SELECT MAX(salary)
+ FROM Employee
+);
+</pre>
+
+<pre>
+-- Find employees earning the minimum salary
+SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+ SELECT MIN(salary)
+ FROM Employee
+);
+</pre>
+
+<h3>C. Multiple-Row Subquery using IN</h3>
+<p>IN checks whether a value matches any value returned by the subquery.</p>
+
+<pre>
+-- Find employees working in departments located in Chennai
+SELECT emp_name, dept_id
+FROM Employee
+WHERE dept_id IN (
+ SELECT dept_id
+ FROM Department
+ WHERE location = 'Chennai'
+);
+</pre>
+
+<h3>D. NOT IN</h3>
+<p>NOT IN returns values that do not match the values returned by the subquery. Be careful if the subquery can return NULL.</p>
+
+<pre>
+-- Find departments that have no employees
+SELECT dept_name
+FROM Department
+WHERE dept_id NOT IN (
+ SELECT dept_id
+ FROM Employee
+ WHERE dept_id IS NOT NULL
+);
+</pre>
+
+<h3>E. Subquery using Comparison Operators</h3>
+<pre>
+-- Employees earning more than Aarav
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+ SELECT salary
+ FROM Employee
+ WHERE emp_name = 'Aarav'
+);
+</pre>
+
+<h3>F. Subquery with GROUP BY</h3>
+<p>Find departments whose average salary is greater than 45000.</p>
+
+<pre>
+SELECT dept_id, AVG(salary) AS average_salary
+FROM Employee
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id
+HAVING AVG(salary) > 45000;
+</pre>
+
+<h3>G. Subquery in the SELECT Clause</h3>
+<p>A subquery can also be used to calculate an additional value for each output row.</p>
+
+<pre>
+SELECT
+ emp_name,
+ salary,
+ (SELECT AVG(salary) FROM Employee) AS company_average
+FROM Employee;
+</pre>
+
+<h3>H. Subquery in the FROM Clause</h3>
+<p>A subquery in the FROM clause acts as a temporary result table, also called a derived table.</p>
+
+<pre>
+SELECT
+ dept_id,
+ average_salary
+FROM (
+ SELECT
+  dept_id,
+  AVG(salary) AS average_salary
+ FROM Employee
+ WHERE dept_id IS NOT NULL
+ GROUP BY dept_id
+) AS DepartmentAverage
+WHERE average_salary > 45000;
+</pre>
+
+<div class="callout good">
+<b>Remember:</b> A derived table in the FROM clause must have an alias in MySQL.
+</div>
+</section>
+
+<section id="correlated" class="card">
+<h2>6. Correlated Subqueries and EXISTS</h2>
+
+<h3>A. What is a Correlated Subquery?</h3>
+<p>A correlated subquery refers to a column from the outer query. It is evaluated in relation to each row being processed by the outer query.</p>
+
+<pre>
+-- Employees earning more than their department average
+SELECT
+ e.emp_name,
+ e.salary,
+ e.dept_id
 FROM Employee e
 WHERE e.salary > (
-    SELECT AVG(e2.salary)
-    FROM Employee e2
-    WHERE e2.dept_id = e.dept_id
-);</code></pre>
-<button onclick="toggle('a8')">Show Explanation</button>
-<div class="answer" id="a8">The correlated subquery calculates the average for the current employee's department.</div>
-</div>
+ SELECT AVG(e2.salary)
+ FROM Employee e2
+ WHERE e2.dept_id = e.dept_id
+);
+</pre>
 
-<div class="question">
-<strong>Q9. Find the highest-paid employee in each department.</strong>
-<pre><code>SELECT e.emp_name, e.salary, e.dept_id
-FROM Employee e
-WHERE e.salary = (
-    SELECT MAX(e2.salary)
-    FROM Employee e2
-    WHERE e2.dept_id = e.dept_id
-);</code></pre>
-<button onclick="toggle('a9')">Show Explanation</button>
-<div class="answer" id="a9">The inner query finds the maximum salary for the department associated with each outer employee.</div>
-</div>
+<h3>Dry Run Explanation</h3>
+<table>
+<tr><th>Employee</th><th>Department</th><th>Department Average</th><th>Salary</th><th>Result</th></tr>
+<tr><td>Aarav</td><td>IT</td><td>56250</td><td>45000</td><td>No</td></tr>
+<tr><td>Kiran</td><td>IT</td><td>56250</td><td>60000</td><td>Yes</td></tr>
+<tr><td>Arjun</td><td>IT</td><td>56250</td><td>80000</td><td>Yes</td></tr>
+<tr><td>Meera</td><td>Finance</td><td>52500</td><td>50000</td><td>No</td></tr>
+<tr><td>Ishita</td><td>Finance</td><td>52500</td><td>55000</td><td>Yes</td></tr>
+</table>
 
-<div class="question">
-<strong>Q10. Find departments having more than one employee.</strong>
-<pre><code>SELECT d.dept_name
+<h3>B. EXISTS Operator</h3>
+<p>EXISTS checks whether the subquery returns at least one row.</p>
+
+<pre>
+-- Find departments that have at least one employee
+SELECT d.dept_name
 FROM Department d
-WHERE (
-    SELECT COUNT(*)
-    FROM Employee e
-    WHERE e.dept_id = d.dept_id
-) > 1;</code></pre>
-<button onclick="toggle('a10')">Show Explanation</button>
-<div class="answer" id="a10">The correlated subquery counts employees in each department and checks whether the count is greater than one.</div>
-</div>
+WHERE EXISTS (
+ SELECT 1
+ FROM Employee e
+ WHERE e.dept_id = d.dept_id
+);
+</pre>
 
-<div class="question">
-<strong>Q11. Find employees working in the same department as Ravi.</strong>
-<pre><code>SELECT emp_name, dept_id
+<h3>C. NOT EXISTS</h3>
+<p>NOT EXISTS checks whether the subquery returns no rows.</p>
+
+<pre>
+-- Find departments that do not have employees
+SELECT d.dept_name
+FROM Department d
+WHERE NOT EXISTS (
+ SELECT 1
+ FROM Employee e
+ WHERE e.dept_id = d.dept_id
+);
+</pre>
+
+<h3>D. ANY Operator</h3>
+<p>ANY returns TRUE if the comparison is true for at least one value returned by the subquery.</p>
+
+<pre>
+-- Employees earning more than at least one HR employee
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > ANY (
+ SELECT salary
+ FROM Employee
+ WHERE dept_id = 2
+);
+</pre>
+
+<h3>E. ALL Operator</h3>
+<p>ALL returns TRUE if the comparison is true for every value returned by the subquery.</p>
+
+<pre>
+-- Employees earning more than every HR employee
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > ALL (
+ SELECT salary
+ FROM Employee
+ WHERE dept_id = 2
+);
+</pre>
+
+<h3>F. IN vs EXISTS</h3>
+<table>
+<tr><th>IN</th><th>EXISTS</th></tr>
+<tr><td>Compares a value with a list of values.</td><td>Checks whether matching rows exist.</td></tr>
+<tr><td>Often used with a list returned by a subquery.</td><td>Often used with a correlated subquery.</td></tr>
+<tr><td>Returns rows based on membership.</td><td>Returns rows based on existence.</td></tr>
+</table>
+
+<div class="callout warn">
+<b>Important:</b> ANY, ALL and EXISTS have specific SQL semantics. Do not assume one is always faster than another. Query performance depends on the database engine, indexes and data.
+</div>
+</section>
+
+<section id="questions" class="card">
+<h2>7. Placement-Oriented SQL Practice Questions</h2>
+<p class="muted">Practice problems based on common SQL interview and campus-placement patterns. These are not claimed to be verbatim questions from any company's official assessment.</p>
+
+<details class="question">
+<summary>Q1. Find the employee who earns the highest salary.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+ SELECT MAX(salary)
+ FROM Employee
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q2. Find employees earning more than the company average salary.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+ SELECT AVG(salary)
+ FROM Employee
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q3. Find the second-highest distinct salary.</summary>
+<div class="answer">
+<pre>
+SELECT MAX(salary) AS second_highest_salary
+FROM Employee
+WHERE salary < (
+ SELECT MAX(salary)
+ FROM Employee
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q4. Display employees working in the IT department.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name
 FROM Employee
 WHERE dept_id = (
-    SELECT dept_id
-    FROM Employee
-    WHERE emp_name = 'Ravi'
-)
-AND emp_name <> 'Ravi';</code></pre>
-<button onclick="toggle('a11')">Show Explanation</button>
-<div class="answer" id="a11">The inner query gets Ravi's department ID (10). The outer query retrieves other employees in department 10.</div>
+ SELECT dept_id
+ FROM Department
+ WHERE dept_name = 'IT'
+);
+</pre>
 </div>
+</details>
 
-<div class="question">
-<strong>Q12. Find the department with the maximum average salary.</strong>
-<pre><code>SELECT d.dept_name, AVG(e.salary) AS avg_salary
+<details class="question">
+<summary>Q5. Find employees earning more than Aarav.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+ SELECT salary
+ FROM Employee
+ WHERE emp_name = 'Aarav'
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q6. Find employees earning more than their department average.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, e.salary
 FROM Employee e
-JOIN Department d
+WHERE e.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employee e2
+ WHERE e2.dept_id = e.dept_id
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q7. Find departments that have employees.</summary>
+<div class="answer">
+<pre>
+SELECT dept_name
+FROM Department d
+WHERE EXISTS (
+ SELECT 1
+ FROM Employee e
+ WHERE e.dept_id = d.dept_id
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q8. Find departments without employees.</summary>
+<div class="answer">
+<pre>
+SELECT dept_name
+FROM Department d
+WHERE NOT EXISTS (
+ SELECT 1
+ FROM Employee e
+ WHERE e.dept_id = d.dept_id
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q9. Find employees working in Chennai departments.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name
+FROM Employee
+WHERE dept_id IN (
+ SELECT dept_id
+ FROM Department
+ WHERE location = 'Chennai'
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q10. Display employee and manager names.</summary>
+<div class="answer">
+<pre>
+SELECT
+ e.emp_name AS Employee,
+ m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q11. Find the total salary of each department.</summary>
+<div class="answer">
+<pre>
+SELECT
+ d.dept_name,
+ SUM(e.salary) AS total_salary
+FROM Department d
+LEFT JOIN Employee e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q12. Find departments having an average salary above 45000.</summary>
+<div class="answer">
+<pre>
+SELECT dept_id, AVG(salary) AS average_salary
+FROM Employee
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id
+HAVING AVG(salary) > 45000;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q13. Find employees who earn more than every HR employee.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > ALL (
+ SELECT salary
+ FROM Employee
+ WHERE dept_id = 2
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q14. Find employees earning more than at least one HR employee.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > ANY (
+ SELECT salary
+ FROM Employee
+ WHERE dept_id = 2
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q15. Find employees who belong to departments located in Hyderabad.</summary>
+<div class="answer">
+<pre>
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
 ON e.dept_id = d.dept_id
+WHERE d.location = 'Hyderabad';
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q16. Find the maximum salary in each department.</summary>
+<div class="answer">
+<pre>
+SELECT
+ d.dept_name,
+ MAX(e.salary) AS maximum_salary
+FROM Department d
+INNER JOIN Employee e
+ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q17. Find employees who do not have a department.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name
+FROM Employee
+WHERE dept_id IS NULL;
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q18. Find the employee or employees earning the second-highest distinct salary.</summary>
+<div class="answer">
+<pre>
+SELECT emp_name, salary
+FROM Employee
+WHERE salary = (
+ SELECT MAX(salary)
+ FROM Employee
+ WHERE salary < (
+  SELECT MAX(salary)
+  FROM Employee
+ )
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q19. Find employees whose salary is greater than the average salary of the entire company and display their department.</summary>
+<div class="answer">
+<pre>
+SELECT
+ e.emp_name,
+ e.salary,
+ d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE e.salary > (
+ SELECT AVG(salary)
+ FROM Employee
+);
+</pre>
+</div>
+</details>
+
+<details class="question">
+<summary>Q20. Find departments where the total salary is greater than 100000.</summary>
+<div class="answer">
+<pre>
+SELECT
+ d.dept_name,
+ SUM(e.salary) AS total_salary
+FROM Department d
+INNER JOIN Employee e
+ON d.dept_id = e.dept_id
 GROUP BY d.dept_id, d.dept_name
-HAVING AVG(e.salary) = (
-    SELECT MAX(dept_avg)
-    FROM (
-        SELECT AVG(salary) AS dept_avg
-        FROM Employee
-        WHERE dept_id IS NOT NULL
-        GROUP BY dept_id
-    ) AS temp
-);</code></pre>
-<button onclick="toggle('a12')">Show Explanation</button>
-<div class="answer" id="a12">The derived table calculates department averages. The outer query returns the department with the highest average salary.</div>
+HAVING SUM(e.salary) > 100000;
+</pre>
 </div>
-
+</details>
 </section>
 
-<!-- PRACTICE -->
+<section id="quiz" class="card">
+<h2>8. Interactive Assessment</h2>
+<p class="muted">Answer all 10 questions and submit to check your score.</p>
 
-<section id="practice">
-<h2>08. Student Practice Questions</h2>
+<div id="quizArea"></div>
 
-<p>Solve these questions independently without looking at the solutions.</p>
+<button class="btn" onclick="gradeQuiz()">Submit Assessment</button>
+<button class="btn light" onclick="resetQuiz()">Retry</button>
 
-<h3>SQL Joins</h3>
+<div id="result" class="callout" style="display:none"></div>
+</section>
+
+<section id="homework" class="card">
+<h2>9. Homework – SQL Assignment</h2>
+<p>Write and execute the following queries using the Employee and Department tables.</p>
+
 <ol>
-<li>Display employee names with their department names using INNER JOIN.</li>
-<li>Display all employees, including employees without departments.</li>
-<li>Display all departments, including departments without employees.</li>
-<li>Display employee and manager names using SELF JOIN.</li>
-<li>Generate all possible employee-department combinations.</li>
-<li>Find employees whose department is not available.</li>
-</ol>
-
-<h3>Subqueries</h3>
-<ol start="7">
-<li>Find the fourth-highest distinct salary.</li>
-<li>Find employees earning less than company average.</li>
-<li>Find employees earning more than Akhil.</li>
-<li>Find employees working in departments located in Bangalore.</li>
-<li>Find employees earning more than the highest-paid HR employee.</li>
-<li>Find employees earning exactly the department average salary.</li>
-<li>Find employees who earn more than ANY employee in Finance.</li>
-<li>Find employees who earn more than ALL employees in HR.</li>
-</ol>
-
-<h3>Correlated Subqueries</h3>
-<ol start="15">
-<li>Find the highest-paid employee in every department.</li>
-<li>Find the second-highest salary in each department.</li>
-<li>Find departments having at least two employees.</li>
+<li>Find the highest-paid employee using a subquery.</li>
+<li>Find employees earning more than the average company salary.</li>
+<li>Find the second-highest distinct salary.</li>
+<li>Display employees working in the Finance department.</li>
+<li>Find departments without employees using NOT EXISTS.</li>
 <li>Find employees earning more than their department average.</li>
-<li>Find employees whose salary is greater than their manager's salary.</li>
-<li>Find departments where no employee earns below 40000.</li>
+<li>Display employee and manager names using SELF JOIN.</li>
+<li>Find departments having an average salary greater than 40000.</li>
+<li>Find employees earning more than every HR employee.</li>
+<li>Find employees earning more than at least one HR employee.</li>
+<li>Display department-wise employee count, including empty departments.</li>
+<li>Find employees working in departments located in Chennai.</li>
+<li>Find the maximum salary department-wise.</li>
+<li>Find employees whose salary is above the company average.</li>
+<li>Display departments having total salary greater than 100000.</li>
 </ol>
 
-<div class="note">
-<strong>Faculty Activity:</strong> Allocate 40 minutes for independent SQL coding. Ask students to explain the inner query, outer query and JOIN condition separately.
+<div class="callout good">
+<b>Faculty instruction:</b> Students must write the inner query first, identify its output, and then construct the outer query. For JOIN questions, students should identify the common column before writing the ON condition.
 </div>
 </section>
 
-<!-- QUIZ -->
+<section class="card">
+<h2>10. Day 11 Key Takeaways</h2>
 
-<section id="quiz">
-<h2>09. Interactive SQL Quiz</h2>
-<p>Test your understanding of SQL Joins and Subqueries.</p>
+<table>
+<tr><th>Concept</th><th>Remember</th></tr>
+<tr><td>Multi-table JOIN</td><td>Combines data from multiple related tables</td></tr>
+<tr><td>SELF JOIN</td><td>Joins a table with itself</td></tr>
+<tr><td>Anti JOIN pattern</td><td>Finds rows without a matching record</td></tr>
+<tr><td>Subquery</td><td>A query inside another query</td></tr>
+<tr><td>Single-row subquery</td><td>Returns one value</td></tr>
+<tr><td>Multiple-row subquery</td><td>Returns multiple values</td></tr>
+<tr><td>IN</td><td>Checks membership in a list of values</td></tr>
+<tr><td>EXISTS</td><td>Checks whether matching rows exist</td></tr>
+<tr><td>NOT EXISTS</td><td>Checks whether matching rows do not exist</td></tr>
+<tr><td>ANY</td><td>Comparison is true for at least one value</td></tr>
+<tr><td>ALL</td><td>Comparison is true for every value</td></tr>
+<tr><td>Correlated subquery</td><td>References a column from the outer query</td></tr>
+<tr><td>Derived table</td><td>Subquery used in the FROM clause</td></tr>
+</table>
 
-<div id="quizQuestions"></div>
-
-<button onclick="submitQuiz()">Submit Quiz</button>
-<button onclick="resetQuiz()">Reset Quiz</button>
-
-<div id="quizResult"></div>
-</section>
-
-<section>
-<h2>10. Learning Outcomes</h2>
-<ul>
-<li>Understand INNER, LEFT, RIGHT and CROSS JOIN.</li>
-<li>Understand and implement SELF JOIN.</li>
-<li>Write single-row and multiple-row subqueries.</li>
-<li>Understand nested subqueries.</li>
-<li>Use IN, NOT IN, ANY, ALL and EXISTS.</li>
-<li>Understand correlated subqueries.</li>
-<li>Solve second-highest and Nth-highest salary problems.</li>
-<li>Solve department-wise salary analysis problems.</li>
-</ul>
-
-<div class="note">
-<strong>Faculty Challenge:</strong> Ask every student to solve the second-highest salary, employee-manager JOIN and department-wise average salary questions without assistance.
+<div class="callout warn">
+<b>Important SQL reminder:</b> A subquery using a normal comparison operator such as = should return a single value. If it returns multiple values, use an appropriate operator such as IN, ANY or ALL.
 </div>
 </section>
 
-</div>
+</main>
 
 <footer>
-<h3>MEGHA2027BATCH</h3>
-<p>SQL Training | Day 03 | Joins & Subqueries</p>
-<p>Learn • Practice • Execute • Succeed</p>
+DAY 11 · SQL JOINS & SUBQUERIES · MEGHA 2027 BATCH · CLUSTER 1
 </footer>
 
 <script>
-
-function toggle(id) {
-    const el = document.getElementById(id);
-    el.style.display = el.style.display === "block" ? "none" : "block";
-}
-
-// Progress tracker
-
-const topics = [
-    "setup","joins","types","subqueries",
-    "operators","correlated","problems","practice"
-];
-
-const completed = new Set();
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting) {
-            completed.add(entry.target.id);
-
-            const count = completed.size;
-
-            document.getElementById("progressText").textContent =
-                `${count} of ${topics.length} topics visited`;
-
-            document.getElementById("progressFill").style.width =
-                (count/topics.length*100) + "%";
-        }
-    });
-},{threshold:0.3});
-
-topics.forEach(id => {
-    const section = document.getElementById(id);
-    if(section) observer.observe(section);
-});
-
-// Quiz questions
-
 const questions = [
-{
-q:"Which JOIN returns only matching rows from both tables?",
-o:["LEFT JOIN","RIGHT JOIN","INNER JOIN","CROSS JOIN"],
-a:2,
-e:"INNER JOIN returns rows that match in both tables."
-},
-{
-q:"Which JOIN returns all rows from the left table?",
-o:["INNER JOIN","LEFT JOIN","CROSS JOIN","SELF JOIN"],
-a:1,
-e:"LEFT JOIN preserves all rows from the left table."
-},
-{
-q:"Which JOIN produces a Cartesian product?",
-o:["INNER JOIN","LEFT JOIN","CROSS JOIN","RIGHT JOIN"],
-a:2,
-e:"CROSS JOIN produces every possible combination."
-},
-{
-q:"What is a SELF JOIN?",
-o:["Joining two databases","Joining a table with itself","Joining two views","Joining without ON"],
-a:1,
-e:"SELF JOIN joins a table with itself."
-},
-{
-q:"What is a subquery?",
-o:["Query inside another query","A database","A table constraint","A column alias"],
-a:0,
-e:"A subquery is a query nested inside another SQL statement."
-},
-{
-q:"Which operator is used when a subquery returns multiple values?",
-o:["=","IN","IS NULL","LIKE"],
-a:1,
-e:"IN checks whether a value matches any value in the returned list."
-},
-{
-q:"Which operator requires a condition to be true for every returned value?",
-o:["ANY","IN","ALL","EXISTS"],
-a:2,
-e:"ALL requires the comparison to be true for all returned values."
-},
-{
-q:"Which operator checks whether a subquery returns at least one row?",
-o:["EXISTS","BETWEEN","DISTINCT","ORDER BY"],
-a:0,
-e:"EXISTS returns TRUE when the subquery returns at least one row."
-},
-{
-q:"Which subquery refers to a column from the outer query?",
-o:["Single-row","Nested","Correlated","Scalar"],
-a:2,
-e:"A correlated subquery references the outer query."
-},
-{
-q:"Which aggregate function finds the highest salary?",
-o:["COUNT()","AVG()","MAX()","SUM()"],
-a:2,
-e:"MAX() returns the maximum value."
-},
-{
-q:"Which query pattern finds employees earning above department average?",
-o:["Simple ORDER BY","Correlated subquery","LIMIT only","CROSS JOIN"],
-a:1,
-e:"A correlated subquery calculates the average for the current employee's department."
-},
-{
-q:"What is the second-highest salary in the sample data?",
-o:["90000","80000","75000","65000"],
-a:1,
-e:"The highest salary is 90000 and the next highest is 80000."
-}
+ {
+  q:"Which JOIN combines a table with itself?",
+  o:["CROSS JOIN","SELF JOIN","RIGHT JOIN","FULL JOIN"],
+  a:1,
+  e:"SELF JOIN joins a table with itself."
+ },
+ {
+  q:"What is a subquery?",
+  o:["A query inside another query","A database","A table constraint","An index"],
+  a:0,
+  e:"A subquery is an SQL query nested inside another query."
+ },
+ {
+  q:"Which operator checks whether a subquery returns rows?",
+  o:["BETWEEN","EXISTS","LIKE","ORDER BY"],
+  a:1,
+  e:"EXISTS checks whether the subquery returns at least one row."
+ },
+ {
+  q:"Which operator is suitable when a subquery returns multiple values?",
+  o:["IN","=","IS NULL","AS"],
+  a:0,
+  e:"IN checks whether a value matches any value in the returned list."
+ },
+ {
+  q:"Which subquery refers to a column from the outer query?",
+  o:["Simple subquery","Correlated subquery","Derived table","Scalar function"],
+  a:1,
+  e:"A correlated subquery references a column from its outer query."
+ },
+ {
+  q:"Which operator requires a comparison to be true for every returned value?",
+  o:["ANY","IN","ALL","EXISTS"],
+  a:2,
+  e:"ALL requires the comparison to be true for every value."
+ },
+ {
+  q:"Which clause is used to filter grouped results?",
+  o:["WHERE","ORDER BY","HAVING","LIMIT"],
+  a:2,
+  e:"HAVING filters groups after GROUP BY."
+ },
+ {
+  q:"Which query finds departments without employees?",
+  o:[
+   "SELECT * FROM Department",
+   "SELECT d.dept_name FROM Department d WHERE NOT EXISTS (SELECT 1 FROM Employee e WHERE e.dept_id=d.dept_id)",
+   "SELECT * FROM Employee",
+   "SELECT DISTINCT dept_id FROM Employee"
+  ],
+  a:1,
+  e:"NOT EXISTS returns departments for which no matching employee row exists."
+ },
+ {
+  q:"What does a subquery in the FROM clause create?",
+  o:["A trigger","A derived table","A foreign key","A stored procedure"],
+  a:1,
+  e:"A subquery in FROM acts as a derived table."
+ },
+ {
+  q:"Which function is commonly used to calculate the average salary?",
+  o:["SUM()","COUNT()","AVG()","MAX()"],
+  a:2,
+  e:"AVG() calculates the average of a numeric column."
+ }
 ];
-
-const quizContainer = document.getElementById("quizQuestions");
 
 function renderQuiz() {
-    quizContainer.innerHTML = "";
+ const area = document.getElementById('quizArea');
 
-    questions.forEach((q,i) => {
-        const div = document.createElement("div");
-        div.className = "question";
-
-        const heading = document.createElement("strong");
-        heading.textContent = `${i+1}. ${q.q}`;
-        div.appendChild(heading);
-
-        q.o.forEach((option,j) => {
-            const label = document.createElement("label");
-            label.style.display = "block";
-            label.style.marginTop = "8px";
-
-            const input = document.createElement("input");
-            input.type = "radio";
-            input.name = "q"+i;
-            input.value = j;
-
-            label.appendChild(input);
-            label.appendChild(document.createTextNode(" "+option));
-
-            div.appendChild(label);
-        });
-
-        quizContainer.appendChild(div);
-    });
+ area.innerHTML = questions.map((q,i) => `
+  <div class="question">
+   <b>${i+1}. ${q.q}</b>
+   <div>
+    ${q.o.map((v,j) => `
+     <label style="display:block;padding:5px">
+      <input type="radio" name="q${i}" value="${j}">
+      ${v}
+     </label>
+    `).join('')}
+   </div>
+   <div id="feedback${i}"></div>
+  </div>
+ `).join('');
 }
 
-renderQuiz();
+function gradeQuiz() {
+ let score = 0;
 
-function submitQuiz() {
-    let score = 0;
-    let attempted = 0;
+ questions.forEach((q,i) => {
+  const selected = document.querySelector(
+   'input[name="q'+i+'"]:checked'
+  );
 
-    questions.forEach((q,i) => {
-        const selected = document.querySelector(
-            `input[name="q${i}"]:checked`
-        );
+  const feedback = document.getElementById('feedback'+i);
 
-        if(selected) {
-            attempted++;
-            if(Number(selected.value) === q.a) {
-                score++;
-            }
-        }
-    });
+  if (selected && Number(selected.value) === q.a) {
+   score++;
+   feedback.innerHTML =
+    '<span style="color:#087f5b;font-weight:700">Correct!</span> ' + q.e;
+  } else {
+   feedback.innerHTML =
+    '<span style="color:#b42318;font-weight:700">Incorrect.</span> Correct answer: ' +
+    q.o[q.a] + '. ' + q.e;
+  }
+ });
 
-    const result = document.getElementById("quizResult");
-    result.innerHTML = "";
+ const percentage = Math.round((score/questions.length)*100);
+ const result = document.getElementById('result');
 
-    const heading = document.createElement("h3");
-    heading.textContent = `Your Score: ${score}/${questions.length}`;
-    result.appendChild(heading);
-
-    const summary = document.createElement("p");
-    summary.textContent =
-        `Attempted: ${attempted}/${questions.length} | Correct: ${score} | Incorrect: ${attempted-score}`;
-
-    result.appendChild(summary);
-
-    questions.forEach((q,i) => {
-        const selected = document.querySelector(
-            `input[name="q${i}"]:checked`
-        );
-
-        const feedback = document.createElement("p");
-
-        feedback.textContent =
-            `${i+1}. ${
-                selected && Number(selected.value) === q.a
-                ? "Correct"
-                : "Incorrect"
-            } – ${q.e}`;
-
-        result.appendChild(feedback);
-    });
-
-    result.scrollIntoView({behavior:"smooth"});
+ result.style.display = 'block';
+ result.innerHTML =
+  '<b>Your Score: '+score+' / '+questions.length+
+  ' ('+percentage+'%)</b><br>'+
+  (percentage >= 80 ? 'Excellent performance!' :
+   percentage >= 50 ? 'Good attempt. Revise the incorrect answers.' :
+   'Revise the concepts and try again.');
 }
 
 function resetQuiz() {
-    renderQuiz();
-    document.getElementById("quizResult").innerHTML = "";
+ renderQuiz();
+
+ const result = document.getElementById('result');
+ result.style.display = 'none';
+ result.innerHTML = '';
 }
 
+renderQuiz();
 </script>
 
 </body>
