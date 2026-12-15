@@ -1,0 +1,1433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Cluster 2 - Python Day 2</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263244;
+    line-height: 1.65;
+}
+
+header {
+    background: white;
+    padding: 25px 7%;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    color: #164e9a;
+    font-size: 27px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.hero {
+    background: #eaf2ff;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.hero h2 {
+    color: #164e9a;
+    margin-bottom: 8px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tags span {
+    background: white;
+    border: 1px solid #dbeafe;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.progress {
+    background: white;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin-top: 9px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #2563eb;
+    transition: width .3s;
+}
+
+.question {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.question h2 {
+    color: #164e9a;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 18px 0 8px;
+    color: #263c5b;
+}
+
+p {
+    margin: 7px 0;
+}
+
+ol, ul {
+    padding-left: 24px;
+    margin: 8px 0;
+}
+
+li {
+    margin: 4px 0;
+}
+
+pre {
+    background: #172033;
+    color: #e5e7eb;
+    padding: 17px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+    white-space: pre;
+}
+
+.output {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 12px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
+.note {
+    background: #eff6ff;
+    padding: 12px;
+    border-left: 4px solid #2563eb;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+.warning {
+    background: #fff7ed;
+    padding: 12px;
+    border-left: 4px solid #ea580c;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+.copy {
+    background: #164e9a;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 9px;
+}
+
+.copy:hover {
+    background: #0f3975;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #164e9a;
+}
+
+tr:nth-child(even) {
+    background: #fafcff;
+}
+
+.complexity {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+.question-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.question-nav a {
+    text-decoration: none;
+    background: #eff6ff;
+    color: #164e9a;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.check {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #f8fafc;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+.check input {
+    width: 17px;
+    height: 17px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.assessment {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    border-top: 1px solid #ddd;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.actions button {
+    background: #164e9a;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media(max-width:650px) {
+    header { padding: 20px; }
+    .question { padding: 15px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px; }
+}
+
+@media print {
+    body { background: white; }
+    header { padding: 15px; }
+    .container { margin: 10px auto; }
+    .question, .assessment {
+        break-inside: avoid;
+        border: 1px solid #bbb;
+    }
+    .copy, .actions, .question-nav, .progress, .check {
+        display: none !important;
+    }
+    pre {
+        white-space: pre-wrap;
+        overflow: visible;
+        color: black;
+        background: #f1f1f1;
+    }
+    footer { border: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1> Cluster 2 - Python</h1>
+    <p>Day 2 | Number Logic, Arrays, Strings and Problem Solving</p>
+</header>
+
+<div class="container">
+
+<div class="hero">
+    <h2>Python Day 2 - Placement Coding Practice</h2>
+    <p>
+        Practice company-oriented coding patterns using simple Python
+        programs, algorithms, comments and detailed dry runs.
+    </p>
+
+    <div class="tags">
+        <span>Number Logic</span>
+        <span>Arrays</span>
+        <span>Strings</span>
+        <span>Dictionary</span>
+        <span>Set</span>
+        <span>Problem Solving</span>
+    </div>
+</div>
+
+<div class="progress">
+    <b id="progressText">Completed: 0 / 10 questions</b>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<div class="question-nav">
+    <a href="#q1">Q1</a>
+    <a href="#q2">Q2</a>
+    <a href="#q3">Q3</a>
+    <a href="#q4">Q4</a>
+    <a href="#q5">Q5</a>
+    <a href="#q6">Q6</a>
+    <a href="#q7">Q7</a>
+    <a href="#q8">Q8</a>
+    <a href="#q9">Q9</a>
+    <a href="#q10">Q10</a>
+</div>
+
+<!-- Q1 -->
+<section class="question" id="q1">
+
+<h2>Q1. Find the Largest Digit in a Number</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Given an integer N, find the largest digit present in that number.
+</p>
+
+<h3>Sample Input</h3>
+<pre>58392</pre>
+
+<h3>Sample Output</h3>
+<div class="output">9</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the number.</li>
+<li>Convert negative input to its absolute value.</li>
+<li>Initialize largest = 0.</li>
+<li>Extract the last digit using % 10.</li>
+<li>Compare the digit with largest.</li>
+<li>Remove the last digit using // 10.</li>
+<li>Repeat until the number becomes zero.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code1">n = abs(int(input("Enter number: ")))
+
+# Initialize largest digit
+largest = 0
+
+# Handle the number digit by digit
+while n > 0:
+
+    # Extract the last digit
+    digit = n % 10
+
+    # Update largest if current digit is bigger
+    if digit > largest:
+        largest = digit
+
+    # Remove the last digit
+    n = n // 10
+
+# Print the answer
+print(largest)</pre>
+<button class="copy" onclick="copyCode('code1')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>n</td><td>Input number</td></tr>
+<tr><td>digit</td><td>Extracted last digit</td></tr>
+<tr><td>largest</td><td>Stores maximum digit</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: 58392</p>
+<table>
+<tr><th>Iteration</th><th>n</th><th>digit = n % 10</th><th>largest</th></tr>
+<tr><td>1</td><td>58392</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>5839</td><td>9</td><td>9</td></tr>
+<tr><td>3</td><td>583</td><td>3</td><td>9</td></tr>
+<tr><td>4</td><td>58</td><td>8</td><td>9</td></tr>
+<tr><td>5</td><td>5</td><td>5</td><td>9</td></tr>
+</table>
+
+<div class="note">
+<b>Final Answer: 9</b><br>
+The largest digit in 58392 is 9.
+</div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(d), where d is the number of digits.<br>
+<b>Space Complexity:</b> O(1).
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>Input 999 → Output 9.</li>
+<li>Input 1234 → Output 4.</li>
+<li>Input 0 → Output 0.</li>
+<li>Input -583 → Output 8.</li>
+</ul>
+
+<label class="check">
+<input type="checkbox" class="done">
+I have completed this question.
+</label>
+</section>
+
+<!-- Q2 -->
+<section class="question" id="q2">
+
+<h2>Q2. Find the Second Largest Element</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Given an array, find the second-largest distinct element without sorting.
+</p>
+
+<h3>Sample Input</h3>
+<pre>6
+10 25 8 40 30 40</pre>
+
+<h3>Sample Output</h3>
+<div class="output">30</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read array size and elements.</li>
+<li>Initialize largest and second with negative infinity.</li>
+<li>Traverse each element.</li>
+<li>If the element is larger than largest, update both values.</li>
+<li>Otherwise, if it is smaller than largest but greater than second, update second.</li>
+<li>Print the second-largest distinct value.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code2">n = int(input("Enter size: "))
+
+# Read array elements
+arr = list(map(int, input().split()))
+
+# Initialize two largest values
+largest = float('-inf')
+second = float('-inf')
+
+# Check every element
+for x in arr:
+
+    # If current value is largest
+    if x > largest:
+        second = largest
+        largest = x
+
+    # Check second-largest distinct value
+    elif largest > x > second:
+        second = x
+
+# Print result
+if second == float('-inf'):
+    print(-1)
+else:
+    print(int(second))</pre>
+<button class="copy" onclick="copyCode('code2')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>arr</td><td>Stores array elements</td></tr>
+<tr><td>x</td><td>Current element</td></tr>
+<tr><td>largest</td><td>Largest element</td></tr>
+<tr><td>second</td><td>Second-largest distinct element</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Array: [10, 25, 8, 40, 30, 40]</p>
+<table>
+<tr><th>Step</th><th>x</th><th>Largest</th><th>Second</th><th>Action</th></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>-∞</td><td>Update largest</td></tr>
+<tr><td>2</td><td>25</td><td>25</td><td>10</td><td>Update both</td></tr>
+<tr><td>3</td><td>8</td><td>25</td><td>10</td><td>No change</td></tr>
+<tr><td>4</td><td>40</td><td>40</td><td>25</td><td>Update both</td></tr>
+<tr><td>5</td><td>30</td><td>40</td><td>30</td><td>Update second</td></tr>
+<tr><td>6</td><td>40</td><td>40</td><td>30</td><td>Ignore duplicate</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 30</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n).<br>
+<b>Space Complexity:</b> O(1), excluding input storage.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>[10, 10, 5] → 5.</li>
+<li>[5, 5, 5] → -1.</li>
+<li>[-5, -10, -2] → -5.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q3 -->
+<section class="question" id="q3">
+
+<h2>Q3. Character Frequency in a String</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Count how many times each character occurs in a given string.
+</p>
+
+<h3>Sample Input</h3>
+<pre>banana</pre>
+
+<h3>Sample Output</h3>
+<div class="output">b -> 1
+a -> 3
+n -> 2</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read a string.</li>
+<li>Create an empty dictionary.</li>
+<li>Traverse every character.</li>
+<li>If the character exists, increase its count.</li>
+<li>Otherwise, assign count 1.</li>
+<li>Print all character counts.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code3">s = input("Enter string: ")
+
+# Create empty dictionary
+freq = {}
+
+# Visit every character
+for ch in s:
+
+    # Check whether character exists
+    if ch in freq:
+        freq[ch] += 1
+    else:
+        freq[ch] = 1
+
+# Display frequencies
+for ch, count in freq.items():
+    print(ch, "->", count)</pre>
+<button class="copy" onclick="copyCode('code3')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>s</td><td>Input string</td></tr>
+<tr><td>freq</td><td>Dictionary for frequency</td></tr>
+<tr><td>ch</td><td>Current character</td></tr>
+<tr><td>count</td><td>Number of occurrences</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: banana</p>
+<table>
+<tr><th>Step</th><th>Character</th><th>Dictionary after processing</th></tr>
+<tr><td>1</td><td>b</td><td>{'b': 1}</td></tr>
+<tr><td>2</td><td>a</td><td>{'b': 1, 'a': 1}</td></tr>
+<tr><td>3</td><td>n</td><td>{'b': 1, 'a': 1, 'n': 1}</td></tr>
+<tr><td>4</td><td>a</td><td>{'b': 1, 'a': 2, 'n': 1}</td></tr>
+<tr><td>5</td><td>n</td><td>{'b': 1, 'a': 2, 'n': 2}</td></tr>
+<tr><td>6</td><td>a</td><td>{'b': 1, 'a': 3, 'n': 2}</td></tr>
+</table>
+
+<div class="note"><b>Final Answer:</b> b = 1, a = 3, n = 2.</div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n) average.<br>
+<b>Space Complexity:</b> O(k), where k is the number of distinct characters.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>Input aaa → a = 3.</li>
+<li>Input abc → each character = 1.</li>
+<li>Input with spaces → spaces are also counted.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q4 -->
+<section class="question" id="q4">
+
+<h2>Q4. First Non-Repeating Character</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Find the first character that appears only once in a string.
+</p>
+
+<h3>Sample Input</h3>
+<pre>swiss</pre>
+
+<h3>Sample Output</h3>
+<div class="output">w</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the string.</li>
+<li>Count all characters using a dictionary.</li>
+<li>Traverse the string again.</li>
+<li>Check whether frequency equals 1.</li>
+<li>Print the first matching character.</li>
+<li>If no character exists, print -1.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code4">s = input("Enter string: ")
+
+# Create frequency dictionary
+freq = {}
+
+# Count every character
+for ch in s:
+    freq[ch] = freq.get(ch, 0) + 1
+
+# Find first non-repeating character
+found = False
+
+for ch in s:
+
+    # Check whether frequency is one
+    if freq[ch] == 1:
+        print(ch)
+        found = True
+        break
+
+# If no unique character exists
+if not found:
+    print(-1)</pre>
+<button class="copy" onclick="copyCode('code4')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>s</td><td>Input string</td></tr>
+<tr><td>freq</td><td>Stores character counts</td></tr>
+<tr><td>found</td><td>Checks if answer was found</td></tr>
+<tr><td>ch</td><td>Current character</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: swiss</p>
+
+<table>
+<tr><th>Character</th><th>Frequency</th><th>Result</th></tr>
+<tr><td>s</td><td>3</td><td>Repeated</td></tr>
+<tr><td>w</td><td>1</td><td>First unique character</td></tr>
+<tr><td>i</td><td>1</td><td>Not checked after break</td></tr>
+<tr><td>s</td><td>3</td><td>Not checked after break</td></tr>
+<tr><td>s</td><td>3</td><td>Not checked after break</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: w</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n) average.<br>
+<b>Space Complexity:</b> O(k).
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>Input aabbc → c.</li>
+<li>Input aabb → -1.</li>
+<li>Input abc → a.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q5 -->
+<section class="question" id="q5">
+
+<h2>Q5. Minimum Sum of Two Elements</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Find the minimum sum by selecting exactly two elements from an array.
+</p>
+
+<h3>Sample Input</h3>
+<pre>5
+8 3 6 2 9</pre>
+
+<h3>Sample Output</h3>
+<div class="output">5</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array.</li>
+<li>Sort the array in ascending order.</li>
+<li>Select the first two elements.</li>
+<li>Add them and print the result.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code5">n = int(input("Enter size: "))
+
+# Read array elements
+arr = list(map(int, input().split()))
+
+# Check array size
+if n < 2:
+    print("At least two elements required")
+
+else:
+    # Sort array in ascending order
+    arr.sort()
+
+    # Add the two smallest elements
+    minimum_sum = arr[0] + arr[1]
+
+    # Print answer
+    print(minimum_sum)</pre>
+<button class="copy" onclick="copyCode('code5')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>n</td><td>Number of elements</td></tr>
+<tr><td>arr</td><td>Input array</td></tr>
+<tr><td>minimum_sum</td><td>Sum of two smallest elements</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Original array: [8, 3, 6, 2, 9]</p>
+
+<table>
+<tr><th>Step</th><th>Operation</th><th>Array</th></tr>
+<tr><td>1</td><td>Input</td><td>[8, 3, 6, 2, 9]</td></tr>
+<tr><td>2</td><td>Sort</td><td>[2, 3, 6, 8, 9]</td></tr>
+<tr><td>3</td><td>Select first element</td><td>2</td></tr>
+<tr><td>4</td><td>Select second element</td><td>3</td></tr>
+<tr><td>5</td><td>Add</td><td>2 + 3 = 5</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 5</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n log n).<br>
+<b>Space Complexity:</b> Depends on Python's sorting implementation.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>[1, 2] → 3.</li>
+<li>[-5, -2, 4] → -7.</li>
+<li>One element → invalid input for this problem.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q6 -->
+<section class="question" id="q6">
+
+<h2>Q6. Maximum Pair Product</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Find the maximum product of any two distinct elements in an array.
+</p>
+
+<h3>Sample Input</h3>
+<pre>5
+-10 -20 5 8 3</pre>
+
+<h3>Sample Output</h3>
+<div class="output">200</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array.</li>
+<li>Sort the elements.</li>
+<li>Multiply the two largest elements.</li>
+<li>Multiply the two smallest elements.</li>
+<li>Find the maximum of both products.</li>
+<li>Print the result.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code6">n = int(input("Enter size: "))
+
+# Read array elements
+arr = list(map(int, input().split()))
+
+if n < 2:
+    print("At least two elements required")
+
+else:
+    # Sort array
+    arr.sort()
+
+    # Product of two largest elements
+    p1 = arr[-1] * arr[-2]
+
+    # Product of two smallest elements
+    p2 = arr[0] * arr[1]
+
+    # Select maximum product
+    answer = max(p1, p2)
+
+    # Display result
+    print(answer)</pre>
+<button class="copy" onclick="copyCode('code6')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>arr</td><td>Input array</td></tr>
+<tr><td>p1</td><td>Product of largest pair</td></tr>
+<tr><td>p2</td><td>Product of smallest pair</td></tr>
+<tr><td>answer</td><td>Maximum product</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: [-10, -20, 5, 8, 3]</p>
+
+<table>
+<tr><th>Step</th><th>Operation</th><th>Result</th></tr>
+<tr><td>1</td><td>Sort array</td><td>[-20, -10, 3, 5, 8]</td></tr>
+<tr><td>2</td><td>Largest pair</td><td>8 × 5 = 40</td></tr>
+<tr><td>3</td><td>Smallest pair</td><td>-20 × -10 = 200</td></tr>
+<tr><td>4</td><td>Compare</td><td>max(40, 200)</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 200</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n log n).<br>
+<b>Space Complexity:</b> Depends on sorting implementation.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>[2, 3] → 6.</li>
+<li>[-5, -4, 1] → 20.</li>
+<li>[-2, 0, 5] → 0.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q7 -->
+<section class="question" id="q7">
+
+<h2>Q7. Find the Missing Number</h2>
+
+<h3>Problem Statement</h3>
+<p>
+An array contains numbers from 1 to N, but exactly one number is missing.
+Find that number.
+</p>
+
+<h3>Sample Input</h3>
+<pre>5
+1 2 4 5</pre>
+
+<h3>Sample Output</h3>
+<div class="output">3</div>
+
+<h3>Formula</h3>
+<p>
+Expected Sum = N × (N + 1) // 2
+</p>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read N.</li>
+<li>Read N-1 array elements.</li>
+<li>Calculate the expected sum.</li>
+<li>Calculate the actual sum.</li>
+<li>Subtract actual sum from expected sum.</li>
+<li>Print the missing number.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code7">n = int(input("Enter N: "))
+
+# Read N-1 elements
+arr = list(map(int, input().split()))
+
+# Calculate expected sum
+expected = n * (n + 1) // 2
+
+# Calculate actual array sum
+actual = sum(arr)
+
+# Find missing number
+missing = expected - actual
+
+# Print answer
+print(missing)</pre>
+<button class="copy" onclick="copyCode('code7')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>n</td><td>Upper limit</td></tr>
+<tr><td>arr</td><td>Available numbers</td></tr>
+<tr><td>expected</td><td>Sum from 1 to N</td></tr>
+<tr><td>actual</td><td>Sum of array elements</td></tr>
+<tr><td>missing</td><td>Missing number</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: N = 5, Array = [1, 2, 4, 5]</p>
+
+<table>
+<tr><th>Step</th><th>Operation</th><th>Value</th></tr>
+<tr><td>1</td><td>Expected sum</td><td>5 × 6 // 2 = 15</td></tr>
+<tr><td>2</td><td>Actual sum</td><td>1 + 2 + 4 + 5 = 12</td></tr>
+<tr><td>3</td><td>Subtract</td><td>15 - 12 = 3</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 3</b></div>
+
+<div class="warning">
+<b>Important assumption:</b> The array must contain distinct numbers
+from 1 to N, with exactly one number missing.
+</div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n).<br>
+<b>Space Complexity:</b> O(1) auxiliary space.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>N = 2, array [1] → 2.</li>
+<li>N = 5, array [2, 3, 4, 5] → 1.</li>
+<li>N = 5, array [1, 2, 3, 4] → 5.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q8 -->
+<section class="question" id="q8">
+
+<h2>Q8. Move All Zeros to the End</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Move all zeros to the end of the array while preserving
+the relative order of non-zero elements.
+</p>
+
+<h3>Sample Input</h3>
+<pre>6
+0 1 0 3 12 0</pre>
+
+<h3>Sample Output</h3>
+<div class="output">1 3 12 0 0 0</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array.</li>
+<li>Create an empty result list.</li>
+<li>Append every non-zero element.</li>
+<li>Count the zeros.</li>
+<li>Append all zeros to the result.</li>
+<li>Print the final array.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code8">n = int(input("Enter size: "))
+
+# Read array
+arr = list(map(int, input().split()))
+
+# Store non-zero elements
+result = []
+
+# Add all non-zero elements
+for x in arr:
+    if x != 0:
+        result.append(x)
+
+# Find number of zeros
+zeros = n - len(result)
+
+# Add zeros at the end
+result.extend([0] * zeros)
+
+# Display final array
+print(*result)</pre>
+<button class="copy" onclick="copyCode('code8')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>arr</td><td>Original array</td></tr>
+<tr><td>result</td><td>New array</td></tr>
+<tr><td>x</td><td>Current element</td></tr>
+<tr><td>zeros</td><td>Number of zero elements</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: [0, 1, 0, 3, 12, 0]</p>
+
+<table>
+<tr><th>Step</th><th>Element</th><th>Action</th><th>Result</th></tr>
+<tr><td>1</td><td>0</td><td>Skip</td><td>[]</td></tr>
+<tr><td>2</td><td>1</td><td>Append</td><td>[1]</td></tr>
+<tr><td>3</td><td>0</td><td>Skip</td><td>[1]</td></tr>
+<tr><td>4</td><td>3</td><td>Append</td><td>[1, 3]</td></tr>
+<tr><td>5</td><td>12</td><td>Append</td><td>[1, 3, 12]</td></tr>
+<tr><td>6</td><td>0</td><td>Skip</td><td>[1, 3, 12]</td></tr>
+</table>
+
+<p>Non-zero elements = 3. Zero count = 6 - 3 = 3.</p>
+
+<div class="note"><b>Final Answer: [1, 3, 12, 0, 0, 0]</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n).<br>
+<b>Space Complexity:</b> O(n).
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>[0, 0, 0] → [0, 0, 0].</li>
+<li>[1, 2, 3] → [1, 2, 3].</li>
+<li>[0, 5, 0, 2] → [5, 2, 0, 0].</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q9 -->
+<section class="question" id="q9">
+
+<h2>Q9. Find a Pair With Given Target Sum</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Given an array and a target number, find two distinct elements
+whose sum equals the target.
+</p>
+
+<h3>Sample Input</h3>
+<pre>5
+2 7 11 15 3
+9</pre>
+
+<h3>Sample Output</h3>
+<div class="output">2 7</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the array and target.</li>
+<li>Create an empty set.</li>
+<li>Traverse each element.</li>
+<li>Calculate complement = target - current element.</li>
+<li>Check whether complement is present in the set.</li>
+<li>If present, print the pair.</li>
+<li>Otherwise, insert the current element into the set.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code9">n = int(input("Enter size: "))
+
+# Read array elements
+arr = list(map(int, input().split()))
+
+# Read target
+target = int(input("Enter target: "))
+
+# Create empty set
+seen = set()
+
+found = False
+
+# Traverse the array
+for x in arr:
+
+    # Calculate required value
+    complement = target - x
+
+    # Check if required value exists
+    if complement in seen:
+
+        # Print the matching pair
+        print(complement, x)
+
+        found = True
+        break
+
+    # Store current value
+    seen.add(x)
+
+# If no pair exists
+if not found:
+    print("No Pair Found")</pre>
+<button class="copy" onclick="copyCode('code9')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>arr</td><td>Input array</td></tr>
+<tr><td>target</td><td>Required sum</td></tr>
+<tr><td>seen</td><td>Stores visited elements</td></tr>
+<tr><td>x</td><td>Current element</td></tr>
+<tr><td>complement</td><td>Required matching value</td></tr>
+<tr><td>found</td><td>Indicates whether pair exists</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Array: [2, 7, 11, 15, 3], Target = 9</p>
+
+<table>
+<tr><th>Step</th><th>x</th><th>Complement</th><th>Seen before check</th><th>Action</th></tr>
+<tr><td>1</td><td>2</td><td>7</td><td>{}</td><td>Add 2</td></tr>
+<tr><td>2</td><td>7</td><td>2</td><td>{2}</td><td>Pair found</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 2 + 7 = 9</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n) average.<br>
+<b>Space Complexity:</b> O(n).
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>[2, 4, 6], target 10 → 4 6.</li>
+<li>[1, 2, 3], target 10 → No Pair Found.</li>
+<li>[3, 3], target 6 → 3 3.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- Q10 -->
+<section class="question" id="q10">
+
+<h2>Q10. Longest Substring Without Repeating Characters</h2>
+
+<h3>Problem Statement</h3>
+<p>
+Given a string, find the length of the longest substring
+that does not contain repeated characters.
+</p>
+
+<h3>Sample Input</h3>
+<pre>abcabcbb</pre>
+
+<h3>Sample Output</h3>
+<div class="output">3</div>
+
+<h3>Explanation</h3>
+<p>
+The longest substring without repeating characters is abc.
+Its length is 3.
+</p>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Read the string.</li>
+<li>Create an empty dictionary.</li>
+<li>Initialize left = 0 and maximum = 0.</li>
+<li>Traverse the string using right pointer.</li>
+<li>If a character repeats inside the current window, move left.</li>
+<li>Update the character's latest position.</li>
+<li>Calculate current substring length.</li>
+<li>Update the maximum length.</li>
+</ol>
+
+<h3>Python Code with Comments</h3>
+<pre id="code10">s = input("Enter string: ")
+
+# Store latest position of each character
+seen = {}
+
+# Starting position of substring
+left = 0
+
+# Maximum substring length
+maximum = 0
+
+# Traverse string using right pointer
+for right in range(len(s)):
+
+    # Get current character
+    ch = s[right]
+
+    # Check repeated character in current window
+    if ch in seen and seen[ch] >= left:
+
+        # Move left pointer
+        left = seen[ch] + 1
+
+    # Update character position
+    seen[ch] = right
+
+    # Calculate current window length
+    length = right - left + 1
+
+    # Update maximum length
+    maximum = max(maximum, length)
+
+# Display answer
+print(maximum)</pre>
+<button class="copy" onclick="copyCode('code10')">Copy Code</button>
+
+<h3>Variable Explanation</h3>
+<table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td>s</td><td>Input string</td></tr>
+<tr><td>seen</td><td>Stores character positions</td></tr>
+<tr><td>left</td><td>Starting position of window</td></tr>
+<tr><td>right</td><td>Ending position of window</td></tr>
+<tr><td>length</td><td>Current substring length</td></tr>
+<tr><td>maximum</td><td>Longest substring length</td></tr>
+</table>
+
+<h3>Detailed Dry Run</h3>
+<p>Input: abcabcbb</p>
+
+<table>
+<tr><th>Step</th><th>Character</th><th>left</th><th>right</th><th>Current substring</th><th>Maximum</th></tr>
+<tr><td>1</td><td>a</td><td>0</td><td>0</td><td>a</td><td>1</td></tr>
+<tr><td>2</td><td>b</td><td>0</td><td>1</td><td>ab</td><td>2</td></tr>
+<tr><td>3</td><td>c</td><td>0</td><td>2</td><td>abc</td><td>3</td></tr>
+<tr><td>4</td><td>a</td><td>1</td><td>3</td><td>bca</td><td>3</td></tr>
+<tr><td>5</td><td>b</td><td>2</td><td>4</td><td>cab</td><td>3</td></tr>
+<tr><td>6</td><td>c</td><td>3</td><td>5</td><td>abc</td><td>3</td></tr>
+<tr><td>7</td><td>b</td><td>5</td><td>6</td><td>cb</td><td>3</td></tr>
+<tr><td>8</td><td>b</td><td>7</td><td>7</td><td>b</td><td>3</td></tr>
+</table>
+
+<div class="note"><b>Final Answer: 3</b></div>
+
+<div class="complexity">
+<b>Time Complexity:</b> O(n) average.<br>
+<b>Space Complexity:</b> O(k), where k is the number of distinct characters.
+</div>
+
+<h3>Edge Cases</h3>
+<ul>
+<li>Input abc → 3.</li>
+<li>Input aaaaa → 1.</li>
+<li>Input abca → 3.</li>
+<li>Empty string → 0.</li>
+</ul>
+
+<label class="check"><input type="checkbox" class="done"> I have completed this question.</label>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="assessment" id="assessment">
+
+<h2>Day 2 -  Coding Assessment</h2>
+
+<p><b>Duration:</b> 45 Minutes</p>
+<p><b>Total Marks:</b> 30</p>
+<p><b>Instructions:</b> Write the programs independently. Do not refer to the solutions during the test.</p>
+
+<table>
+<tr>
+<th>Q.No</th>
+<th>Problem</th>
+<th>Marks</th>
+</tr>
+<tr><td>1</td><td>Largest Digit</td><td>2</td></tr>
+<tr><td>2</td><td>Second Largest Element</td><td>3</td></tr>
+<tr><td>3</td><td>Character Frequency</td><td>4</td></tr>
+<tr><td>4</td><td>First Non-Repeating Character</td><td>3</td></tr>
+<tr><td>5</td><td>Minimum Sum</td><td>2</td></tr>
+<tr><td>6</td><td>Maximum Pair Product</td><td>3</td></tr>
+<tr><td>7</td><td>Missing Number</td><td>3</td></tr>
+<tr><td>8</td><td>Move Zeros</td><td>3</td></tr>
+<tr><td>9</td><td>Target Sum Pair</td><td>3</td></tr>
+<tr><td>10</td><td>Longest Substring</td><td>4</td></tr>
+<tr>
+<th colspan="2">Total</th>
+<th>30</th>
+</tr>
+</table>
+
+</section>
+
+<!-- IMPORTANT CONCEPTS -->
+<section class="assessment">
+
+<h2>Important Python Concepts</h2>
+
+<table>
+<tr><th>Concept</th><th>Example</th><th>Purpose</th></tr>
+<tr><td>Modulo</td><td>n % 10</td><td>Extract last digit</td></tr>
+<tr><td>Floor Division</td><td>n // 10</td><td>Remove last digit</td></tr>
+<tr><td>List</td><td>arr = [1, 2, 3]</td><td>Store multiple values</td></tr>
+<tr><td>Dictionary</td><td>freq = {}</td><td>Store key-value pairs</td></tr>
+<tr><td>Set</td><td>seen = set()</td><td>Store unique values</td></tr>
+<tr><td>Append</td><td>arr.append(5)</td><td>Add an element</td></tr>
+<tr><td>Sort</td><td>arr.sort()</td><td>Sort elements</td></tr>
+<tr><td>Sum</td><td>sum(arr)</td><td>Add array elements</td></tr>
+<tr><td>Max</td><td>max(a, b)</td><td>Find maximum</td></tr>
+<tr><td>Dictionary get</td><td>freq.get(ch, 0)</td><td>Get value with default</td></tr>
+</table>
+
+</section>
+
+<!-- FACULTY NOTES -->
+<section class="assessment">
+
+<h2>Faculty Teaching Plan</h2>
+
+<table>
+<tr><th>Duration</th><th>Activity</th></tr>
+<tr><td>15 Minutes</td><td>Revision of Day 1</td></tr>
+<tr><td>20 Minutes</td><td>Number logic and arrays</td></tr>
+<tr><td>25 Minutes</td><td>Strings and dictionaries</td></tr>
+<tr><td>20 Minutes</td><td>Live coding and dry runs</td></tr>
+<tr><td>45 Minutes</td><td>Student assessment (separate session)</td></tr>
+</table>
+
+<div class="note">
+<b>Faculty Instruction:</b>
+Ask students to explain every variable and execute the dry run
+before writing the final program. Encourage them to understand
+the logic instead of memorizing code.
+</div>
+
+</section>
+
+<div class="actions">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+Back to Top
+</button>
+
+<button onclick="window.print()">
+Print / Save as PDF
+</button>
+
+<button onclick="window.location.href='#assessment'">
+Go to Assessment
+</button>
+</div>
+
+</div>
+
+<footer>
+    <b> Cluster 2 - Python Training</b>
+    <p>Day 2 | Faculty Learning Material</p>
+    <p>Practice • Understand • Dry Run • Solve</p>
+</footer>
+
+<script>
+// Copy code from the selected code block
+function copyCode(id) {
+
+    const code = document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(code)
+        .then(() => alert("Python code copied successfully!"))
+        .catch(() => alert("Copy failed. Please select and copy manually."));
+}
+
+// Update question completion progress
+const checkboxes = document.querySelectorAll(".done");
+
+function updateProgress() {
+
+    // Count completed questions
+    let completed = 0;
+
+    checkboxes.forEach(function(box) {
+        if (box.checked) {
+            completed++;
+        }
+    });
+
+    // Update text and progress bar
+    document.getElementById("progressText").innerText =
+        "Completed: " + completed + " / 10 questions";
+
+    document.getElementById("progressFill").style.width =
+        (completed / 10 * 100) + "%";
+}
+
+// Listen for checkbox changes
+checkboxes.forEach(function(box) {
+    box.addEventListener("change", updateProgress);
+});
+</script>
+
+</body>
+</html>
