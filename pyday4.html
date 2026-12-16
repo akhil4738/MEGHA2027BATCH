@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Day 4 | MIETW</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17213b;font:16px/1.65 system-ui,sans-serif}header{background:linear-gradient(120deg,#142344,#3157d5);color:white;padding:48px max(5%,calc((100% - 1000px)/2))}h1{line-height:1.2;font-size:clamp(28px,5vw,44px)}main{max-width:1000px;margin:auto;padding:20px}article,section{background:white;border:1px solid #dce3ef;border-radius:16px;padding:24px;margin:20px 0}h2,h3{line-height:1.3}nav{display:flex;flex-wrap:wrap;gap:8px}a,button{color:#3157d5}nav a,button{background:#edf2ff;border:0;border-radius:8px;padding:9px 14px;text-decoration:none;cursor:pointer;font:inherit}pre{background:#142344;color:#e6efff;padding:18px;border-radius:10px;overflow:auto;font-size:14px}small{color:#52617c}label{display:block;margin-top:16px}progress{width:100%;accent-color:#3157d5}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}footer{text-align:center;padding:30px}@media print{button,nav,label,progress{display:none}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#eee}}</style><header><small style="color:#dce5ff">MIETW • CLUSTER 2 • PYTHON</small><h1>Day 4 — Functions, Recursion & Problem Solving</h1><p>Learn the concept, trace the logic, write the code and practice independently.</p></header><main><section><h2>Learning roadmap</h2><nav><a href="#q1">1. Functions and parameters</a><a href="#q2">2. Default, keyword and variable-length arguments</a><a href="#q3">3. Scope and lambda</a><a href="#q4">4. Factorial using recursion</a><a href="#q5">5. Recursive sum of digits</a><a href="#q6">6. Fibonacci with iteration</a><a href="#q7">7. Binary search</a><a href="#q8">8. Two pointers: palindrome</a><a href="#q9">9. Prefix sum</a><a href="#q10">10. Stack: balanced brackets</a></nav><p id="count" aria-live="polite"></p><progress id="progress" max="10" value="0"></progress></section><article id="q1"><small>CONCEPT 01</small><h2>Functions and parameters</h2><p>Functions group reusable logic. Parameters receive values; return sends a result to the caller.</p><h3>Algorithm / approach</h3><p>a=4, b=6; return 4+6.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def add(a, b):
+    return a + b
+
+print(add(4, 6))</code></pre><h3>Output</h3><pre>10</pre><h3>Dry run</h3><p>a=4, b=6; return 4+6.</p><p><b>Time:</b> O(1) · <b>Space:</b> O(1)</p><label><input type="checkbox" data-id="1"> I have completed this concept</label></article><article id="q2"><small>CONCEPT 02</small><h2>Default, keyword and variable-length arguments</h2><p>Default arguments supply fallback values. Keyword arguments bind by name. *args collects positional arguments; **kwargs collects named arguments.</p><h3>Algorithm / approach</h3><p>args=(2,3,5); sum=10; default message is Hello.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def total(*args):
+    return sum(args)
+
+def greet(name, message=&quot;Hello&quot;):
+    return message + &quot; &quot; + name
+
+print(total(2, 3, 5))
+print(greet(name=&quot;Student&quot;))</code></pre><h3>Output</h3><pre>10
+Hello Student</pre><h3>Dry run</h3><p>args=(2,3,5); sum=10; default message is Hello.</p><p><b>Time:</b> O(n) · <b>Space:</b> O(n) for args</p><label><input type="checkbox" data-id="2"> I have completed this concept</label></article><article id="q3"><small>CONCEPT 03</small><h2>Scope and lambda</h2><p>Local variables belong to a function. A lambda is a single-expression anonymous function.</p><h3>Algorithm / approach</h3><p>square returns 25; negative keys -3,-1,-2 sort into descending values.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def square(n):
+    result = n * n
+    return result
+
+nums = [3, 1, 2]
+print(square(5))
+print(sorted(nums, key=lambda x: -x))</code></pre><h3>Output</h3><pre>25
+[3, 2, 1]</pre><h3>Dry run</h3><p>square returns 25; negative keys -3,-1,-2 sort into descending values.</p><p><b>Time:</b> O(n log n) for sorting · <b>Space:</b> O(n)</p><label><input type="checkbox" data-id="3"> I have completed this concept</label></article><article id="q4"><small>CONCEPT 04</small><h2>Factorial using recursion</h2><p>Recursion solves a smaller instance of the same problem. A base case stops recursive calls.</p><h3>Algorithm / approach</h3><p>5! → 5×4! → 5×4×3! → 5×4×3×2×1 = 120.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def factorial(n):
+    if n &lt; 0:
+        raise ValueError(&quot;Non-negative integer required&quot;)
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))</code></pre><h3>Output</h3><pre>120</pre><h3>Dry run</h3><p>5! → 5×4! → 5×4×3! → 5×4×3×2×1 = 120.</p><p><b>Time:</b> O(n) · <b>Space:</b> O(n) stack</p><label><input type="checkbox" data-id="4"> I have completed this concept</label></article><article id="q5"><small>CONCEPT 05</small><h2>Recursive sum of digits</h2><p>Use modulo to extract the last digit and floor division to reduce the number.</p><h3>Algorithm / approach</h3><p>3 + digit_sum(58) → 3+8+digit_sum(5) → 3+8+5=16.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def digit_sum(n):
+    n = abs(n)
+    if n == 0:
+        return 0
+    return n % 10 + digit_sum(n // 10)
+
+print(digit_sum(583))</code></pre><h3>Output</h3><pre>16</pre><h3>Dry run</h3><p>3 + digit_sum(58) → 3+8+digit_sum(5) → 3+8+5=16.</p><p><b>Time:</b> O(d) · <b>Space:</b> O(d) stack</p><label><input type="checkbox" data-id="5"> I have completed this concept</label></article><article id="q6"><small>CONCEPT 06</small><h2>Fibonacci with iteration</h2><p>Keep two consecutive Fibonacci values instead of repeating recursive work.</p><h3>Algorithm / approach</h3><p>(0,1) → (1,1) → (1,2) → (2,3) → (3,5) → (5,8) → (8,13).</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fib(6))</code></pre><h3>Output</h3><pre>8</pre><h3>Dry run</h3><p>(0,1) → (1,1) → (1,2) → (2,3) → (3,5) → (5,8) → (8,13).</p><p><b>Time:</b> O(n) · <b>Space:</b> O(1)</p><label><input type="checkbox" data-id="6"> I have completed this concept</label></article><article id="q7"><small>CONCEPT 07</small><h2>Binary search</h2><p>On a sorted list, compare the middle element and discard half of the remaining search range.</p><h3>Algorithm / approach</h3><p>low=0, high=4, mid=2 (6); low=3; mid=3 (8), found.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def search(arr, target):
+    low, high = 0, len(arr)-1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        if arr[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(search([2, 4, 6, 8, 10], 8))</code></pre><h3>Output</h3><pre>3</pre><h3>Dry run</h3><p>low=0, high=4, mid=2 (6); low=3; mid=3 (8), found.</p><p><b>Time:</b> O(log n) · <b>Space:</b> O(1)</p><label><input type="checkbox" data-id="7"> I have completed this concept</label></article><article id="q8"><small>CONCEPT 08</small><h2>Two pointers: palindrome</h2><p>Compare characters from both ends and move inward. This example is case-sensitive.</p><h3>Algorithm / approach</h3><p>m=m, a=a; pointers meet at d.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def palindrome(s):
+    left, right = 0, len(s)-1
+    while left &lt; right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+print(palindrome(&quot;madam&quot;))</code></pre><h3>Output</h3><pre>True</pre><h3>Dry run</h3><p>m=m, a=a; pointers meet at d.</p><p><b>Time:</b> O(n) · <b>Space:</b> O(1)</p><label><input type="checkbox" data-id="8"> I have completed this concept</label></article><article id="q9"><small>CONCEPT 09</small><h2>Prefix sum</h2><p>Precompute cumulative totals to answer inclusive range-sum queries efficiently.</p><h3>Algorithm / approach</h3><p>p=[0,2,6,12,20]; p[4]-p[1]=20-2=18.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def prefix(arr):
+    p = [0]
+    for x in arr:
+        p.append(p[-1] + x)
+    return p
+
+p = prefix([2, 4, 6, 8])
+l, r = 1, 3
+print(p[r+1] - p[l])</code></pre><h3>Output</h3><pre>18</pre><h3>Dry run</h3><p>p=[0,2,6,12,20]; p[4]-p[1]=20-2=18.</p><p><b>Time:</b> O(n) build; O(1) query · <b>Space:</b> O(n)</p><label><input type="checkbox" data-id="9"> I have completed this concept</label></article><article id="q10"><small>CONCEPT 10</small><h2>Stack: balanced brackets</h2><p>A stack follows last-in, first-out. Match every closing bracket with the most recent opening bracket.</p><h3>Algorithm / approach</h3><p>Push {, [, (; pop for ), ], }; stack is empty.</p><h3>Python example</h3><button onclick="copyCode(this)">Copy code</button><pre><code>def balanced(s):
+    stack = []
+    pairs = {&#x27;)&#x27;: &#x27;(&#x27;, &#x27;]&#x27;: &#x27;[&#x27;, &#x27;}&#x27;: &#x27;{&#x27;}
+    for ch in s:
+        if ch in &quot;([{&quot;:
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+
+print(balanced(&quot;{[()]}&quot;))</code></pre><h3>Output</h3><pre>True</pre><h3>Dry run</h3><p>Push {, [, (; pop for ), ], }; stack is empty.</p><p><b>Time:</b> O(n) · <b>Space:</b> O(n)</p><label><input type="checkbox" data-id="10"> I have completed this concept</label></article><section><h2>Practice assessment</h2><p>45 minutes • 30 marks • Solve independently using functions.</p><table><tr><th>Problem</th><th>Marks</th></tr><tr><td>Find the GCD of two positive integers using recursion.</td><td>5</td></tr><tr><td>Find the sum of digits recursively.</td><td>5</td></tr><tr><td>Find the first occurrence of a target in a sorted array using binary search.</td><td>5</td></tr><tr><td>Check whether a string is a palindrome using two pointers.</td><td>5</td></tr><tr><td>Answer multiple inclusive range sum queries using prefix sums.</td><td>5</td></tr><tr><td>Validate a string containing only brackets using a stack.</td><td>5</td></tr></table><h3>Edge cases to test</h3><p>Zero, negative numbers where permitted, empty strings and arrays, duplicate elements, missing targets, and unmatched brackets. For recursion, avoid inputs that exceed Python’s recursion limit.</p></section><button onclick="window.print()">Print / Save as PDF</button> <a href="#">Back to top</a></main><footer>MIETW • Python Day 4 • Practice · Understand · Solve</footer><script>const boxes=[...document.querySelectorAll('input[type=checkbox]')];function update(){let n=boxes.filter(x=>x.checked).length;document.getElementById('count').textContent=`Completed: ${n} / ${boxes.length}`;document.getElementById('progress').value=n;try{localStorage.setItem('mietw-pyday4',JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}}try{let saved=JSON.parse(localStorage.getItem('mietw-pyday4')||'[]');boxes.forEach((x,i)=>x.checked=!!saved[i])}catch(e){}boxes.forEach(x=>x.addEventListener('change',update));update();async function copyCode(b){try{await navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='Copied'}catch(e){let r=document.createRange();r.selectNodeContents(b.nextElementSibling);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}} </script></html>
