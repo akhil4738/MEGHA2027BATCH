@@ -665,11 +665,23 @@
         padding: 11px;
       }
     }
+  
+    .overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+    .metric{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 5px 20px #14234408;display:flex;flex-direction:column;gap:5px}
+    .metric strong{font:800 30px Manrope,sans-serif;color:var(--primary);letter-spacing:-.04em}
+    .metric span{font-size:12px;color:#596781;font-weight:600}
+    .subject-tabs{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-bottom:14px;border-bottom:1px solid var(--border)}
+    .subject-tabs .filter-button{border-radius:10px;padding:11px 15px}
+    .subject-tabs .filter-button[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}
+    .card{border-top:3px solid #a8b8ec}.card:has(.available){border-top-color:#22a06b}
+    .card h3{color:var(--dark)}.card p{color:#596781}.btn{margin-top:auto}
+    .section-heading h2{font-size:22px;color:var(--dark)}
+    @media(max-width:600px){.overview{grid-template-columns:repeat(2,1fr);gap:10px}.metric{padding:15px}.metric strong{font-size:25px}.subject-tabs .filter-button{padding:9px 11px}}
   </style>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"></div><noscript>Please enable JavaScript to access learning materials.</noscript>
 
   <script type="text/babel">
     const { useState } = React;
@@ -739,6 +751,70 @@
           }
         ]
       },
+      // PYTHON: enter each link and change status to Available.
+      {
+  "title": "Python Programming",
+  "icon": "🐍",
+  "subtitle": "Core Python and coding practice",
+  "cards": [
+    {
+      "day": "PYTHON – DAY 01",
+      "title": "Python Fundamentals",
+      "description": "Variables, data types, input/output, operators and type conversion.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 02",
+      "title": "Control Flow & Number Programs",
+      "description": "If-elif-else, loops, prime numbers, factorial, Fibonacci and patterns.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 03",
+      "title": "Strings & Lists",
+      "description": "Slicing, string methods, list operations, searching and sorting.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 04",
+      "title": "Tuples, Sets & Dictionaries",
+      "description": "Collections, frequency counting, duplicates and comprehensions.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 05",
+      "title": "Functions & Recursion",
+      "description": "Parameters, return values, lambda, *args, **kwargs and recursion.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 06",
+      "title": "Object-Oriented Programming",
+      "description": "Classes, objects, constructors, inheritance, polymorphism and encapsulation.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 07",
+      "title": "Exceptions, Files & Modules",
+      "description": "Try-except, file handling, imports, built-in modules and packages.",
+      "status": "Coming Soon",
+      "link": ""
+    },
+    {
+      "day": "PYTHON – DAY 08",
+      "title": "Python Revision & Coding Practice",
+      "description": "Arrays, strings, dictionaries, problem solving and placement-style exercises.",
+      "status": "Coming Soon",
+      "link": ""
+    }
+  ]
+},
       {
         title: "SQL & Database",
         icon: "🗄️",
@@ -808,7 +884,7 @@
     ];
 
     function CourseCard({ card }) {
-      const available = card.status === "Available";
+      const available = card.status === "Available" && Boolean(card.link);
 
       return (
         <article className="card">
@@ -840,6 +916,7 @@
     function CourseSection({ course, search, filter }) {
       const filteredCards = course.cards.filter(card => {
         const content = [
+          course.title,
           card.day,
           card.title,
           card.description,
@@ -860,7 +937,7 @@
             <div className="section-icon">{course.icon}</div>
             <div>
               <h2>{course.title}</h2>
-              <small>{course.subtitle}</small>
+              <small>{course.subtitle} · {filteredCards.length} of {course.cards.length} lessons</small>
             </div>
           </div>
 
@@ -876,17 +953,21 @@
     function App() {
       const [search, setSearch] = useState("");
       const [filter, setFilter] = useState("All");
+      const [subject, setSubject] = useState("All");
+      const visibleCourses = courses.filter(c => subject === "All" || c.title === subject);
+      const availableCount = courses.flatMap(c => c.cards).filter(c => c.status === "Available" && c.link).length;
 
       const totalCards = courses.reduce(
         (total, course) => total + course.cards.length,
         0
       );
 
-      const matchingCards = courses.reduce(
+      const matchingCards = visibleCourses.reduce(
         (total, course) =>
           total + course.cards.filter(card => {
             const content = [
-              card.day,
+              course.title,
+          card.day,
               card.title,
               card.description,
               card.status
@@ -918,7 +999,7 @@
                 <p>Final Year Students | Learning & Resource Hub</p>
 
                 <div className="hero-tags">
-                  <span>📘 Notes</span>
+                  <span>☕ Java</span><span>🐍 Python</span><span>🗄️ SQL</span><span>📘 Notes</span>
                   <span>💻 Programs</span>
                   <span>📝 Assignments</span>
                   <span>🎯 Study Materials</span>
@@ -946,6 +1027,9 @@
             </section>
 
             <div className="toolbar" id="courses">
+              <div className="subject-tabs" role="group" aria-label="Choose subject">
+                {["All", ...courses.map(c=>c.title)].map(name => <button type="button" key={name} className="filter-button" aria-pressed={subject===name} onClick={()=>setSubject(name)}>{name === "All" ? "All subjects" : name}</button>)}
+              </div>
               <div className="toolbar-top">
                 <div className="search-wrap">
                   <span className="search-icon" aria-hidden="true">⌕</span>
@@ -990,7 +1074,7 @@
               </div>
             </div>
 
-            {courses.map(course => (
+            {visibleCourses.map(course => (
               <CourseSection
                 key={course.title}
                 course={course}
