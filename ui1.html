@@ -1,17 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Web UI Day 1 | MIETW</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UI & AI Day 01 | MIETW</title>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
           rel="stylesheet">
 
     <style>
+
         :root {
             --primary: #3157d5;
             --dark: #142344;
@@ -27,6 +30,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 20px;
         }
 
         body {
@@ -36,13 +40,19 @@
             color: var(--text);
         }
 
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: "Manrope", sans-serif;
         }
 
-        h2, h3 {
+        h2, h3, h4 {
             color: var(--dark);
         }
+
+        a {
+            color: var(--primary);
+        }
+
+        /* HEADER */
 
         .hero {
             color: white;
@@ -112,6 +122,7 @@
 
         .hero p {
             color: #d4defb;
+            max-width: 800px;
         }
 
         .tags {
@@ -140,13 +151,16 @@
             margin: 4px;
         }
 
+        /* MAIN CONTENT */
+
         main {
             width: min(1120px, calc(100% - 32px));
             margin: -35px auto 0;
             position: relative;
         }
 
-        section, article {
+        section,
+        article {
             background: white;
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -183,6 +197,11 @@
             box-shadow: 0 12px 30px #192a5412;
         }
 
+        .active-card {
+            border: 2px solid var(--primary);
+            background: #f8faff;
+        }
+
         .badge {
             display: inline-block;
             background: #eef2ff;
@@ -191,6 +210,10 @@
             font-weight: 700;
             padding: 5px 10px;
             border-radius: 6px;
+        }
+
+        .muted {
+            color: var(--muted);
         }
 
         .requirements {
@@ -205,10 +228,21 @@
             margin-top: 0;
         }
 
+        .note {
+            background: #fff7ed;
+            border-left: 4px solid #ea580c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* CODE BLOCKS */
+
         .code-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             background: #25324b;
             color: white;
             padding: 10px 14px;
@@ -247,6 +281,21 @@
             font-size: 12px;
         }
 
+        details {
+            margin: 16px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            padding: 12px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* LIVE PREVIEW */
+
         .preview {
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -263,11 +312,13 @@
 
         iframe {
             width: 100%;
-            height: 310px;
+            height: 320px;
             border: none;
             background: white;
             display: block;
         }
+
+        /* TABLES */
 
         .table-wrap {
             overflow-x: auto;
@@ -277,9 +328,11 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 14px;
+            margin: 15px 0;
         }
 
-        th, td {
+        th,
+        td {
             border: 1px solid var(--border);
             padding: 12px;
             text-align: left;
@@ -294,6 +347,8 @@
             background: #f8fafc;
         }
 
+        /* PROGRESS */
+
         .completion {
             display: block;
             background: #f8fafc;
@@ -304,20 +359,13 @@
 
         input[type="checkbox"] {
             accent-color: var(--primary);
+            cursor: pointer;
         }
 
         progress {
             width: 100%;
             height: 12px;
             accent-color: var(--primary);
-        }
-
-        .note {
-            background: #fff7ed;
-            border-left: 4px solid #ea580c;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
         }
 
         footer {
@@ -327,17 +375,37 @@
             color: var(--muted);
         }
 
+        :focus-visible {
+            outline: 3px solid #7c9bff;
+            outline-offset: 3px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
         @media (max-width: 600px) {
-            section, article {
+
+            section,
+            article {
                 padding: 18px;
             }
 
             .hero {
                 padding: 30px 18px 65px;
             }
+
+            pre {
+                padding: 14px;
+                font-size: 12px;
+            }
+
+            .code-header {
+                flex-wrap: wrap;
+            }
+
         }
 
         @media print {
+
             .hero {
                 background: white;
                 color: black;
@@ -354,7 +422,7 @@
             .hero-btn,
             .completion,
             progress,
-            iframe {
+            .preview {
                 display: none;
             }
 
@@ -369,11 +437,24 @@
                 color: black;
             }
 
-            section, article {
+            section,
+            article {
                 box-shadow: none;
             }
+
         }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+
+        }
+
     </style>
+
 </head>
 
 <body>
@@ -389,11 +470,13 @@
                 <div class="brand-logo">M</div>
 
                 <div>
+
                     <strong>MIETW</strong>
 
                     <div class="brand-caption">
                         Final Year Learning Hub
                     </div>
+
                 </div>
 
             </div>
@@ -403,26 +486,40 @@
             </a>
 
             <div class="eyebrow">
-                WEB UI DEVELOPMENT · DAY 01
+                UI & AI · DAY 01 · FUNDAMENTALS
             </div>
 
-            <h1>HTML, CSS & JavaScript</h1>
+            <h1>HTML, CSS & JavaScript Fundamentals</h1>
 
             <p>
-                Placement-oriented Web UI coding questions,
-                DOM manipulation, event handling,
-                form validation and practical problem solving.
+                Learn essential web development concepts,
+                HTML elements, CSS styling, JavaScript functions,
+                DOM manipulation and event handling through
+                placement-oriented coding exercises.
             </p>
 
             <div class="tags">
+
                 <span>HTML5</span>
+
                 <span>CSS3</span>
+
                 <span>JavaScript</span>
-                <span>Web UI Assessment</span>
+
+                <span>DOM Manipulation</span>
+
+                <span>Event Handling</span>
+
+                <span>Beginner Level</span>
+
             </div>
 
+            <a class="hero-btn" href="#learning-plan">
+                Learning Plan
+            </a>
+
             <a class="hero-btn" href="#roadmap">
-                Explore Questions ↓
+                Coding Questions ↓
             </a>
 
             <a class="hero-btn" href="#homework">
@@ -435,18 +532,81 @@
 
     <main>
 
-        <!-- LEARNING ROADMAP -->
+        <!-- THREE DAY LEARNING PLAN -->
 
-        <section id="roadmap">
+        <section id="learning-plan">
 
-            <h2>Learning Roadmap</h2>
+            <h2>Three-Day Web UI Learning Plan</h2>
 
-            <div class="grid" id="roadmap-grid"></div>
+            <p>
+                A progressive learning approach from fundamental
+                concepts to practical placement assessments.
+            </p>
 
-            <p id="progress-text" aria-live="polite"></p>
+            <div class="grid">
 
-            <progress id="progress" max="6" value="0">
-            </progress>
+                <div class="card active-card">
+
+                    <span class="badge">
+                        DAY 01 · CURRENT LESSON
+                    </span>
+
+                    <h3>Web UI Fundamentals</h3>
+
+                    <p>
+                        HTML elements, attributes, forms,
+                        CSS selectors, box model, JavaScript
+                        variables, functions, DOM and basic events.
+                    </p>
+
+                    <a href="#roadmap">
+                        Start Learning →
+                    </a>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="badge">
+                        DAY 02
+                    </span>
+
+                    <h3>Interactive Web Components</h3>
+
+                    <p>
+                        Form validation, character counters,
+                        radio buttons, checkboxes, password
+                        visibility and dynamic styling.
+                    </p>
+
+                    <span class="muted">
+                        Upcoming Lesson · ui2.html
+                    </span>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="badge">
+                        DAY 03
+                    </span>
+
+                    <h3>Advanced UI & Mock Assessment</h3>
+
+                    <p>
+                        Dynamic lists, image switching,
+                        calculators, search filters,
+                        interactive components and
+                        assessment-style code completion.
+                    </p>
+
+                    <span class="muted">
+                        Upcoming Lesson · ui3.html
+                    </span>
+
+                </div>
+
+            </div>
 
         </section>
 
@@ -454,14 +614,17 @@
 
         <section>
 
-            <span class="badge">ASSESSMENT PATTERN</span>
+            <span class="badge">
+                PLACEMENT PREPARATION
+            </span>
 
-            <h2>Understanding Web UI Questions</h2>
+            <h2>Understanding Web UI Coding Assessments</h2>
 
             <p>
-                In a Web UI coding assessment, you may receive
-                partially completed HTML, CSS and JavaScript files.
-                Complete only the required modifications.
+                Web UI coding assessments may provide partially
+                completed HTML, CSS and JavaScript code.
+                Students must understand the existing code
+                and implement the specified requirements.
             </p>
 
             <div class="table-wrap">
@@ -469,36 +632,40 @@
                 <table>
 
                     <thead>
+
                         <tr>
-                            <th>File</th>
-                            <th>Expected Tasks</th>
+                            <th>Technology</th>
+                            <th>Typical Requirements</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
+
                         <tr>
-                            <td>index.html</td>
+                            <td>HTML</td>
                             <td>
-                                Add elements, attributes,
-                                IDs and form controls.
+                                Add missing elements, IDs,
+                                classes and attributes.
                             </td>
                         </tr>
 
                         <tr>
-                            <td>index.css</td>
+                            <td>CSS</td>
                             <td>
-                                Apply colors, borders,
+                                Apply colors, borders, dimensions,
                                 spacing and alignment.
                             </td>
                         </tr>
 
                         <tr>
-                            <td>index.js</td>
+                            <td>JavaScript</td>
                             <td>
-                                Complete functions,
-                                events and DOM operations.
+                                Complete functions, handle events,
+                                read input and update elements.
                             </td>
                         </tr>
+
                     </tbody>
 
                 </table>
@@ -506,81 +673,1043 @@
             </div>
 
             <div class="note">
-                <strong>Important:</strong>
-                Do not rename existing IDs, classes or functions
-                unless instructed. Follow the required output text
-                and CSS property values exactly.
+
+                <strong>Assessment Guidelines</strong>
+
+                <ol>
+
+                    <li>
+                        Read all requirements carefully.
+                    </li>
+
+                    <li>
+                        Do not rename existing IDs or classes
+                        unless instructed.
+                    </li>
+
+                    <li>
+                        Use the exact CSS property values
+                        mentioned in the question.
+                    </li>
+
+                    <li>
+                        Complete the required JavaScript logic.
+                    </li>
+
+                    <li>
+                        Match the expected output exactly.
+                    </li>
+
+                    <li>
+                        Test the functionality before submission.
+                    </li>
+
+                </ol>
+
             </div>
 
-            <p>
-                These exercises are reconstructed placement-style
-                practice tasks based on publicly reported assessment
-                patterns, not verified original examination questions.
+            <p class="muted">
+                The exercises are reconstructed from publicly
+                reported placement assessment patterns.
+                They are not authenticated original examination
+                questions.
             </p>
 
         </section>
 
-        <!-- QUICK REVISION -->
+        <!-- HTML THEORY -->
 
-        <section>
+        <section id="html-notes">
 
-            <h2>Essential Syntax Revision</h2>
+            <span class="badge">
+                PART 01 · HTML
+            </span>
 
-            <h3>HTML</h3>
+            <h2>Introduction to HTML</h2>
 
-            <div class="code-header">HTML Syntax</div>
+            <p>
+                HTML stands for HyperText Markup Language.
+                It defines the structure and content of a web page.
+                HTML uses elements and attributes to represent
+                headings, paragraphs, images, links, forms,
+                tables and other content.
+            </p>
 
-            <pre><code>&lt;input type="text" id="username"&gt;
+            <h3>Basic HTML Elements</h3>
 
-&lt;button id="submitBtn"&gt;Submit&lt;/button&gt;
+            <div class="table-wrap">
 
-&lt;p id="result"&gt;&lt;/p&gt;
+                <table>
 
-&lt;link rel="stylesheet" href="index.css"&gt;
+                    <thead>
 
-&lt;script src="index.js" defer&gt;&lt;/script&gt;</code></pre>
+                        <tr>
+                            <th>Element</th>
+                            <th>Purpose</th>
+                            <th>Example</th>
+                        </tr>
 
-            <h3>CSS</h3>
+                    </thead>
 
-            <div class="code-header">CSS Syntax</div>
+                    <tbody id="html-elements"></tbody>
 
-            <pre><code>/* Element selector */
-button {
-    background-color: blue;
-}
+                </table>
 
-/* ID selector */
-#result {
-    color: green;
-}
+            </div>
 
-/* Class selector */
-.container {
-    padding: 20px;
-    border-radius: 10px;
-}</code></pre>
+            <h3>Important HTML Attributes</h3>
 
-            <h3>JavaScript</h3>
+            <div class="table-wrap">
 
-            <div class="code-header">JavaScript Syntax</div>
+                <table>
 
-            <pre><code>// Access an element
-const element = document.getElementById("username");
+                    <thead>
 
-// Read input value
-const name = element.value;
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Purpose</th>
+                        </tr>
 
-// Change text
-document.getElementById("result").textContent = name;
+                    </thead>
 
-// Change CSS
-element.style.backgroundColor = "yellow";
+                    <tbody>
 
-// Handle click event
-document.getElementById("submitBtn")
-    .addEventListener("click", function () {
-        console.log("Button clicked");
-    });</code></pre>
+                        <tr>
+                            <td>id</td>
+                            <td>
+                                Uniquely identifies an element.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>class</td>
+                            <td>
+                                Groups elements for styling
+                                or JavaScript selection.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>type</td>
+                            <td>
+                                Specifies the type of input
+                                or button.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>name</td>
+                            <td>
+                                Identifies form fields and
+                                groups radio buttons.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>value</td>
+                            <td>
+                                Specifies the value of a
+                                form element.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>placeholder</td>
+                            <td>
+                                Displays a hint inside an input.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>required</td>
+                            <td>
+                                Makes a supported form field
+                                mandatory.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>maxlength</td>
+                            <td>
+                                Restricts the length of text input.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>src</td>
+                            <td>
+                                Specifies an image or resource URL.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>alt</td>
+                            <td>
+                                Provides alternative image text.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>href</td>
+                            <td>
+                                Specifies a hyperlink destination.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>for</td>
+                            <td>
+                                Associates a label with an input ID.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>HTML Input Types</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Input Type</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>text</td>
+                            <td>Accepts normal text.</td>
+                        </tr>
+
+                        <tr>
+                            <td>password</td>
+                            <td>Masks entered characters.</td>
+                        </tr>
+
+                        <tr>
+                            <td>email</td>
+                            <td>Accepts an email address.</td>
+                        </tr>
+
+                        <tr>
+                            <td>number</td>
+                            <td>Accepts numeric input.</td>
+                        </tr>
+
+                        <tr>
+                            <td>radio</td>
+                            <td>Selects one option in a group.</td>
+                        </tr>
+
+                        <tr>
+                            <td>checkbox</td>
+                            <td>Selects independent options.</td>
+                        </tr>
+
+                        <tr>
+                            <td>date</td>
+                            <td>Accepts a date.</td>
+                        </tr>
+
+                        <tr>
+                            <td>submit</td>
+                            <td>Submits a form.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Block-Level and Inline Elements</h3>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <h3>Block-Level Elements</h3>
+
+                    <p>
+                        Normally start on a new line and
+                        occupy the available width.
+                    </p>
+
+                    <p>
+                        Examples: div, p, h1, section,
+                        header, footer.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Inline Elements</h3>
+
+                    <p>
+                        Normally remain within the current
+                        line of text.
+                    </p>
+
+                    <p>
+                        Examples: span, a, strong, em.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CSS THEORY -->
+
+        <section id="css-notes">
+
+            <span class="badge">
+                PART 02 · CSS
+            </span>
+
+            <h2>Introduction to CSS</h2>
+
+            <p>
+                CSS stands for Cascading Style Sheets.
+                It controls the appearance and layout
+                of HTML elements.
+            </p>
+
+            <h3>Types of CSS</h3>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <h3>Inline CSS</h3>
+
+                    <p>
+                        CSS written directly inside an
+                        element using the style attribute.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Internal CSS</h3>
+
+                    <p>
+                        CSS written inside the style element
+                        in an HTML document.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>External CSS</h3>
+
+                    <p>
+                        CSS written in a separate file
+                        and linked to the HTML document.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <h3>CSS Selectors</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Selector</th>
+                            <th>Example</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Element</td>
+                            <td>p</td>
+                            <td>Selects all paragraphs.</td>
+                        </tr>
+
+                        <tr>
+                            <td>ID</td>
+                            <td>#result</td>
+                            <td>Selects the matching ID.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Class</td>
+                            <td>.card</td>
+                            <td>Selects matching classes.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Universal</td>
+                            <td>*</td>
+                            <td>Selects all elements.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Grouping</td>
+                            <td>h1, p</td>
+                            <td>Selects multiple element types.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Descendant</td>
+                            <td>.card p</td>
+                            <td>Selects paragraphs inside cards.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Pseudo-class</td>
+                            <td>button:hover</td>
+                            <td>Selects hovered buttons.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Important CSS Properties</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Property</th>
+                            <th>Example Value</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>color</td>
+                            <td>blue</td>
+                            <td>Text color.</td>
+                        </tr>
+
+                        <tr>
+                            <td>background-color</td>
+                            <td>lightblue</td>
+                            <td>Background color.</td>
+                        </tr>
+
+                        <tr>
+                            <td>font-size</td>
+                            <td>18px</td>
+                            <td>Text size.</td>
+                        </tr>
+
+                        <tr>
+                            <td>font-weight</td>
+                            <td>bold</td>
+                            <td>Text thickness.</td>
+                        </tr>
+
+                        <tr>
+                            <td>text-align</td>
+                            <td>center</td>
+                            <td>Horizontal text alignment.</td>
+                        </tr>
+
+                        <tr>
+                            <td>width</td>
+                            <td>200px</td>
+                            <td>Element width.</td>
+                        </tr>
+
+                        <tr>
+                            <td>height</td>
+                            <td>100px</td>
+                            <td>Element height.</td>
+                        </tr>
+
+                        <tr>
+                            <td>margin</td>
+                            <td>10px</td>
+                            <td>Outside spacing.</td>
+                        </tr>
+
+                        <tr>
+                            <td>padding</td>
+                            <td>15px</td>
+                            <td>Inside spacing.</td>
+                        </tr>
+
+                        <tr>
+                            <td>border</td>
+                            <td>1px solid black</td>
+                            <td>Element boundary.</td>
+                        </tr>
+
+                        <tr>
+                            <td>border-radius</td>
+                            <td>8px</td>
+                            <td>Rounded corners.</td>
+                        </tr>
+
+                        <tr>
+                            <td>display</td>
+                            <td>flex</td>
+                            <td>Layout behavior.</td>
+                        </tr>
+
+                        <tr>
+                            <td>justify-content</td>
+                            <td>center</td>
+                            <td>Flex main-axis alignment.</td>
+                        </tr>
+
+                        <tr>
+                            <td>align-items</td>
+                            <td>center</td>
+                            <td>Flex cross-axis alignment.</td>
+                        </tr>
+
+                        <tr>
+                            <td>gap</td>
+                            <td>10px</td>
+                            <td>Space between layout items.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>CSS Box Model</h3>
+
+            <p>
+                Every HTML element is represented as a
+                rectangular box consisting of content,
+                padding, border and margin.
+            </p>
+
+            <div style="
+                background: #fde68a;
+                padding: 20px;
+                text-align: center;
+                border-radius: 10px;">
+
+                Margin
+
+                <div style="
+                    background: #93c5fd;
+                    padding: 20px;
+                    margin-top: 10px;">
+
+                    Border
+
+                    <div style="
+                        background: #bbf7d0;
+                        padding: 20px;
+                        margin-top: 10px;">
+
+                        Padding
+
+                        <div style="
+                            background: white;
+                            border: 1px dashed #64748b;
+                            padding: 20px;
+                            margin-top: 10px;">
+
+                            Content
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="note">
+
+                With the default content-box model:
+
+                <br>
+
+                <strong>
+                    Total width = content width + left/right
+                    padding + left/right border + left/right margin
+                </strong>
+
+                <br><br>
+
+                Example:
+
+                <br>
+
+                Width = 200px, padding = 10px,
+                border = 2px and margin = 5px.
+
+                <br>
+
+                Total horizontal space = 200 + 20 + 4 + 10
+                = 234px.
+
+            </div>
+
+        </section>
+
+        <!-- JAVASCRIPT THEORY -->
+
+        <section id="javascript-notes">
+
+            <span class="badge">
+                PART 03 · JAVASCRIPT
+            </span>
+
+            <h2>Introduction to JavaScript</h2>
+
+            <p>
+                JavaScript is a programming language used to
+                add interactivity and dynamic behavior to web pages.
+                It can read input, perform calculations,
+                handle events and modify HTML and CSS.
+            </p>
+
+            <h3>Variables</h3>
+
+            <div id="variable-code"></div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Keyword</th>
+                            <th>Description</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>var</td>
+                            <td>
+                                Function-scoped variable declaration.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>let</td>
+                            <td>
+                                Block-scoped variable that can
+                                be reassigned.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>const</td>
+                            <td>
+                                Block-scoped binding that cannot
+                                be reassigned.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>JavaScript Data Types</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Example</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Number</td>
+                            <td>10, 25.5</td>
+                        </tr>
+
+                        <tr>
+                            <td>String</td>
+                            <td>"Hello"</td>
+                        </tr>
+
+                        <tr>
+                            <td>Boolean</td>
+                            <td>true, false</td>
+                        </tr>
+
+                        <tr>
+                            <td>Undefined</td>
+                            <td>let x;</td>
+                        </tr>
+
+                        <tr>
+                            <td>Null</td>
+                            <td>let x = null;</td>
+                        </tr>
+
+                        <tr>
+                            <td>Array</td>
+                            <td>[10, 20, 30]</td>
+                        </tr>
+
+                        <tr>
+                            <td>Object</td>
+                            <td>{name: "Student"}</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Operators</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Category</th>
+                            <th>Operators</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Arithmetic</td>
+                            <td>+, -, *, /, %, **</td>
+                        </tr>
+
+                        <tr>
+                            <td>Comparison</td>
+                            <td>
+                                ==, ===, !=, !==,
+                                &gt;, &lt;, &gt;=, &lt;=
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Logical</td>
+                            <td>&amp;&amp;, ||, !</td>
+                        </tr>
+
+                        <tr>
+                            <td>Assignment</td>
+                            <td>=, +=, -=, *=, /=</td>
+                        </tr>
+
+                        <tr>
+                            <td>Increment / Decrement</td>
+                            <td>++, --</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Conditional Statements and Functions</h3>
+
+            <div id="function-code"></div>
+
+            <h3>Type Conversion</h3>
+
+            <p>
+                HTML input values are normally read as strings.
+                Convert them into numbers before performing
+                arithmetic operations.
+            </p>
+
+            <div id="conversion-code"></div>
+
+            <div class="note">
+
+                <strong>Common Mistake:</strong>
+
+                Adding the strings "10" and "20"
+                produces "1020".
+
+                <br>
+
+                Adding Number("10") and Number("20")
+                produces 30.
+
+                <br>
+
+                Check for empty input before conversion,
+                because Number("") returns 0.
+
+            </div>
+
+        </section>
+
+        <!-- DOM THEORY -->
+
+        <section id="dom-notes">
+
+            <span class="badge">
+                PART 04 · DOM & EVENTS
+            </span>
+
+            <h2>Document Object Model</h2>
+
+            <p>
+                The Document Object Model represents an HTML
+                document as a tree of objects. JavaScript uses
+                the DOM to access and modify web page elements.
+            </p>
+
+            <div id="dom-tree"></div>
+
+            <h3>DOM Selection Methods</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Method</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>getElementById()</td>
+                            <td>Selects an element using its ID.</td>
+                        </tr>
+
+                        <tr>
+                            <td>getElementsByClassName()</td>
+                            <td>Selects elements by class name.</td>
+                        </tr>
+
+                        <tr>
+                            <td>getElementsByTagName()</td>
+                            <td>Selects elements by tag name.</td>
+                        </tr>
+
+                        <tr>
+                            <td>querySelector()</td>
+                            <td>Selects the first CSS selector match.</td>
+                        </tr>
+
+                        <tr>
+                            <td>querySelectorAll()</td>
+                            <td>Selects all CSS selector matches.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>DOM Properties</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Property</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>value</td>
+                            <td>Reads or modifies an input value.</td>
+                        </tr>
+
+                        <tr>
+                            <td>textContent</td>
+                            <td>Reads or updates plain text.</td>
+                        </tr>
+
+                        <tr>
+                            <td>innerHTML</td>
+                            <td>Reads or replaces HTML markup.</td>
+                        </tr>
+
+                        <tr>
+                            <td>style</td>
+                            <td>Modifies inline CSS properties.</td>
+                        </tr>
+
+                        <tr>
+                            <td>src</td>
+                            <td>Changes a resource URL.</td>
+                        </tr>
+
+                        <tr>
+                            <td>checked</td>
+                            <td>Reads a selection state.</td>
+                        </tr>
+
+                        <tr>
+                            <td>disabled</td>
+                            <td>Enables or disables a form control.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Event Handling</h3>
+
+            <p>
+                An event is an action that occurs in the browser.
+                JavaScript can execute functions in response
+                to these actions.
+            </p>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Event</th>
+                            <th>When It Occurs</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>click</td>
+                            <td>When an element is clicked.</td>
+                        </tr>
+
+                        <tr>
+                            <td>input</td>
+                            <td>When the user edits an input.</td>
+                        </tr>
+
+                        <tr>
+                            <td>change</td>
+                            <td>When a control's change is committed.</td>
+                        </tr>
+
+                        <tr>
+                            <td>submit</td>
+                            <td>When a form is submitted.</td>
+                        </tr>
+
+                        <tr>
+                            <td>mouseover</td>
+                            <td>When the pointer enters an element.</td>
+                        </tr>
+
+                        <tr>
+                            <td>keydown</td>
+                            <td>When a keyboard key is pressed.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Two Ways to Handle a Click Event</h3>
+
+            <div id="event-code"></div>
+
+            <div class="note">
+
+                Prefer textContent when displaying user input
+                as plain text.
+
+                Do not insert untrusted user input into innerHTML.
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING ROADMAP -->
+
+        <section id="roadmap">
+
+            <span class="badge">
+                HANDS-ON CODING
+            </span>
+
+            <h2>Day 01 Coding Questions</h2>
+
+            <p>
+                Complete these questions in sequence.
+                Every program is a standalone HTML document
+                containing HTML, CSS and JavaScript.
+            </p>
+
+            <div class="grid" id="roadmap-grid"></div>
+
+            <p id="progress-text" aria-live="polite"></p>
+
+            <progress id="progress" max="8" value="0">
+            </progress>
 
         </section>
 
@@ -588,17 +1717,107 @@ document.getElementById("submitBtn")
 
         <div id="questions"></div>
 
+        <!-- QUICK REVISION -->
+
+        <section>
+
+            <span class="badge">
+                QUICK REVISION
+            </span>
+
+            <h2>Common Assessment Mistakes</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Incorrect Approach</th>
+                            <th>Correct Approach</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>getElementById("#result")</td>
+                            <td>getElementById("result")</td>
+                        </tr>
+
+                        <tr>
+                            <td>querySelector("result") for an ID</td>
+                            <td>querySelector("#result")</td>
+                        </tr>
+
+                        <tr>
+                            <td>element.style.background-color</td>
+                            <td>element.style.backgroundColor</td>
+                        </tr>
+
+                        <tr>
+                            <td>Reading input using textContent</td>
+                            <td>Reading input using value</td>
+                        </tr>
+
+                        <tr>
+                            <td>Adding numeric input strings directly</td>
+                            <td>Convert values using Number()</td>
+                        </tr>
+
+                        <tr>
+                            <td>addEventListener("onclick", fn)</td>
+                            <td>addEventListener("click", fn)</td>
+                        </tr>
+
+                        <tr>
+                            <td>addEventListener("click", fn())</td>
+                            <td>addEventListener("click", fn)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Using = for comparison</td>
+                            <td>Using === for strict comparison</td>
+                        </tr>
+
+                        <tr>
+                            <td>Duplicating element IDs</td>
+                            <td>Using unique IDs</td>
+                        </tr>
+
+                        <tr>
+                            <td>Running JS before elements exist</td>
+                            <td>
+                                Place script after HTML elements
+                                or use defer for external scripts.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
         <!-- HOMEWORK -->
 
         <section id="homework">
 
-            <span class="badge">INDEPENDENT PRACTICE</span>
+            <span class="badge">
+                INDEPENDENT PRACTICE
+            </span>
 
             <h2>Homework Questions</h2>
 
             <p>
-                Complete the following Web UI tasks independently
-                using HTML, CSS and JavaScript.
+                Complete the following exercises independently.
+                Use a single HTML document for each program.
+                Apply the exact requirements and verify
+                the expected output.
             </p>
 
             <div class="grid" id="homework-grid"></div>
@@ -607,108 +1826,316 @@ document.getElementById("submitBtn")
 
         </section>
 
-        <button onclick="window.print()">
+        <!-- DAY 01 CHECKLIST -->
+
+        <section>
+
+            <h2>Day 01 Learning Checklist</h2>
+
+            <div id="revision-checklist"></div>
+
+            <p id="revision-progress" aria-live="polite"></p>
+
+        </section>
+
+        <button onclick="printPage()">
             Print / Save as PDF
         </button>
 
         &nbsp;
 
-        <a href="#" style="color: #3157d5;">
-            Back to top ↑
-        </a>
+        <a href="#">Back to top ↑</a>
 
     </main>
 
     <footer>
-        MIETW • Web UI Day 01 • Practice · Understand · Build
+        MIETW • UI & AI Day 01 • Learn · Practice · Build
     </footer>
 
     <script>
 
         /* =========================================
-           SOLVED WEB UI QUESTIONS
+           HTML ELEMENTS
+        ========================================= */
+
+        const htmlElements = [
+
+            ["<h1>", "Main heading", "<h1>Welcome</h1>"],
+
+            ["<p>", "Paragraph", "<p>Hello</p>"],
+
+            ["<div>", "Block container", "<div>Content</div>"],
+
+            ["<span>", "Inline container", "<span>Text</span>"],
+
+            ["<a>", "Hyperlink", '<a href="index.html">Home</a>'],
+
+            ["<img>", "Image", '<img src="photo.jpg" alt="Photo">'],
+
+            ["<input>", "Input field", '<input type="text">'],
+
+            ["<button>", "Clickable button", "<button>Submit</button>"],
+
+            ["<label>", "Input label", '<label for="name">Name</label>'],
+
+            ["<form>", "Form container", '<form id="myForm"></form>'],
+
+            ["<textarea>", "Multiline input", "<textarea></textarea>"],
+
+            ["<select>", "Dropdown list", "<select></select>"],
+
+            ["<option>", "Dropdown option", "<option>Java</option>"],
+
+            ["<ul>", "Unordered list", "<ul><li>HTML</li></ul>"],
+
+            ["<ol>", "Ordered list", "<ol><li>CSS</li></ol>"],
+
+            ["<table>", "Table container", "<table></table>"],
+
+            ["<tr>", "Table row", "<tr></tr>"],
+
+            ["<th>", "Table heading", "<th>Name</th>"],
+
+            ["<td>", "Table data", "<td>Student</td>"],
+
+            ["<header>", "Page or section header", "<header>Title</header>"],
+
+            ["<footer>", "Page or section footer", "<footer>Copyright</footer>"]
+
+        ];
+
+        /* =========================================
+           SOLVED CODING QUESTIONS
         ========================================= */
 
         const questions = [
 
-            /* =====================================
-               QUESTION 01 — CHARACTER COUNTER
-            ===================================== */
+            /* QUESTION 01 */
 
             {
-                title: "Live Character Counter",
+                title: "Create and Style a Welcome Card",
+
+                difficulty: "BEGINNER",
+
+                concepts:
+                    "HTML elements, ID selector, class selector, box model",
+
+                problem:
+                    "Create a welcome card containing a heading and paragraph. Apply the required CSS styles and update the heading using JavaScript.",
+
+                htmlTask:
+                    "Create a div with class card, an h2 with ID title and a paragraph.",
+
+                cssTask:
+                    "Set the card width to 280px, padding to 20px, background color to lightblue and border radius to 10px.",
+
+                jsTask:
+                    "Set the heading text to Welcome Students using getElementById() and textContent.",
+
+                code: `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome Card</title>
+
+    <style>
+
+        .card {
+            width: 280px;
+            max-width: 100%;
+            padding: 20px;
+            background-color: lightblue;
+            border: 1px solid steelblue;
+            border-radius: 10px;
+            text-align: center;
+            box-sizing: border-box;
+            margin: 20px auto;
+        }
+
+        #title {
+            color: darkblue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2 id="title">Welcome</h2>
+
+        <p>Learn HTML, CSS and JavaScript.</p>
+
+    </div>
+
+    <script>
+
+        document.getElementById("title")
+            .textContent = "Welcome Students";
+
+    <\/script>
+
+</body>
+
+</html>`,
+
+                explanation:
+                    "The class selector styles the card. The ID selector styles the heading. JavaScript selects the heading using its unique ID and changes its text.",
+
+                steps: [
+
+                    "Create the HTML card structure.",
+
+                    "Apply CSS using the class and ID selectors.",
+
+                    "Select the heading using getElementById().",
+
+                    "Update the heading using textContent."
+
+                ],
+
+                tests: [
+
+                    ["Open the page", "Welcome Students"],
+
+                    ["Inspect card background", "lightblue"],
+
+                    ["Inspect card border radius", "10px"]
+
+                ]
+
+            },
+
+            /* QUESTION 02 */
+
+            {
+                title: "Change Text on Button Click",
 
                 difficulty: "EASY",
 
+                concepts:
+                    "Button, ID, function, onclick, textContent",
+
                 problem:
-                    "Create a text area that displays the number of characters entered by the user in real time.",
+                    "Create a paragraph and a button. Change the paragraph text when the button is clicked.",
 
                 htmlTask:
-                    "Add a textarea with ID message, maxlength 100 and a paragraph with ID count.",
+                    "Create a paragraph with ID message and a button with ID changeBtn.",
 
                 cssTask:
-                    "Set textarea width to 100%, padding to 10px and border radius to 8px.",
+                    "Set the button background color to blue, text color to white and padding to 10px.",
 
                 jsTask:
-                    "Use the input event to calculate the length of the entered text and update the counter.",
+                    "Create a function named changeText() that changes the paragraph text to Task Completed.",
 
-                starterHTML: `<textarea id="message"></textarea>
+                code: `<!DOCTYPE html>
+<html lang="en">
 
-<p id="count">0 / 100</p>`,
+<head>
 
-                html: `<textarea
-    id="message"
-    maxlength="100"
-    placeholder="Enter your message">
-</textarea>
+    <meta charset="UTF-8">
 
-<p id="count">0 / 100</p>`,
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-                css: `#message {
-    width: 100%;
-    height: 100px;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    box-sizing: border-box;
-}
+    <title>Change Text</title>
 
-#count {
-    color: #3157d5;
-    font-weight: bold;
-}`,
+    <style>
 
-                js: `const message =
-    document.getElementById("message");
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
 
-const count =
-    document.getElementById("count");
+        #message {
+            font-size: 20px;
+            font-weight: bold;
+        }
 
-message.addEventListener("input", function () {
+        #changeBtn {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-    count.textContent =
-        message.value.length + " / 100";
+    </style>
 
-});`,
+</head>
+
+<body>
+
+    <p id="message">Click the button</p>
+
+    <button
+        id="changeBtn"
+        onclick="changeText()">
+
+        Change Text
+
+    </button>
+
+    <script>
+
+        function changeText() {
+
+            document.getElementById("message")
+                .textContent = "Task Completed";
+
+        }
+
+    <\/script>
+
+</body>
+
+</html>`,
 
                 explanation:
-                    "The input event executes whenever the textarea value changes. The length property returns the number of characters.",
+                    "The onclick attribute calls the changeText() function when the button is clicked. The function modifies the paragraph's textContent.",
+
+                steps: [
+
+                    "Create the paragraph and button.",
+
+                    "Define the changeText() function.",
+
+                    "Connect the function using onclick.",
+
+                    "Update the paragraph text."
+
+                ],
 
                 tests: [
-                    ["Hello", "5 / 100"],
-                    ["JavaScript", "10 / 100"],
-                    ["Empty input", "0 / 100"]
+
+                    ["Initial page", "Click the button"],
+
+                    ["Click Change Text", "Task Completed"],
+
+                    ["Click again", "Task Completed"]
+
                 ]
+
             },
 
-            /* =====================================
-               QUESTION 02 — BACKGROUND COLOR
-            ===================================== */
+            /* QUESTION 03 */
 
             {
                 title: "Dynamic Background Color",
 
                 difficulty: "EASY",
+
+                concepts:
+                    "CSS properties, style object, addEventListener",
 
                 problem:
                     "Change the background color of a box when the user clicks a button.",
@@ -717,525 +2144,856 @@ message.addEventListener("input", function () {
                     "Create a div with ID colorBox and a button with ID changeBtn.",
 
                 cssTask:
-                    "Set the box height to 100px, background to lightgray and border radius to 10px.",
+                    "Set the box height to 100px, background color to lightgray and border radius to 10px.",
 
                 jsTask:
-                    "Change the background color of colorBox to blue when changeBtn is clicked.",
+                    "Use addEventListener() to change the background color of the box to blue.",
 
-                starterHTML: `<div id="colorBox">Color Box</div>
+                code: `<!DOCTYPE html>
+<html lang="en">
 
-<button id="changeBtn">
-    Change Color
-</button>`,
+<head>
 
-                html: `<div id="colorBox">
-    Color Box
-</div>
+    <meta charset="UTF-8">
 
-<button id="changeBtn">
-    Change Color
-</button>`,
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-                css: `#colorBox {
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-}
+    <title>Change Background</title>
 
-#changeBtn {
-    background-color: #3157d5;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}`,
+    <style>
 
-                js: `const box =
-    document.getElementById("colorBox");
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
 
-const button =
-    document.getElementById("changeBtn");
+        #colorBox {
+            height: 100px;
+            background-color: lightgray;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
 
-button.addEventListener("click", function () {
+        #changeBtn {
+            background-color: #3157d5;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-    box.style.backgroundColor = "blue";
+    </style>
 
-    box.style.color = "white";
+</head>
 
-});`,
+<body>
+
+    <div id="colorBox">
+
+        Color Box
+
+    </div>
+
+    <button id="changeBtn">
+
+        Change Color
+
+    </button>
+
+    <script>
+
+        const box =
+            document.getElementById("colorBox");
+
+        const button =
+            document.getElementById("changeBtn");
+
+        button.addEventListener("click", function () {
+
+            box.style.backgroundColor = "blue";
+
+            box.style.color = "white";
+
+        });
+
+    <\/script>
+
+</body>
+
+</html>`,
 
                 explanation:
-                    "The style property allows JavaScript to modify CSS properties dynamically. CSS background-color becomes backgroundColor in JavaScript.",
+                    "The addEventListener() method attaches a click event to the button. JavaScript changes the CSS background-color property using backgroundColor.",
+
+                steps: [
+
+                    "Select the box and button.",
+
+                    "Attach a click event listener.",
+
+                    "Change backgroundColor to blue.",
+
+                    "Change text color to white."
+
+                ],
 
                 tests: [
-                    ["Before clicking", "Light gray box"],
+
+                    ["Initial page", "Light gray box"],
+
                     ["Click Change Color", "Blue box"],
-                    ["Click again", "Remains blue"]
+
+                    ["Click again", "Box remains blue"]
+
                 ]
+
             },
 
-            /* =====================================
-               QUESTION 03 — FORM VALIDATION
-            ===================================== */
+            /* QUESTION 04 */
 
             {
-                title: "Login Form Validation",
-
-                difficulty: "MEDIUM",
-
-                problem:
-                    "Validate username and password fields before submitting a login form.",
-
-                htmlTask:
-                    "Create username and password fields, a submit button and a result paragraph.",
-
-                cssTask:
-                    "Apply padding, borders and rounded corners to the input fields.",
-
-                jsTask:
-                    "Prevent default form submission. Check whether the fields are empty and whether the password contains at least six characters.",
-
-                starterHTML: `<form id="loginForm">
-
-    <input id="username" type="text">
-
-    <input id="password" type="password">
-
-    <button type="submit">Login</button>
-
-</form>
-
-<p id="result"></p>`,
-
-                html: `<form id="loginForm">
-
-    <label for="username">Username</label>
-
-    <input
-        id="username"
-        type="text"
-        placeholder="Enter username">
-
-    <label for="password">Password</label>
-
-    <input
-        id="password"
-        type="password"
-        placeholder="Enter password">
-
-    <button type="submit">Login</button>
-
-</form>
-
-<p id="result" aria-live="polite"></p>`,
-
-                css: `#loginForm {
-    max-width: 350px;
-    margin: auto;
-}
-
-#loginForm input {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0 12px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-    box-sizing: border-box;
-}
-
-#loginForm button {
-    width: 100%;
-    padding: 10px;
-    background-color: #3157d5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-}
-
-#result {
-    text-align: center;
-    font-weight: bold;
-}`,
-
-                js: `const form =
-    document.getElementById("loginForm");
-
-form.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const username =
-        document.getElementById("username").value.trim();
-
-    const password =
-        document.getElementById("password").value;
-
-    const result =
-        document.getElementById("result");
-
-    if (username === "" || password.trim() === "") {
-
-        result.textContent = "All fields are required";
-        result.style.color = "red";
-
-    } else if (password.length < 6) {
-
-        result.textContent =
-            "Password must contain at least 6 characters";
-
-        result.style.color = "red";
-
-    } else {
-
-        result.textContent = "Validation successful";
-        result.style.color = "green";
-
-    }
-
-});`,
-
-                explanation:
-                    "preventDefault() stops normal form submission. The trim() method removes leading and trailing spaces. This is client-side validation, not real authentication.",
-
-                tests: [
-                    ["Empty username or password", "All fields are required"],
-                    ["admin / 123", "Password must contain at least 6 characters"],
-                    ["admin / abc123", "Validation successful"]
-                ]
-            },
-
-            /* =====================================
-               QUESTION 04 — RADIO BUTTONS
-            ===================================== */
-
-            {
-                title: "Display Selected Payment Method",
+                title: "Read Input and Display Username",
 
                 difficulty: "EASY",
 
+                concepts:
+                    "Input fields, value, trim(), conditions",
+
                 problem:
-                    "Display the payment method selected by the user using radio buttons.",
+                    "Accept a username from the user and display a welcome message when the button is clicked.",
 
                 htmlTask:
-                    "Create three radio buttons with the same name payment and values UPI, Card and Cash.",
+                    "Create a text input with ID username, a button with ID submitBtn and a paragraph with ID result.",
 
                 cssTask:
-                    "Display each payment option with padding and a border.",
+                    "Apply padding and rounded borders to the input. Set the result text to green.",
 
                 jsTask:
-                    "Identify the selected radio button using querySelector and display its value.",
+                    "Read the input value and display Welcome followed by the username. If the input is empty, display Enter your name.",
 
-                starterHTML: `<input type="radio" name="payment" value="UPI">
-UPI
+                code: `<!DOCTYPE html>
+<html lang="en">
 
-<input type="radio" name="payment" value="Card">
-Card
+<head>
 
-<input type="radio" name="payment" value="Cash">
-Cash
+    <meta charset="UTF-8">
 
-<button id="confirmBtn">Confirm</button>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<p id="result"></p>`,
+    <title>Welcome User</title>
 
-                html: `<label class="option">
-    <input type="radio" name="payment" value="UPI">
-    UPI
-</label>
+    <style>
 
-<label class="option">
-    <input type="radio" name="payment" value="Card">
-    Card
-</label>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
 
-<label class="option">
-    <input type="radio" name="payment" value="Cash">
-    Cash
-</label>
+        #username {
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 6px;
+            max-width: 100%;
+        }
 
-<button id="confirmBtn">
-    Confirm
-</button>
+        #submitBtn {
+            background-color: blue;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
 
-<p id="result" aria-live="polite"></p>`,
+        #result {
+            color: green;
+            font-weight: bold;
+        }
 
-                css: `.option {
-    display: block;
-    padding: 10px;
-    margin-bottom: 8px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-}
+    </style>
 
-#confirmBtn {
-    padding: 10px 20px;
-    background-color: #3157d5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-}
+</head>
 
-#result {
-    font-weight: bold;
-}`,
+<body>
 
-                js: `document.getElementById("confirmBtn")
-    .addEventListener("click", function () {
+    <h2>Welcome User</h2>
 
-        const selected = document.querySelector(
-            'input[name="payment"]:checked'
-        );
+    <label for="username">Name</label>
+
+    <br><br>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter your name">
+
+    <button id="submitBtn">Submit</button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+
+        document.getElementById("submitBtn")
+            .addEventListener("click", function () {
+
+                const name =
+                    document.getElementById("username")
+                        .value.trim();
+
+                const result =
+                    document.getElementById("result");
+
+                if (name === "") {
+
+                    result.textContent = "Enter your name";
+
+                    result.style.color = "red";
+
+                } else {
+
+                    result.textContent = "Welcome " + name;
+
+                    result.style.color = "green";
+
+                }
+
+            });
+
+    <\/script>
+
+</body>
+
+</html>`,
+
+                explanation:
+                    "The value property reads the input text. The trim() method removes leading and trailing spaces. An if-else statement checks whether the username is empty.",
+
+                steps: [
+
+                    "Read the username using value.",
+
+                    "Remove unnecessary spaces using trim().",
+
+                    "Check whether the username is empty.",
+
+                    "Display the corresponding message."
+
+                ],
+
+                tests: [
+
+                    ["Name: Ravi", "Welcome Ravi"],
+
+                    ["Name: Anjali", "Welcome Anjali"],
+
+                    ["Empty input", "Enter your name"]
+
+                ]
+
+            },
+
+            /* QUESTION 05 */
+
+            {
+                title: "Addition of Two Numbers",
+
+                difficulty: "EASY",
+
+                concepts:
+                    "Numeric input, Number(), arithmetic, conditions",
+
+                problem:
+                    "Accept two numbers and display their sum when the Add button is clicked.",
+
+                htmlTask:
+                    "Create two number inputs with IDs num1 and num2, a button with ID addBtn and a paragraph with ID result.",
+
+                cssTask:
+                    "Apply padding and borders to the input fields. Display the result using bold green text.",
+
+                jsTask:
+                    "Convert both input values into numbers, calculate their sum and display the result. Reject empty or invalid input.",
+
+                code: `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Two Numbers</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input {
+            display: block;
+            width: 220px;
+            max-width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        #addBtn {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            color: green;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Addition Calculator</h2>
+
+    <input
+        type="number"
+        id="num1"
+        step="any"
+        placeholder="First number"
+        aria-label="First number">
+
+    <input
+        type="number"
+        id="num2"
+        step="any"
+        placeholder="Second number"
+        aria-label="Second number">
+
+    <button id="addBtn">Add</button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+
+        document.getElementById("addBtn")
+            .addEventListener("click", function () {
+
+                const first =
+                    document.getElementById("num1").value;
+
+                const second =
+                    document.getElementById("num2").value;
+
+                const result =
+                    document.getElementById("result");
+
+                const a = Number(first);
+
+                const b = Number(second);
+
+                if (
+                    first === "" ||
+                    second === "" ||
+                    !Number.isFinite(a) ||
+                    !Number.isFinite(b)
+                ) {
+
+                    result.textContent =
+                        "Enter both valid numbers";
+
+                    result.style.color = "red";
+
+                    return;
+
+                }
+
+                const sum = a + b;
+
+                result.textContent = "Sum: " + sum;
+
+                result.style.color = "green";
+
+            });
+
+    <\/script>
+
+</body>
+
+</html>`,
+
+                explanation:
+                    "Input values are strings. Number() converts them into numeric values. The addition operator calculates their sum after input validation.",
+
+                steps: [
+
+                    "Read both input values.",
+
+                    "Convert the values using Number().",
+
+                    "Check for empty or invalid values.",
+
+                    "Calculate the sum.",
+
+                    "Display the result."
+
+                ],
+
+                tests: [
+
+                    ["10 and 20", "Sum: 30"],
+
+                    ["-5 and 8", "Sum: 3"],
+
+                    ["One field empty", "Enter both valid numbers"]
+
+                ]
+
+            },
+
+            /* QUESTION 06 */
+
+            {
+                title: "Show and Hide Content",
+
+                difficulty: "EASY",
+
+                concepts:
+                    "display property, conditions, DOM manipulation",
+
+                problem:
+                    "Create a paragraph and two buttons. One button hides the paragraph and the other displays it.",
+
+                htmlTask:
+                    "Create a paragraph with ID content and buttons with IDs showBtn and hideBtn.",
+
+                cssTask:
+                    "Style the paragraph with a lightblue background and 15px padding.",
+
+                jsTask:
+                    "Use the display property to hide and show the paragraph when the corresponding buttons are clicked.",
+
+                code: `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Show and Hide Content</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #content {
+            background-color: lightblue;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #showBtn {
+            background-color: green;
+        }
+
+        #hideBtn {
+            background-color: crimson;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Content Visibility</h2>
+
+    <button id="showBtn">Show</button>
+
+    <button id="hideBtn">Hide</button>
+
+    <p id="content">
+
+        Welcome to Web UI Development.
+
+    </p>
+
+    <script>
+
+        const content =
+            document.getElementById("content");
+
+        document.getElementById("showBtn")
+            .addEventListener("click", function () {
+
+                content.style.display = "block";
+
+            });
+
+        document.getElementById("hideBtn")
+            .addEventListener("click", function () {
+
+                content.style.display = "none";
+
+            });
+
+    <\/script>
+
+</body>
+
+</html>`,
+
+                explanation:
+                    "The CSS display property controls element layout. Setting display to none removes the element from the layout. Setting it to block displays the paragraph again.",
+
+                steps: [
+
+                    "Select the paragraph.",
+
+                    "Attach a click event to the Show button.",
+
+                    "Attach a click event to the Hide button.",
+
+                    "Update the display property."
+
+                ],
+
+                tests: [
+
+                    ["Initial page", "Paragraph visible"],
+
+                    ["Click Hide", "Paragraph hidden"],
+
+                    ["Click Show", "Paragraph visible"]
+
+                ]
+
+            },
+
+            /* QUESTION 07 */
+
+            {
+                title: "Button Click Counter",
+
+                difficulty: "EASY",
+
+                concepts:
+                    "let variable, increment operator, click event",
+
+                problem:
+                    "Create a counter that increases by one whenever the user clicks a button.",
+
+                htmlTask:
+                    "Create a paragraph with ID count and buttons with IDs incrementBtn and resetBtn.",
+
+                cssTask:
+                    "Set the counter font size to 32px and style the buttons with different background colors.",
+
+                jsTask:
+                    "Initialize the counter to zero. Increase the value on each click and reset it when Reset is clicked.",
+
+                code: `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Click Counter</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #count {
+            font-size: 32px;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        button {
+            padding: 10px 20px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #incrementBtn {
+            background-color: green;
+        }
+
+        #resetBtn {
+            background-color: crimson;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Click Counter</h2>
+
+    <p id="count" aria-live="polite">0</p>
+
+    <button id="incrementBtn">
+
+        Increment
+
+    </button>
+
+    <button id="resetBtn">
+
+        Reset
+
+    </button>
+
+    <script>
+
+        let counter = 0;
+
+        const count =
+            document.getElementById("count");
+
+        document.getElementById("incrementBtn")
+            .addEventListener("click", function () {
+
+                counter++;
+
+                count.textContent = counter;
+
+            });
+
+        document.getElementById("resetBtn")
+            .addEventListener("click", function () {
+
+                counter = 0;
+
+                count.textContent = counter;
+
+            });
+
+    <\/script>
+
+</body>
+
+</html>`,
+
+                explanation:
+                    "The let keyword declares a variable that can be reassigned. The increment operator increases its value by one. textContent updates the displayed counter.",
+
+                steps: [
+
+                    "Initialize counter to zero.",
+
+                    "Increase counter on each click.",
+
+                    "Update the displayed value.",
+
+                    "Reset counter to zero when required."
+
+                ],
+
+                tests: [
+
+                    ["Initial page", "0"],
+
+                    ["Click Increment three times", "3"],
+
+                    ["Click Reset", "0"]
+
+                ]
+
+            },
+
+            /* QUESTION 08 */
+
+            {
+                title: "Display Selected Dropdown Option",
+
+                difficulty: "EASY",
+
+                concepts:
+                    "select, option, value, change event",
+
+                problem:
+                    "Create a dropdown containing programming languages and display the selected language whenever the selection changes.",
+
+                htmlTask:
+                    "Create a select element with ID language and options HTML, CSS and JavaScript. Add a paragraph with ID result.",
+
+                cssTask:
+                    "Set the dropdown width to 220px, padding to 10px and border radius to 6px.",
+
+                jsTask:
+                    "Use the change event to display the selected language. Display Select a language if no language is selected.",
+
+                code: `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Language Selection</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #language {
+            width: 220px;
+            max-width: 100%;
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 6px;
+        }
+
+        #result {
+            color: green;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Select a Language</h2>
+
+    <label for="language">
+
+        Language
+
+    </label>
+
+    <br><br>
+
+    <select id="language">
+
+        <option value="">
+            Choose a language
+        </option>
+
+        <option value="HTML">
+            HTML
+        </option>
+
+        <option value="CSS">
+            CSS
+        </option>
+
+        <option value="JavaScript">
+            JavaScript
+        </option>
+
+    </select>
+
+    <p id="result" aria-live="polite">
+
+        Select a language
+
+    </p>
+
+    <script>
+
+        const language =
+            document.getElementById("language");
 
         const result =
             document.getElementById("result");
 
-        if (selected) {
+        language.addEventListener("change", function () {
 
-            result.textContent =
-                "Selected: " + selected.value;
+            if (language.value === "") {
 
-        } else {
+                result.textContent = "Select a language";
 
-            result.textContent =
-                "Please select a payment method";
+            } else {
 
-        }
+                result.textContent =
+                    "Selected: " + language.value;
 
-    });`,
+            }
 
-                explanation:
-                    "Radio buttons with the same name form a group. The :checked selector identifies the currently selected option.",
+        });
 
-                tests: [
-                    ["Select UPI", "Selected: UPI"],
-                    ["Select Card", "Selected: Card"],
-                    ["No selection", "Please select a payment method"]
-                ]
-            },
+    <\/script>
 
-            /* =====================================
-               QUESTION 05 — DYNAMIC IMAGE SHOWCASE
-            ===================================== */
+</body>
 
-            {
-                title: "Dynamic Image Showcase",
-
-                difficulty: "MEDIUM",
-
-                problem:
-                    "Display a different image and caption whenever the user selects an image button.",
-
-                htmlTask:
-                    "Create an image with ID previewImage, a caption and two buttons.",
-
-                cssTask:
-                    "Set the image width to 100%, maximum width to 300px and border radius to 10px.",
-
-                jsTask:
-                    "Update the image src, alt attribute and caption when a button is clicked.",
-
-                starterHTML: `<img id="previewImage" alt="">
-
-<p id="caption"></p>
-
-<button id="firstBtn">Image 1</button>
-
-<button id="secondBtn">Image 2</button>`,
-
-                html: `<div class="gallery">
-
-    <img
-        id="previewImage"
-        alt="Blue geometric illustration">
-
-    <p id="caption">Image 1</p>
-
-    <button id="firstBtn">Image 1</button>
-
-    <button id="secondBtn">Image 2</button>
-
-</div>`,
-
-                css: `.gallery {
-    text-align: center;
-}
-
-#previewImage {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 10px;
-}
-
-.gallery button {
-    background-color: #3157d5;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 6px;
-    margin: 4px;
-}`,
-
-                js: `const image =
-    document.getElementById("previewImage");
-
-const caption =
-    document.getElementById("caption");
-
-function createImage(color, label) {
-
-    const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" ' +
-        'width="300" height="150">' +
-        '<rect width="300" height="150" fill="' +
-        color + '"/>' +
-        '<circle cx="150" cy="60" r="35" fill="white"/>' +
-        '<text x="150" y="125" text-anchor="middle" ' +
-        'fill="white" font-size="18">' +
-        label + '</text></svg>';
-
-    return "data:image/svg+xml;charset=utf-8," +
-        encodeURIComponent(svg);
-
-}
-
-function changeImage(color, label) {
-
-    image.src = createImage(color, label);
-
-    image.alt = label + " geometric illustration";
-
-    caption.textContent = label;
-
-}
-
-document.getElementById("firstBtn")
-    .addEventListener("click", function () {
-
-        changeImage("royalblue", "Image 1");
-
-    });
-
-document.getElementById("secondBtn")
-    .addEventListener("click", function () {
-
-        changeImage("seagreen", "Image 2");
-
-    });
-
-changeImage("royalblue", "Image 1");`,
+</html>`,
 
                 explanation:
-                    "The src property changes the displayed image. The alt property updates its accessible description. Embedded SVG images keep this demonstration independent of external image files.",
+                    "The select element creates a dropdown list. The value property returns the selected option's value. The change event executes when the selection changes.",
+
+                steps: [
+
+                    "Create the dropdown and options.",
+
+                    "Select the dropdown using its ID.",
+
+                    "Attach a change event listener.",
+
+                    "Read and display the selected value."
+
+                ],
 
                 tests: [
-                    ["Initial page", "Image 1 displayed"],
-                    ["Click Image 2", "Green image and Image 2 caption"],
-                    ["Click Image 1", "Blue image and Image 1 caption"]
+
+                    ["Select HTML", "Selected: HTML"],
+
+                    ["Select JavaScript", "Selected: JavaScript"],
+
+                    ["Choose the empty option", "Select a language"]
+
                 ]
-            },
 
-            /* =====================================
-               QUESTION 06 — SHOW / HIDE PASSWORD
-            ===================================== */
-
-            {
-                title: "Show and Hide Password",
-
-                difficulty: "EASY",
-
-                problem:
-                    "Allow the user to toggle password visibility by clicking a button.",
-
-                htmlTask:
-                    "Create a password input with ID password and a button with ID toggleBtn.",
-
-                cssTask:
-                    "Style the input and button using padding and border radius.",
-
-                jsTask:
-                    "Change the input type between password and text. Update the button label accordingly.",
-
-                starterHTML: `<input type="password" id="password">
-
-<button id="toggleBtn">Show</button>`,
-
-                html: `<label for="password">
-    Password
-</label>
-
-<div class="password-container">
-
-    <input
-        type="password"
-        id="password"
-        placeholder="Enter password">
-
-    <button id="toggleBtn" type="button">
-        Show
-    </button>
-
-</div>`,
-
-                css: `.password-container {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-}
-
-#password {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-}
-
-#toggleBtn {
-    background-color: #3157d5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 15px;
-    cursor: pointer;
-}`,
-
-                js: `const password =
-    document.getElementById("password");
-
-const button =
-    document.getElementById("toggleBtn");
-
-button.addEventListener("click", function () {
-
-    if (password.type === "password") {
-
-        password.type = "text";
-
-        button.textContent = "Hide";
-
-    } else {
-
-        password.type = "password";
-
-        button.textContent = "Show";
-
-    }
-
-});`,
-
-                explanation:
-                    "Changing an input element's type from password to text makes its value visible. Changing it back hides the value.",
-
-                tests: [
-                    ["Initial state", "Password hidden"],
-                    ["Click Show", "Password visible; button says Hide"],
-                    ["Click Hide", "Password hidden; button says Show"]
-                ]
             }
 
         ];
@@ -1247,58 +3005,186 @@ button.addEventListener("click", function () {
         const homework = [
 
             {
-                title: "Increment and Decrement Counter",
+                title: "Student Information Card",
+
+                level: "BEGINNER",
+
+                html:
+                    "Create a card with an h2 having ID studentName and a paragraph showing the course.",
+
+                css:
+                    "Set background color to lightyellow, padding to 20px and border radius to 10px.",
+
+                js:
+                    "Update the heading to Student Profile using textContent.",
+
+                expected:
+                    "A styled card displaying Student Profile."
+            },
+
+            {
+                title: "Change Heading Color",
+
                 level: "EASY",
-                html: "Create a paragraph with ID count and two buttons.",
-                css: "Apply different colors to increment and decrement buttons.",
-                js: "Increase or decrease the counter by one. Do not allow negative values.",
-                expected: "Initial: 0 → Increment: 1 → Decrement: 0"
+
+                html:
+                    "Create an h2 with ID heading and a button with ID colorBtn.",
+
+                css:
+                    "Set the initial heading color to black.",
+
+                js:
+                    "Change the heading color to red when the button is clicked.",
+
+                expected:
+                    "Button click changes the heading color to red."
             },
 
             {
-                title: "Email Validation",
+                title: "Display Full Name",
+
                 level: "EASY",
-                html: "Create an email input, submit button and result paragraph.",
-                css: "Apply padding and a rounded border to the input.",
-                js: "Validate a basic email format containing @ and a domain suffix.",
-                expected: "student@example.com → Valid Email"
+
+                html:
+                    "Create firstName and lastName text inputs, a button and a result paragraph.",
+
+                css:
+                    "Apply padding, borders and rounded corners.",
+
+                js:
+                    "Combine both input values with a space. Reject empty fields.",
+
+                expected:
+                    "First name: Ravi, Last name: Kumar → Ravi Kumar"
             },
 
             {
-                title: "Checkbox Selection",
-                level: "MEDIUM",
-                html: "Create checkboxes for HTML, CSS and JavaScript.",
-                css: "Display each checkbox on a separate line.",
-                js: "Display all selected skills when the button is clicked.",
-                expected: "HTML and CSS selected → HTML, CSS"
-            },
+                title: "Multiplication Calculator",
 
-            {
-                title: "Simple Price Calculator",
-                level: "MEDIUM",
-                html: "Create price and quantity number inputs and a Calculate button.",
-                css: "Style the result using green text and bold font.",
-                js: "Multiply price by quantity and reject negative or empty inputs.",
-                expected: "Price: 100, Quantity: 3 → Total: 300"
-            },
-
-            {
-                title: "Dynamic List Addition",
-                level: "MEDIUM",
-                html: "Create a text input, Add button and unordered list.",
-                css: "Apply padding and borders to list items.",
-                js: "Use createElement() and appendChild() to add non-empty items.",
-                expected: "Enter Python → Python appears as a list item"
-            },
-
-            {
-                title: "Dark Mode Toggle",
                 level: "EASY",
-                html: "Create a heading, paragraph and Toggle Theme button.",
-                css: "Define a dark-mode class with dark background and white text.",
-                js: "Use classList.toggle() to switch between themes.",
-                expected: "First click → Dark mode; second click → Light mode"
+
+                html:
+                    "Create two number inputs and a Multiply button.",
+
+                css:
+                    "Style the button with a green background and white text.",
+
+                js:
+                    "Convert the input values into numbers and display their product. Reject empty input.",
+
+                expected:
+                    "6 and 5 → Product: 30"
+            },
+
+            {
+                title: "Even or Odd Checker",
+
+                level: "EASY",
+
+                html:
+                    "Create a number input, Check button and result paragraph.",
+
+                css:
+                    "Display the result in bold blue text.",
+
+                js:
+                    "Validate integer input and use the modulus operator to determine whether it is even or odd.",
+
+                expected:
+                    "12 → Even; 7 → Odd"
+            },
+
+            {
+                title: "Increase and Decrease Counter",
+
+                level: "EASY",
+
+                html:
+                    "Create a counter paragraph and Increment and Decrement buttons.",
+
+                css:
+                    "Use green for Increment and red for Decrement.",
+
+                js:
+                    "Increase or decrease the counter by one. Do not allow negative values.",
+
+                expected:
+                    "Initial: 0 → Increment: 1 → Decrement: 0"
+            },
+
+            {
+                title: "Submit Button Alert",
+
+                level: "EASY",
+
+                html:
+                    "Create a button with ID submitBtn.",
+
+                css:
+                    "Set background color to purple, text color to white and padding to 12px.",
+
+                js:
+                    "Attach a click event that displays an alert containing Form Submitted.",
+
+                expected:
+                    "Click Submit → Alert: Form Submitted"
+            },
+
+            {
+                title: "Dynamic Text Size",
+
+                level: "EASY",
+
+                html:
+                    "Create a paragraph with ID content and buttons named Increase and Decrease.",
+
+                css:
+                    "Set the initial paragraph font size to 16px.",
+
+                js:
+                    "Increase or decrease font size by 2px. Restrict the size between 12px and 30px.",
+
+                expected:
+                    "Initial: 16px → Increase: 18px → Decrease: 16px"
             }
+
+        ];
+
+        /* =========================================
+           REVISION CHECKLIST
+        ========================================= */
+
+        const checklist = [
+
+            "I understand basic HTML document structure.",
+
+            "I can create headings, paragraphs and buttons.",
+
+            "I can use HTML IDs, classes and attributes.",
+
+            "I understand HTML forms and input types.",
+
+            "I can use element, ID and class selectors.",
+
+            "I understand margin, padding and borders.",
+
+            "I can apply basic Flexbox alignment.",
+
+            "I understand let, const and JavaScript operators.",
+
+            "I can write functions and conditional statements.",
+
+            "I can select elements using getElementById().",
+
+            "I can read input values using value.",
+
+            "I can update text using textContent.",
+
+            "I can change CSS using the style property.",
+
+            "I can handle click and change events.",
+
+            "I can convert input strings into numbers."
 
         ];
 
@@ -1318,12 +3204,15 @@ button.addEventListener("click", function () {
         }
 
         function number(value) {
+
             return String(value).padStart(2, "0");
+
         }
 
         function codeBlock(filename, code) {
 
             return `
+
                 <div class="code-header">
 
                     <span>${escapeHTML(filename)}</span>
@@ -1331,15 +3220,182 @@ button.addEventListener("click", function () {
                     <button
                         class="copy-btn"
                         onclick="copyCode(this)">
-                        Copy code
+
+                        Copy Code
+
                     </button>
 
                 </div>
 
                 <pre><code>${escapeHTML(code)}</code></pre>
+
             `;
 
         }
+
+        /* =========================================
+           RENDER HTML ELEMENTS TABLE
+        ========================================= */
+
+        document.getElementById("html-elements").innerHTML =
+            htmlElements.map(element => `
+
+                <tr>
+
+                    <td>
+                        <code>${escapeHTML(element[0])}</code>
+                    </td>
+
+                    <td>
+                        ${escapeHTML(element[1])}
+                    </td>
+
+                    <td>
+                        <code>${escapeHTML(element[2])}</code>
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+        /* =========================================
+           THEORY CODE EXAMPLES
+        ========================================= */
+
+        document.getElementById("variable-code").innerHTML =
+            codeBlock("JavaScript Variables", `var city = "Hyderabad";
+
+let marks = 80;
+
+const college = "MIETW";
+
+marks = 90;
+
+console.log(city);
+console.log(marks);
+console.log(college);`);
+
+        document.getElementById("function-code").innerHTML =
+            codeBlock("Functions and Conditions", `function checkNumber(n) {
+
+    if (n > 0) {
+
+        return "Positive";
+
+    } else if (n < 0) {
+
+        return "Negative";
+
+    } else {
+
+        return "Zero";
+
+    }
+
+}
+
+console.log(checkNumber(10));
+console.log(checkNumber(-5));
+console.log(checkNumber(0));`);
+
+        document.getElementById("conversion-code").innerHTML =
+            codeBlock("Type Conversion", `let a = "10";
+
+let b = "20";
+
+console.log(a + b); // 1020
+
+console.log(Number(a) + Number(b)); // 30
+
+console.log(parseInt("25", 10)); // 25
+
+console.log(parseFloat("12.5")); // 12.5
+
+console.log(String(100)); // "100"`);
+
+        document.getElementById("dom-tree").innerHTML =
+            codeBlock("DOM Tree Structure", `Document
+    |
+    HTML
+    |
+    +-- HEAD
+    |     |
+    |     +-- TITLE
+    |     +-- STYLE
+    |
+    +-- BODY
+          |
+          +-- H1
+          +-- INPUT
+          +-- BUTTON
+          +-- P
+          +-- SCRIPT`);
+
+        document.getElementById("event-code").innerHTML =
+            codeBlock("Event Handling Example", `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Event Handling</title>
+
+    <style>
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Method 1: onclick attribute -->
+
+    <button onclick="showMessage()">
+
+        Button 1
+
+    </button>
+
+    <!-- Method 2: addEventListener -->
+
+    <button id="btn">
+
+        Button 2
+
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+
+        function showMessage() {
+
+            document.getElementById("result")
+                .textContent = "Button 1 clicked";
+
+        }
+
+        document.getElementById("btn")
+            .addEventListener("click", function () {
+
+                document.getElementById("result")
+                    .textContent = "Button 2 clicked";
+
+            });
+
+    <\/script>
+
+</body>
+
+</html>`);
 
         /* =========================================
            RENDER ROADMAP
@@ -1351,25 +3407,35 @@ button.addEventListener("click", function () {
                 <a class="card" href="#q${index + 1}">
 
                     <span class="badge">
+
                         QUESTION ${number(index + 1)}
+
                     </span>
 
-                    <h3>${escapeHTML(question.title)}</h3>
+                    <h3>
 
-                    <small>
-                        HTML · CSS · JavaScript
-                    </small>
+                        ${escapeHTML(question.title)}
 
-                    <p style="color:#3157d5;">
-                        Explore Question →
+                    </h3>
+
+                    <p class="muted">
+
+                        ${escapeHTML(question.concepts)}
+
                     </p>
+
+                    <strong style="color: #3157d5;">
+
+                        Explore Question →
+
+                    </strong>
 
                 </a>
 
             `).join("");
 
         /* =========================================
-           RENDER QUESTIONS
+           RENDER SOLVED QUESTIONS
         ========================================= */
 
         document.getElementById("questions").innerHTML =
@@ -1378,69 +3444,103 @@ button.addEventListener("click", function () {
                 <article id="q${index + 1}">
 
                     <span class="badge">
+
                         QUESTION ${number(index + 1)}
                         · ${question.difficulty}
+
                     </span>
 
-                    <h2>${escapeHTML(question.title)}</h2>
+                    <h2>
+
+                        ${escapeHTML(question.title)}
+
+                    </h2>
+
+                    <p class="muted">
+
+                        <strong>Concepts:</strong>
+
+                        ${escapeHTML(question.concepts)}
+
+                    </p>
 
                     <h3>Problem Statement</h3>
 
-                    <p>${escapeHTML(question.problem)}</p>
+                    <p>
+
+                        ${escapeHTML(question.problem)}
+
+                    </p>
 
                     <div class="requirements">
 
                         <h3>Requirements</h3>
 
                         <p>
+
                             <strong>HTML Task:</strong>
+
                             ${escapeHTML(question.htmlTask)}
+
                         </p>
 
                         <p>
+
                             <strong>CSS Task:</strong>
+
                             ${escapeHTML(question.cssTask)}
+
                         </p>
 
                         <p>
+
                             <strong>JavaScript Task:</strong>
+
                             ${escapeHTML(question.jsTask)}
+
                         </p>
 
                     </div>
 
-                    <h3>Starter Code</h3>
+                    <h3>Step-by-Step Approach</h3>
 
-                    ${codeBlock(
-                        "Starter HTML",
-                        question.starterHTML
-                    )}
+                    <ol>
 
-                    ${codeBlock(
-                        "Starter CSS",
-                        "/* TODO: Apply the required styles. */"
-                    )}
+                        ${question.steps.map(step => `
 
-                    ${codeBlock(
-                        "Starter JavaScript",
-                        "// TODO: Complete the required functionality."
-                    )}
+                            <li>${escapeHTML(step)}</li>
 
-                    <h3>Solution</h3>
+                        `).join("")}
 
-                    <details>
+                    </ol>
 
-                        <summary style="cursor:pointer;font-weight:700;">
-                            View HTML, CSS & JavaScript Solution
+                    <h3>Complete HTML Program</h3>
+
+                    <p>
+
+                        HTML, CSS and JavaScript are combined
+                        into one file. Copy the complete code
+                        and open it in a browser.
+
+                    </p>
+
+                    <details open>
+
+                        <summary>
+
+                            View Complete Solution
+
                         </summary>
 
-                        <br>
+                        ${codeBlock(
 
-                        ${codeBlock("index.html", question.html)}
+                            "program" +
+                            number(index + 1) +
+                            ".html",
 
-                        ${codeBlock("index.css", question.css)}
+                            question.code
 
-                        ${codeBlock("index.js", question.js)}
+                        )}
 
                     </details>
 
@@ -1449,13 +3549,19 @@ button.addEventListener("click", function () {
                     <div class="preview">
 
                         <div class="preview-header">
+
                             Interactive Browser Output
+
                         </div>
 
                         <iframe
+
                             id="preview-${index}"
+
                             title="${escapeHTML(question.title)}"
+
                             sandbox="allow-scripts">
+
                         </iframe>
 
                     </div>
@@ -1463,7 +3569,9 @@ button.addEventListener("click", function () {
                     <h3>Explanation</h3>
 
                     <p>
+
                         ${escapeHTML(question.explanation)}
+
                     </p>
 
                     <h3>Expected Test Cases</h3>
@@ -1473,11 +3581,17 @@ button.addEventListener("click", function () {
                         <table>
 
                             <thead>
+
                                 <tr>
+
                                     <th>Test Case</th>
+
                                     <th>Input / Action</th>
+
                                     <th>Expected Output</th>
+
                                 </tr>
+
                             </thead>
 
                             <tbody>
@@ -1486,9 +3600,19 @@ button.addEventListener("click", function () {
                                     (test, testIndex) => `
 
                                     <tr>
-                                        <td>${testIndex + 1}</td>
-                                        <td>${escapeHTML(test[0])}</td>
-                                        <td>${escapeHTML(test[1])}</td>
+
+                                        <td>
+                                            ${testIndex + 1}
+                                        </td>
+
+                                        <td>
+                                            ${escapeHTML(test[0])}
+                                        </td>
+
+                                        <td>
+                                            ${escapeHTML(test[1])}
+                                        </td>
+
                                     </tr>
 
                                 `).join("")}
@@ -1514,63 +3638,19 @@ button.addEventListener("click", function () {
             `).join("");
 
         /* =========================================
-           INTERACTIVE LIVE PREVIEWS
+           LOAD INTERACTIVE PREVIEWS
         ========================================= */
 
         questions.forEach((question, index) => {
 
-            const previewDocument = `
-                <!DOCTYPE html>
-
-                <html lang="en">
-
-                <head>
-
-                    <meta charset="UTF-8">
-
-                    <meta
-                        name="viewport"
-                        content="width=device-width, initial-scale=1.0">
-
-                    <style>
-
-                        body {
-                            font-family: Arial, sans-serif;
-                            padding: 20px;
-                            color: #17213b;
-                        }
-
-                        * {
-                            box-sizing: border-box;
-                        }
-
-                        ${question.css}
-
-                    </style>
-
-                </head>
-
-                <body>
-
-                    ${question.html}
-
-                    <script>
-                        ${question.js}
-                    <\/script>
-
-                </body>
-
-                </html>
-            `;
-
             document.getElementById(
                 "preview-" + index
-            ).srcdoc = previewDocument;
+            ).srcdoc = question.code;
 
         });
 
         /* =========================================
-           RENDER HOMEWORK
+           RENDER HOMEWORK QUESTIONS
         ========================================= */
 
         document.getElementById("homework-grid").innerHTML =
@@ -1579,32 +3659,51 @@ button.addEventListener("click", function () {
                 <div class="card">
 
                     <span class="badge">
+
                         TASK ${number(index + 1)}
                         · ${question.level}
+
                     </span>
 
-                    <h3>${escapeHTML(question.title)}</h3>
+                    <h3>
+
+                        ${escapeHTML(question.title)}
+
+                    </h3>
 
                     <p>
+
                         <strong>HTML:</strong>
+
                         ${escapeHTML(question.html)}
+
                     </p>
 
                     <p>
+
                         <strong>CSS:</strong>
+
                         ${escapeHTML(question.css)}
+
                     </p>
 
                     <p>
+
                         <strong>JavaScript:</strong>
+
                         ${escapeHTML(question.js)}
+
                     </p>
 
                     <div class="requirements">
 
                         <strong>Expected Output</strong>
 
-                        <p>${escapeHTML(question.expected)}</p>
+                        <p>
+
+                            ${escapeHTML(question.expected)}
+
+                        </p>
 
                     </div>
 
@@ -1623,13 +3722,34 @@ button.addEventListener("click", function () {
             `).join("");
 
         /* =========================================
-           COPY CODE FUNCTION
+           RENDER REVISION CHECKLIST
+        ========================================= */
+
+        document.getElementById("revision-checklist").innerHTML =
+            checklist.map(item => `
+
+                <label class="completion">
+
+                    <input
+                        type="checkbox"
+                        class="revision-check">
+
+                    ${escapeHTML(item)}
+
+                </label>
+
+            `).join("");
+
+        /* =========================================
+           COPY CODE
         ========================================= */
 
         async function copyCode(button) {
 
-            const code = button.parentElement
-                .nextElementSibling.textContent;
+            const block =
+                button.parentElement.nextElementSibling;
+
+            const code = block.textContent;
 
             try {
 
@@ -1638,23 +3758,27 @@ button.addEventListener("click", function () {
                 button.textContent = "Copied ✓";
 
                 setTimeout(() => {
-                    button.textContent = "Copy code";
+
+                    button.textContent = "Copy Code";
+
                 }, 2000);
 
             } catch (error) {
 
-                const range = document.createRange();
+                const range =
+                    document.createRange();
 
-                range.selectNodeContents(
-                    button.parentElement.nextElementSibling
-                );
+                range.selectNodeContents(block);
 
-                const selection = window.getSelection();
+                const selection =
+                    window.getSelection();
 
                 selection.removeAllRanges();
+
                 selection.addRange(range);
 
-                button.textContent = "Press Ctrl+C";
+                button.textContent =
+                    "Selected — Press Ctrl+C";
 
             }
 
@@ -1672,13 +3796,17 @@ button.addEventListener("click", function () {
         ) {
 
             const boxes = [
+
                 ...document.querySelectorAll(selector)
+
             ];
 
             try {
 
                 const saved = JSON.parse(
+
                     localStorage.getItem(storageKey) || "[]"
+
                 );
 
                 boxes.forEach((box, index) => {
@@ -1688,18 +3816,26 @@ button.addEventListener("click", function () {
                 });
 
             } catch (error) {
-                // Continue without saved progress.
+
+                // Continue if storage is unavailable.
+
             }
 
             function update() {
 
                 const completed = boxes.filter(
+
                     box => box.checked
+
                 ).length;
 
-                document.getElementById(textId).textContent =
+                document.getElementById(textId)
+                    .textContent =
+
                     "Completed: " +
-                    completed + " / " + boxes.length;
+                    completed +
+                    " / " +
+                    boxes.length;
 
                 if (progressId) {
 
@@ -1707,6 +3843,7 @@ button.addEventListener("click", function () {
                         document.getElementById(progressId);
 
                     progress.max = boxes.length;
+
                     progress.value = completed;
 
                 }
@@ -1714,14 +3851,21 @@ button.addEventListener("click", function () {
                 try {
 
                     localStorage.setItem(
+
                         storageKey,
+
                         JSON.stringify(
+
                             boxes.map(box => box.checked)
+
                         )
+
                     );
 
                 } catch (error) {
-                    // Storage may be unavailable.
+
+                    // Continue without saved progress.
+
                 }
 
             }
@@ -1737,18 +3881,57 @@ button.addEventListener("click", function () {
         }
 
         setupProgress(
+
             ".question-check",
-            "mietw-ui1-questions",
+
+            "mietw-ui1-fundamentals-questions",
+
             "progress-text",
+
             "progress"
+
         );
 
         setupProgress(
+
             ".homework-check",
-            "mietw-ui1-homework",
+
+            "mietw-ui1-fundamentals-homework",
+
             "homework-progress",
+
             null
+
         );
+
+        setupProgress(
+
+            ".revision-check",
+
+            "mietw-ui1-fundamentals-revision",
+
+            "revision-progress",
+
+            null
+
+        );
+
+        /* =========================================
+           PRINT NOTES
+        ========================================= */
+
+        function printPage() {
+
+            document.querySelectorAll("details")
+                .forEach(detail => {
+
+                    detail.open = true;
+
+                });
+
+            window.print();
+
+        }
 
     </script>
 
