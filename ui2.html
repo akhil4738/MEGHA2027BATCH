@@ -1,3940 +1,655 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>UI & AI Day 01 | MIETW</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <style>
-
-        :root {
-            --primary: #3157d5;
-            --dark: #142344;
-            --text: #17213b;
-            --muted: #71809b;
-            --border: #e7ebf3;
-            --bg: #f5f7fc;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 20px;
-        }
-
-        body {
-            margin: 0;
-            font: 15px/1.75 "DM Sans", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-        }
-
-        h1, h2, h3, h4 {
-            font-family: "Manrope", sans-serif;
-        }
-
-        h2, h3, h4 {
-            color: var(--dark);
-        }
-
-        a {
-            color: var(--primary);
-        }
-
-        /* HEADER */
-
-        .hero {
-            color: white;
-            padding: 48px 20px 85px;
-            background:
-                radial-gradient(
-                    circle,
-                    #ffffff12 0 2px,
-                    transparent 3px
-                ) 0 0 / 28px 28px,
-                linear-gradient(
-                    120deg,
-                    #101a35,
-                    #1b397b 58%,
-                    #3157c8
-                );
-        }
-
-        .hero-inner {
-            max-width: 1120px;
-            margin: auto;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .brand-logo {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: #ffffff20;
-            border: 1px solid #ffffff30;
-            font-size: 24px;
-            font-weight: 800;
-        }
-
-        .brand-caption {
-            font-size: 12px;
-            color: #d4defb;
-        }
-
-        .home {
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .eyebrow {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-top: 20px;
-        }
-
-        .hero h1 {
-            font-size: clamp(30px, 5vw, 50px);
-            line-height: 1.2;
-            margin: 12px 0;
-            font-weight: 800;
-        }
-
-        .hero p {
-            color: #d4defb;
-            max-width: 800px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 22px 0;
-        }
-
-        .tags span {
-            border: 1px solid #ffffff35;
-            border-radius: 30px;
-            padding: 6px 14px;
-            background: #ffffff12;
-            font-size: 12px;
-        }
-
-        .hero-btn {
-            display: inline-block;
-            padding: 11px 18px;
-            border-radius: 9px;
-            background: white;
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 700;
-            margin: 4px;
-        }
-
-        /* MAIN CONTENT */
-
-        main {
-            width: min(1120px, calc(100% - 32px));
-            margin: -35px auto 0;
-            position: relative;
-        }
-
-        section,
-        article {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 25px #192a5408;
-        }
-
-        article {
-            border-top: 3px solid #a8b8ec;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-            gap: 16px;
-        }
-
-        .card {
-            border: 1px solid var(--border);
-            border-top: 3px solid #a8b8ec;
-            border-radius: 14px;
-            padding: 20px;
-            text-decoration: none;
-            color: var(--dark);
-            background: white;
-            min-width: 0;
-            transition: 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px #192a5412;
-        }
-
-        .active-card {
-            border: 2px solid var(--primary);
-            background: #f8faff;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #eef2ff;
-            color: var(--primary);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 6px;
-        }
-
-        .muted {
-            color: var(--muted);
-        }
-
-        .requirements {
-            padding: 16px 20px;
-            border-radius: 10px;
-            background: #eff6ff;
-            border-left: 4px solid var(--primary);
-            margin: 14px 0;
-        }
-
-        .requirements h3 {
-            margin-top: 0;
-        }
-
-        .note {
-            background: #fff7ed;
-            border-left: 4px solid #ea580c;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        /* CODE BLOCKS */
-
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: #25324b;
-            color: white;
-            padding: 10px 14px;
-            border-radius: 10px 10px 0 0;
-            font-size: 12px;
-        }
-
-        pre {
-            margin: 0 0 20px;
-            padding: 20px;
-            background: #172033;
-            color: #e5e7eb;
-            border-radius: 0 0 10px 10px;
-            overflow-x: auto;
-            font-size: 13px;
-            line-height: 1.7;
-            tab-size: 4;
-        }
-
-        button {
-            border: none;
-            border-radius: 8px;
-            background: var(--primary);
-            color: white;
-            padding: 9px 15px;
-            cursor: pointer;
-            font: inherit;
-        }
-
-        button:hover {
-            filter: brightness(0.92);
-        }
-
-        .copy-btn {
-            background: #ffffff18;
-            font-size: 12px;
-        }
-
-        details {
-            margin: 16px 0;
-        }
-
-        summary {
-            cursor: pointer;
-            font-weight: 700;
-            padding: 12px;
-            background: #f1f5f9;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-
-        /* LIVE PREVIEW */
-
-        .preview {
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .preview-header {
-            background: #f1f5f9;
-            padding: 10px 16px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        iframe {
-            width: 100%;
-            height: 320px;
-            border: none;
-            background: white;
-            display: block;
-        }
-
-        /* TABLES */
-
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-            margin: 15px 0;
-        }
-
-        th,
-        td {
-            border: 1px solid var(--border);
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background: #eff6ff;
-            color: var(--primary);
-        }
-
-        tr:nth-child(even) {
-            background: #f8fafc;
-        }
-
-        /* PROGRESS */
-
-        .completion {
-            display: block;
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 18px;
-        }
-
-        input[type="checkbox"] {
-            accent-color: var(--primary);
-            cursor: pointer;
-        }
-
-        progress {
-            width: 100%;
-            height: 12px;
-            accent-color: var(--primary);
-        }
-
-        footer {
-            padding: 30px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        :focus-visible {
-            outline: 3px solid #7c9bff;
-            outline-offset: 3px;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 600px) {
-
-            section,
-            article {
-                padding: 18px;
-            }
-
-            .hero {
-                padding: 30px 18px 65px;
-            }
-
-            pre {
-                padding: 14px;
-                font-size: 12px;
-            }
-
-            .code-header {
-                flex-wrap: wrap;
-            }
-
-        }
-
-        @media print {
-
-            .hero {
-                background: white;
-                color: black;
-                padding: 10px;
-            }
-
-            .hero p,
-            .brand-caption {
-                color: black;
-            }
-
-            button,
-            .home,
-            .hero-btn,
-            .completion,
-            progress,
-            .preview {
-                display: none;
-            }
-
-            main {
-                margin: 0;
-                width: 100%;
-            }
-
-            pre {
-                white-space: pre-wrap;
-                background: #eeeeee;
-                color: black;
-            }
-
-            section,
-            article {
-                box-shadow: none;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            * {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-
-        }
-
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI &amp; AI Day 02 | MIETW</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;background:#f5f7fc;color:#192947;font:16px/1.65 "DM Sans",system-ui,sans-serif}
+header{background:radial-gradient(#ffffff13 1.5px,transparent 2px) 0 0/26px 26px,linear-gradient(115deg,#101a35,#1b397b 60%,#3157c8);color:white;padding:32px 0 72px}
+main,.wrap{width:min(1120px,92%);margin:auto}
+main{margin-top:-36px}
+.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{background:#ffffff1c;border:1px solid #ffffff40;padding:4px 14px;border-radius:12px;font-size:25px}
+small,header p{display:block;color:#d9e4ff}
+.home{margin-left:auto;color:white}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.22;letter-spacing:-.025em;margin:12px 0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px)}
+header p{max-width:700px;font-size:17px}
+header strong{display:block;margin-top:34px;letter-spacing:2px;font-size:12px;color:#c1d4ff}
+a{color:#264ecb;text-underline-offset:4px}
+nav{margin-top:24px}
+nav a,button{border:none;background:white;color:#162750;font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:9px;cursor:pointer;text-decoration:none}
+button{color:white;background:#3157d5}
+nav a:hover,button:hover{filter:brightness(.92)}
+section,article{background:white;border:1px solid #e0e6f2;border-radius:18px;padding:clamp(16px,3vw,32px);margin-bottom:24px;box-shadow:0 8px 25px #192a5408}
+article{border-top:3px solid #9cb4ff}
+.grid,.plan,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.plan{grid-template-columns:repeat(3,1fr)}
+.pair{grid-template-columns:1fr 1fr;gap:22px}
+.grid>*,.plan>*,.pair>*{min-width:0}
+.card{display:block;border:1px solid #dae2f3;border-radius:13px;padding:18px;color:inherit;text-decoration:none}
+a.card:hover,.here{border-color:#3157d5;background:#f4f7ff;box-shadow:inset 0 0 0 1px #3157d5}
+.tag{display:inline-block;padding:4px 10px;background:#edf2ff;color:#254dc4;font-size:12px;letter-spacing:.06em;font-weight:750;border-radius:6px}
+.card p,.muted{color:#526480;font-size:15px}
+.card b{color:#2851cb}
+.req,label,.note,summary{display:block;padding:12px 16px;background:#f0f5ff;border-radius:9px;margin:10px 0}
+.req{border-left:4px solid #3157d5}
+.req p{margin:6px 0}
+.req b{display:inline-block;min-width:96px;color:#2547a1}
+.note{background:#ffF6e6;border-left:4px solid #e28724}
+label,summary{cursor:pointer;font-weight:600}
+label{background:#f6f8fc;font-size:15px}
+input,progress{accent-color:#3157d5}
+input{width:17px;height:17px;vertical-align:middle;margin-right:8px}
+label:has(:checked){background:#e6f8f1;color:#10634c}
+progress{display:block;width:100%;height:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid #dee6f4;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{color:#2349b7;background:#f0f5ff}
+code{font-size:.92em;overflow-wrap:anywhere}
+.bar{background:#25324b;color:white;padding:8px 14px;border-radius:10px 10px 0 0;font-size:14px;justify-content:space-between}
+.bar button{background:#ffffff20;padding:6px 12px}
+pre{background:#172033;color:#eff4ff;padding:18px;margin:0;overflow:auto;border-radius:0 0 10px 10px;font-size:14px;line-height:1.6}
+iframe{width:100%;height:320px;border:1px solid #dce4f3;border-radius:12px}
+footer{text-align:center;padding:34px;color:#526480}
+:focus-visible{outline:3px solid #88a7fa;outline-offset:3px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.pair,.plan{grid-template-columns:1fr}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}nav a{padding:9px}.home{margin:0}td,th{padding:7px;font-size:14px}.req b{display:block}}
+@media print{header,pre,.bar,header p,header strong,small{background:white;color:black}header{padding:0}main{margin:0;width:100%}button,nav,iframe,.home,progress,.screen{display:none}pre{white-space:pre-wrap;font-size:10pt}article{break-before:page}.pair,.grid,.plan{display:block}section,article{box-shadow:none;padding:0;border:none}tr,.card,.req{break-inside:avoid}}
+</style>
 </head>
-
 <body>
-
-    <!-- HEADER -->
-
-    <header class="hero">
-
-        <div class="hero-inner">
-
-            <div class="brand">
-
-                <div class="brand-logo">M</div>
-
-                <div>
-
-                    <strong>MIETW</strong>
-
-                    <div class="brand-caption">
-                        Final Year Learning Hub
-                    </div>
-
-                </div>
-
-            </div>
-
-            <a class="home" href="index.html">
-                ← Learning Hub
-            </a>
-
-            <div class="eyebrow">
-                UI & AI · DAY 01 · FUNDAMENTALS
-            </div>
-
-            <h1>HTML, CSS & JavaScript Fundamentals</h1>
-
-            <p>
-                Learn essential web development concepts,
-                HTML elements, CSS styling, JavaScript functions,
-                DOM manipulation and event handling through
-                placement-oriented coding exercises.
-            </p>
-
-            <div class="tags">
-
-                <span>HTML5</span>
-
-                <span>CSS3</span>
-
-                <span>JavaScript</span>
-
-                <span>DOM Manipulation</span>
-
-                <span>Event Handling</span>
-
-                <span>Beginner Level</span>
-
-            </div>
-
-            <a class="hero-btn" href="#learning-plan">
-                Learning Plan
-            </a>
-
-            <a class="hero-btn" href="#roadmap">
-                Coding Questions ↓
-            </a>
-
-            <a class="hero-btn" href="#homework">
-                Homework →
-            </a>
-
-        </div>
-
-    </header>
-
-    <main>
-
-        <!-- THREE DAY LEARNING PLAN -->
-
-        <section id="learning-plan">
-
-            <h2>Three-Day Web UI Learning Plan</h2>
-
-            <p>
-                A progressive learning approach from fundamental
-                concepts to practical placement assessments.
-            </p>
-
-            <div class="grid">
-
-                <div class="card active-card">
-
-                    <span class="badge">
-                        DAY 01 · CURRENT LESSON
-                    </span>
-
-                    <h3>Web UI Fundamentals</h3>
-
-                    <p>
-                        HTML elements, attributes, forms,
-                        CSS selectors, box model, JavaScript
-                        variables, functions, DOM and basic events.
-                    </p>
-
-                    <a href="#roadmap">
-                        Start Learning →
-                    </a>
-
-                </div>
-
-                <div class="card">
-
-                    <span class="badge">
-                        DAY 02
-                    </span>
-
-                    <h3>Interactive Web Components</h3>
-
-                    <p>
-                        Form validation, character counters,
-                        radio buttons, checkboxes, password
-                        visibility and dynamic styling.
-                    </p>
-
-                    <span class="muted">
-                        Upcoming Lesson · ui2.html
-                    </span>
-
-                </div>
-
-                <div class="card">
-
-                    <span class="badge">
-                        DAY 03
-                    </span>
-
-                    <h3>Advanced UI & Mock Assessment</h3>
-
-                    <p>
-                        Dynamic lists, image switching,
-                        calculators, search filters,
-                        interactive components and
-                        assessment-style code completion.
-                    </p>
-
-                    <span class="muted">
-                        Upcoming Lesson · ui3.html
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ASSESSMENT PATTERN -->
-
-        <section>
-
-            <span class="badge">
-                PLACEMENT PREPARATION
-            </span>
-
-            <h2>Understanding Web UI Coding Assessments</h2>
-
-            <p>
-                Web UI coding assessments may provide partially
-                completed HTML, CSS and JavaScript code.
-                Students must understand the existing code
-                and implement the specified requirements.
-            </p>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Technology</th>
-                            <th>Typical Requirements</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>HTML</td>
-                            <td>
-                                Add missing elements, IDs,
-                                classes and attributes.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>CSS</td>
-                            <td>
-                                Apply colors, borders, dimensions,
-                                spacing and alignment.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>JavaScript</td>
-                            <td>
-                                Complete functions, handle events,
-                                read input and update elements.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="note">
-
-                <strong>Assessment Guidelines</strong>
-
-                <ol>
-
-                    <li>
-                        Read all requirements carefully.
-                    </li>
-
-                    <li>
-                        Do not rename existing IDs or classes
-                        unless instructed.
-                    </li>
-
-                    <li>
-                        Use the exact CSS property values
-                        mentioned in the question.
-                    </li>
-
-                    <li>
-                        Complete the required JavaScript logic.
-                    </li>
-
-                    <li>
-                        Match the expected output exactly.
-                    </li>
-
-                    <li>
-                        Test the functionality before submission.
-                    </li>
-
-                </ol>
-
-            </div>
-
-            <p class="muted">
-                The exercises are reconstructed from publicly
-                reported placement assessment patterns.
-                They are not authenticated original examination
-                questions.
-            </p>
-
-        </section>
-
-        <!-- HTML THEORY -->
-
-        <section id="html-notes">
-
-            <span class="badge">
-                PART 01 · HTML
-            </span>
-
-            <h2>Introduction to HTML</h2>
-
-            <p>
-                HTML stands for HyperText Markup Language.
-                It defines the structure and content of a web page.
-                HTML uses elements and attributes to represent
-                headings, paragraphs, images, links, forms,
-                tables and other content.
-            </p>
-
-            <h3>Basic HTML Elements</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Element</th>
-                            <th>Purpose</th>
-                            <th>Example</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="html-elements"></tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Important HTML Attributes</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Attribute</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>id</td>
-                            <td>
-                                Uniquely identifies an element.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>class</td>
-                            <td>
-                                Groups elements for styling
-                                or JavaScript selection.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>type</td>
-                            <td>
-                                Specifies the type of input
-                                or button.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>name</td>
-                            <td>
-                                Identifies form fields and
-                                groups radio buttons.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>value</td>
-                            <td>
-                                Specifies the value of a
-                                form element.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>placeholder</td>
-                            <td>
-                                Displays a hint inside an input.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>required</td>
-                            <td>
-                                Makes a supported form field
-                                mandatory.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>maxlength</td>
-                            <td>
-                                Restricts the length of text input.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>src</td>
-                            <td>
-                                Specifies an image or resource URL.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>alt</td>
-                            <td>
-                                Provides alternative image text.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>href</td>
-                            <td>
-                                Specifies a hyperlink destination.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>for</td>
-                            <td>
-                                Associates a label with an input ID.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>HTML Input Types</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Input Type</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>text</td>
-                            <td>Accepts normal text.</td>
-                        </tr>
-
-                        <tr>
-                            <td>password</td>
-                            <td>Masks entered characters.</td>
-                        </tr>
-
-                        <tr>
-                            <td>email</td>
-                            <td>Accepts an email address.</td>
-                        </tr>
-
-                        <tr>
-                            <td>number</td>
-                            <td>Accepts numeric input.</td>
-                        </tr>
-
-                        <tr>
-                            <td>radio</td>
-                            <td>Selects one option in a group.</td>
-                        </tr>
-
-                        <tr>
-                            <td>checkbox</td>
-                            <td>Selects independent options.</td>
-                        </tr>
-
-                        <tr>
-                            <td>date</td>
-                            <td>Accepts a date.</td>
-                        </tr>
-
-                        <tr>
-                            <td>submit</td>
-                            <td>Submits a form.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Block-Level and Inline Elements</h3>
-
-            <div class="grid">
-
-                <div class="card">
-
-                    <h3>Block-Level Elements</h3>
-
-                    <p>
-                        Normally start on a new line and
-                        occupy the available width.
-                    </p>
-
-                    <p>
-                        Examples: div, p, h1, section,
-                        header, footer.
-                    </p>
-
-                </div>
-
-                <div class="card">
-
-                    <h3>Inline Elements</h3>
-
-                    <p>
-                        Normally remain within the current
-                        line of text.
-                    </p>
-
-                    <p>
-                        Examples: span, a, strong, em.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CSS THEORY -->
-
-        <section id="css-notes">
-
-            <span class="badge">
-                PART 02 · CSS
-            </span>
-
-            <h2>Introduction to CSS</h2>
-
-            <p>
-                CSS stands for Cascading Style Sheets.
-                It controls the appearance and layout
-                of HTML elements.
-            </p>
-
-            <h3>Types of CSS</h3>
-
-            <div class="grid">
-
-                <div class="card">
-
-                    <h3>Inline CSS</h3>
-
-                    <p>
-                        CSS written directly inside an
-                        element using the style attribute.
-                    </p>
-
-                </div>
-
-                <div class="card">
-
-                    <h3>Internal CSS</h3>
-
-                    <p>
-                        CSS written inside the style element
-                        in an HTML document.
-                    </p>
-
-                </div>
-
-                <div class="card">
-
-                    <h3>External CSS</h3>
-
-                    <p>
-                        CSS written in a separate file
-                        and linked to the HTML document.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <h3>CSS Selectors</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Selector</th>
-                            <th>Example</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Element</td>
-                            <td>p</td>
-                            <td>Selects all paragraphs.</td>
-                        </tr>
-
-                        <tr>
-                            <td>ID</td>
-                            <td>#result</td>
-                            <td>Selects the matching ID.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Class</td>
-                            <td>.card</td>
-                            <td>Selects matching classes.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Universal</td>
-                            <td>*</td>
-                            <td>Selects all elements.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Grouping</td>
-                            <td>h1, p</td>
-                            <td>Selects multiple element types.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Descendant</td>
-                            <td>.card p</td>
-                            <td>Selects paragraphs inside cards.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Pseudo-class</td>
-                            <td>button:hover</td>
-                            <td>Selects hovered buttons.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Important CSS Properties</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Property</th>
-                            <th>Example Value</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>color</td>
-                            <td>blue</td>
-                            <td>Text color.</td>
-                        </tr>
-
-                        <tr>
-                            <td>background-color</td>
-                            <td>lightblue</td>
-                            <td>Background color.</td>
-                        </tr>
-
-                        <tr>
-                            <td>font-size</td>
-                            <td>18px</td>
-                            <td>Text size.</td>
-                        </tr>
-
-                        <tr>
-                            <td>font-weight</td>
-                            <td>bold</td>
-                            <td>Text thickness.</td>
-                        </tr>
-
-                        <tr>
-                            <td>text-align</td>
-                            <td>center</td>
-                            <td>Horizontal text alignment.</td>
-                        </tr>
-
-                        <tr>
-                            <td>width</td>
-                            <td>200px</td>
-                            <td>Element width.</td>
-                        </tr>
-
-                        <tr>
-                            <td>height</td>
-                            <td>100px</td>
-                            <td>Element height.</td>
-                        </tr>
-
-                        <tr>
-                            <td>margin</td>
-                            <td>10px</td>
-                            <td>Outside spacing.</td>
-                        </tr>
-
-                        <tr>
-                            <td>padding</td>
-                            <td>15px</td>
-                            <td>Inside spacing.</td>
-                        </tr>
-
-                        <tr>
-                            <td>border</td>
-                            <td>1px solid black</td>
-                            <td>Element boundary.</td>
-                        </tr>
-
-                        <tr>
-                            <td>border-radius</td>
-                            <td>8px</td>
-                            <td>Rounded corners.</td>
-                        </tr>
-
-                        <tr>
-                            <td>display</td>
-                            <td>flex</td>
-                            <td>Layout behavior.</td>
-                        </tr>
-
-                        <tr>
-                            <td>justify-content</td>
-                            <td>center</td>
-                            <td>Flex main-axis alignment.</td>
-                        </tr>
-
-                        <tr>
-                            <td>align-items</td>
-                            <td>center</td>
-                            <td>Flex cross-axis alignment.</td>
-                        </tr>
-
-                        <tr>
-                            <td>gap</td>
-                            <td>10px</td>
-                            <td>Space between layout items.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>CSS Box Model</h3>
-
-            <p>
-                Every HTML element is represented as a
-                rectangular box consisting of content,
-                padding, border and margin.
-            </p>
-
-            <div style="
-                background: #fde68a;
-                padding: 20px;
-                text-align: center;
-                border-radius: 10px;">
-
-                Margin
-
-                <div style="
-                    background: #93c5fd;
-                    padding: 20px;
-                    margin-top: 10px;">
-
-                    Border
-
-                    <div style="
-                        background: #bbf7d0;
-                        padding: 20px;
-                        margin-top: 10px;">
-
-                        Padding
-
-                        <div style="
-                            background: white;
-                            border: 1px dashed #64748b;
-                            padding: 20px;
-                            margin-top: 10px;">
-
-                            Content
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="note">
-
-                With the default content-box model:
-
-                <br>
-
-                <strong>
-                    Total width = content width + left/right
-                    padding + left/right border + left/right margin
-                </strong>
-
-                <br><br>
-
-                Example:
-
-                <br>
-
-                Width = 200px, padding = 10px,
-                border = 2px and margin = 5px.
-
-                <br>
-
-                Total horizontal space = 200 + 20 + 4 + 10
-                = 234px.
-
-            </div>
-
-        </section>
-
-        <!-- JAVASCRIPT THEORY -->
-
-        <section id="javascript-notes">
-
-            <span class="badge">
-                PART 03 · JAVASCRIPT
-            </span>
-
-            <h2>Introduction to JavaScript</h2>
-
-            <p>
-                JavaScript is a programming language used to
-                add interactivity and dynamic behavior to web pages.
-                It can read input, perform calculations,
-                handle events and modify HTML and CSS.
-            </p>
-
-            <h3>Variables</h3>
-
-            <div id="variable-code"></div>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Keyword</th>
-                            <th>Description</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>var</td>
-                            <td>
-                                Function-scoped variable declaration.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>let</td>
-                            <td>
-                                Block-scoped variable that can
-                                be reassigned.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>const</td>
-                            <td>
-                                Block-scoped binding that cannot
-                                be reassigned.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>JavaScript Data Types</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Data Type</th>
-                            <th>Example</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Number</td>
-                            <td>10, 25.5</td>
-                        </tr>
-
-                        <tr>
-                            <td>String</td>
-                            <td>"Hello"</td>
-                        </tr>
-
-                        <tr>
-                            <td>Boolean</td>
-                            <td>true, false</td>
-                        </tr>
-
-                        <tr>
-                            <td>Undefined</td>
-                            <td>let x;</td>
-                        </tr>
-
-                        <tr>
-                            <td>Null</td>
-                            <td>let x = null;</td>
-                        </tr>
-
-                        <tr>
-                            <td>Array</td>
-                            <td>[10, 20, 30]</td>
-                        </tr>
-
-                        <tr>
-                            <td>Object</td>
-                            <td>{name: "Student"}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Operators</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Category</th>
-                            <th>Operators</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Arithmetic</td>
-                            <td>+, -, *, /, %, **</td>
-                        </tr>
-
-                        <tr>
-                            <td>Comparison</td>
-                            <td>
-                                ==, ===, !=, !==,
-                                &gt;, &lt;, &gt;=, &lt;=
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Logical</td>
-                            <td>&amp;&amp;, ||, !</td>
-                        </tr>
-
-                        <tr>
-                            <td>Assignment</td>
-                            <td>=, +=, -=, *=, /=</td>
-                        </tr>
-
-                        <tr>
-                            <td>Increment / Decrement</td>
-                            <td>++, --</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Conditional Statements and Functions</h3>
-
-            <div id="function-code"></div>
-
-            <h3>Type Conversion</h3>
-
-            <p>
-                HTML input values are normally read as strings.
-                Convert them into numbers before performing
-                arithmetic operations.
-            </p>
-
-            <div id="conversion-code"></div>
-
-            <div class="note">
-
-                <strong>Common Mistake:</strong>
-
-                Adding the strings "10" and "20"
-                produces "1020".
-
-                <br>
-
-                Adding Number("10") and Number("20")
-                produces 30.
-
-                <br>
-
-                Check for empty input before conversion,
-                because Number("") returns 0.
-
-            </div>
-
-        </section>
-
-        <!-- DOM THEORY -->
-
-        <section id="dom-notes">
-
-            <span class="badge">
-                PART 04 · DOM & EVENTS
-            </span>
-
-            <h2>Document Object Model</h2>
-
-            <p>
-                The Document Object Model represents an HTML
-                document as a tree of objects. JavaScript uses
-                the DOM to access and modify web page elements.
-            </p>
-
-            <div id="dom-tree"></div>
-
-            <h3>DOM Selection Methods</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Method</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>getElementById()</td>
-                            <td>Selects an element using its ID.</td>
-                        </tr>
-
-                        <tr>
-                            <td>getElementsByClassName()</td>
-                            <td>Selects elements by class name.</td>
-                        </tr>
-
-                        <tr>
-                            <td>getElementsByTagName()</td>
-                            <td>Selects elements by tag name.</td>
-                        </tr>
-
-                        <tr>
-                            <td>querySelector()</td>
-                            <td>Selects the first CSS selector match.</td>
-                        </tr>
-
-                        <tr>
-                            <td>querySelectorAll()</td>
-                            <td>Selects all CSS selector matches.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>DOM Properties</h3>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Property</th>
-                            <th>Purpose</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>value</td>
-                            <td>Reads or modifies an input value.</td>
-                        </tr>
-
-                        <tr>
-                            <td>textContent</td>
-                            <td>Reads or updates plain text.</td>
-                        </tr>
-
-                        <tr>
-                            <td>innerHTML</td>
-                            <td>Reads or replaces HTML markup.</td>
-                        </tr>
-
-                        <tr>
-                            <td>style</td>
-                            <td>Modifies inline CSS properties.</td>
-                        </tr>
-
-                        <tr>
-                            <td>src</td>
-                            <td>Changes a resource URL.</td>
-                        </tr>
-
-                        <tr>
-                            <td>checked</td>
-                            <td>Reads a selection state.</td>
-                        </tr>
-
-                        <tr>
-                            <td>disabled</td>
-                            <td>Enables or disables a form control.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Event Handling</h3>
-
-            <p>
-                An event is an action that occurs in the browser.
-                JavaScript can execute functions in response
-                to these actions.
-            </p>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Event</th>
-                            <th>When It Occurs</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>click</td>
-                            <td>When an element is clicked.</td>
-                        </tr>
-
-                        <tr>
-                            <td>input</td>
-                            <td>When the user edits an input.</td>
-                        </tr>
-
-                        <tr>
-                            <td>change</td>
-                            <td>When a control's change is committed.</td>
-                        </tr>
-
-                        <tr>
-                            <td>submit</td>
-                            <td>When a form is submitted.</td>
-                        </tr>
-
-                        <tr>
-                            <td>mouseover</td>
-                            <td>When the pointer enters an element.</td>
-                        </tr>
-
-                        <tr>
-                            <td>keydown</td>
-                            <td>When a keyboard key is pressed.</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <h3>Two Ways to Handle a Click Event</h3>
-
-            <div id="event-code"></div>
-
-            <div class="note">
-
-                Prefer textContent when displaying user input
-                as plain text.
-
-                Do not insert untrusted user input into innerHTML.
-
-            </div>
-
-        </section>
-
-        <!-- LEARNING ROADMAP -->
-
-        <section id="roadmap">
-
-            <span class="badge">
-                HANDS-ON CODING
-            </span>
-
-            <h2>Day 01 Coding Questions</h2>
-
-            <p>
-                Complete these questions in sequence.
-                Every program is a standalone HTML document
-                containing HTML, CSS and JavaScript.
-            </p>
-
-            <div class="grid" id="roadmap-grid"></div>
-
-            <p id="progress-text" aria-live="polite"></p>
-
-            <progress id="progress" max="8" value="0">
-            </progress>
-
-        </section>
-
-        <!-- SOLVED QUESTIONS -->
-
-        <div id="questions"></div>
-
-        <!-- QUICK REVISION -->
-
-        <section>
-
-            <span class="badge">
-                QUICK REVISION
-            </span>
-
-            <h2>Common Assessment Mistakes</h2>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Incorrect Approach</th>
-                            <th>Correct Approach</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>getElementById("#result")</td>
-                            <td>getElementById("result")</td>
-                        </tr>
-
-                        <tr>
-                            <td>querySelector("result") for an ID</td>
-                            <td>querySelector("#result")</td>
-                        </tr>
-
-                        <tr>
-                            <td>element.style.background-color</td>
-                            <td>element.style.backgroundColor</td>
-                        </tr>
-
-                        <tr>
-                            <td>Reading input using textContent</td>
-                            <td>Reading input using value</td>
-                        </tr>
-
-                        <tr>
-                            <td>Adding numeric input strings directly</td>
-                            <td>Convert values using Number()</td>
-                        </tr>
-
-                        <tr>
-                            <td>addEventListener("onclick", fn)</td>
-                            <td>addEventListener("click", fn)</td>
-                        </tr>
-
-                        <tr>
-                            <td>addEventListener("click", fn())</td>
-                            <td>addEventListener("click", fn)</td>
-                        </tr>
-
-                        <tr>
-                            <td>Using = for comparison</td>
-                            <td>Using === for strict comparison</td>
-                        </tr>
-
-                        <tr>
-                            <td>Duplicating element IDs</td>
-                            <td>Using unique IDs</td>
-                        </tr>
-
-                        <tr>
-                            <td>Running JS before elements exist</td>
-                            <td>
-                                Place script after HTML elements
-                                or use defer for external scripts.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <!-- HOMEWORK -->
-
-        <section id="homework">
-
-            <span class="badge">
-                INDEPENDENT PRACTICE
-            </span>
-
-            <h2>Homework Questions</h2>
-
-            <p>
-                Complete the following exercises independently.
-                Use a single HTML document for each program.
-                Apply the exact requirements and verify
-                the expected output.
-            </p>
-
-            <div class="grid" id="homework-grid"></div>
-
-            <p id="homework-progress" aria-live="polite"></p>
-
-        </section>
-
-        <!-- DAY 01 CHECKLIST -->
-
-        <section>
-
-            <h2>Day 01 Learning Checklist</h2>
-
-            <div id="revision-checklist"></div>
-
-            <p id="revision-progress" aria-live="polite"></p>
-
-        </section>
-
-        <button onclick="printPage()">
-            Print / Save as PDF
-        </button>
-
-        &nbsp;
-
-        <a href="#">Back to top ↑</a>
-
-    </main>
-
-    <footer>
-        MIETW • UI & AI Day 01 • Learn · Practice · Build
-    </footer>
-
-    <script>
-
-        /* =========================================
-           HTML ELEMENTS
-        ========================================= */
-
-        const htmlElements = [
-
-            ["<h1>", "Main heading", "<h1>Welcome</h1>"],
-
-            ["<p>", "Paragraph", "<p>Hello</p>"],
-
-            ["<div>", "Block container", "<div>Content</div>"],
-
-            ["<span>", "Inline container", "<span>Text</span>"],
-
-            ["<a>", "Hyperlink", '<a href="index.html">Home</a>'],
-
-            ["<img>", "Image", '<img src="photo.jpg" alt="Photo">'],
-
-            ["<input>", "Input field", '<input type="text">'],
-
-            ["<button>", "Clickable button", "<button>Submit</button>"],
-
-            ["<label>", "Input label", '<label for="name">Name</label>'],
-
-            ["<form>", "Form container", '<form id="myForm"></form>'],
-
-            ["<textarea>", "Multiline input", "<textarea></textarea>"],
-
-            ["<select>", "Dropdown list", "<select></select>"],
-
-            ["<option>", "Dropdown option", "<option>Java</option>"],
-
-            ["<ul>", "Unordered list", "<ul><li>HTML</li></ul>"],
-
-            ["<ol>", "Ordered list", "<ol><li>CSS</li></ol>"],
-
-            ["<table>", "Table container", "<table></table>"],
-
-            ["<tr>", "Table row", "<tr></tr>"],
-
-            ["<th>", "Table heading", "<th>Name</th>"],
-
-            ["<td>", "Table data", "<td>Student</td>"],
-
-            ["<header>", "Page or section header", "<header>Title</header>"],
-
-            ["<footer>", "Page or section footer", "<footer>Copyright</footer>"]
-
-        ];
-
-        /* =========================================
-           SOLVED CODING QUESTIONS
-        ========================================= */
-
-        const questions = [
-
-            /* QUESTION 01 */
-
-            {
-                title: "Create and Style a Welcome Card",
-
-                difficulty: "BEGINNER",
-
-                concepts:
-                    "HTML elements, ID selector, class selector, box model",
-
-                problem:
-                    "Create a welcome card containing a heading and paragraph. Apply the required CSS styles and update the heading using JavaScript.",
-
-                htmlTask:
-                    "Create a div with class card, an h2 with ID title and a paragraph.",
-
-                cssTask:
-                    "Set the card width to 280px, padding to 20px, background color to lightblue and border radius to 10px.",
-
-                jsTask:
-                    "Set the heading text to Welcome Students using getElementById() and textContent.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Welcome Card</title>
-
-    <style>
-
-        .card {
-            width: 280px;
-            max-width: 100%;
-            padding: 20px;
-            background-color: lightblue;
-            border: 1px solid steelblue;
-            border-radius: 10px;
-            text-align: center;
-            box-sizing: border-box;
-            margin: 20px auto;
-        }
-
-        #title {
-            color: darkblue;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <div class="card">
-
-        <h2 id="title">Welcome</h2>
-
-        <p>Learn HTML, CSS and JavaScript.</p>
-
-    </div>
-
-    <script>
-
-        document.getElementById("title")
-            .textContent = "Welcome Students";
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The class selector styles the card. The ID selector styles the heading. JavaScript selects the heading using its unique ID and changes its text.",
-
-                steps: [
-
-                    "Create the HTML card structure.",
-
-                    "Apply CSS using the class and ID selectors.",
-
-                    "Select the heading using getElementById().",
-
-                    "Update the heading using textContent."
-
-                ],
-
-                tests: [
-
-                    ["Open the page", "Welcome Students"],
-
-                    ["Inspect card background", "lightblue"],
-
-                    ["Inspect card border radius", "10px"]
-
-                ]
-
-            },
-
-            /* QUESTION 02 */
-
-            {
-                title: "Change Text on Button Click",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "Button, ID, function, onclick, textContent",
-
-                problem:
-                    "Create a paragraph and a button. Change the paragraph text when the button is clicked.",
-
-                htmlTask:
-                    "Create a paragraph with ID message and a button with ID changeBtn.",
-
-                cssTask:
-                    "Set the button background color to blue, text color to white and padding to 10px.",
-
-                jsTask:
-                    "Create a function named changeText() that changes the paragraph text to Task Completed.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Change Text</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        #message {
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        #changeBtn {
-            background-color: blue;
-            color: white;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <p id="message">Click the button</p>
-
-    <button
-        id="changeBtn"
-        onclick="changeText()">
-
-        Change Text
-
-    </button>
-
-    <script>
-
-        function changeText() {
-
-            document.getElementById("message")
-                .textContent = "Task Completed";
-
-        }
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The onclick attribute calls the changeText() function when the button is clicked. The function modifies the paragraph's textContent.",
-
-                steps: [
-
-                    "Create the paragraph and button.",
-
-                    "Define the changeText() function.",
-
-                    "Connect the function using onclick.",
-
-                    "Update the paragraph text."
-
-                ],
-
-                tests: [
-
-                    ["Initial page", "Click the button"],
-
-                    ["Click Change Text", "Task Completed"],
-
-                    ["Click again", "Task Completed"]
-
-                ]
-
-            },
-
-            /* QUESTION 03 */
-
-            {
-                title: "Dynamic Background Color",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "CSS properties, style object, addEventListener",
-
-                problem:
-                    "Change the background color of a box when the user clicks a button.",
-
-                htmlTask:
-                    "Create a div with ID colorBox and a button with ID changeBtn.",
-
-                cssTask:
-                    "Set the box height to 100px, background color to lightgray and border radius to 10px.",
-
-                jsTask:
-                    "Use addEventListener() to change the background color of the box to blue.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Change Background</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        #colorBox {
-            height: 100px;
-            background-color: lightgray;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        #changeBtn {
-            background-color: #3157d5;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <div id="colorBox">
-
-        Color Box
-
-    </div>
-
-    <button id="changeBtn">
-
-        Change Color
-
-    </button>
-
-    <script>
-
-        const box =
-            document.getElementById("colorBox");
-
-        const button =
-            document.getElementById("changeBtn");
-
-        button.addEventListener("click", function () {
-
-            box.style.backgroundColor = "blue";
-
-            box.style.color = "white";
-
-        });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The addEventListener() method attaches a click event to the button. JavaScript changes the CSS background-color property using backgroundColor.",
-
-                steps: [
-
-                    "Select the box and button.",
-
-                    "Attach a click event listener.",
-
-                    "Change backgroundColor to blue.",
-
-                    "Change text color to white."
-
-                ],
-
-                tests: [
-
-                    ["Initial page", "Light gray box"],
-
-                    ["Click Change Color", "Blue box"],
-
-                    ["Click again", "Box remains blue"]
-
-                ]
-
-            },
-
-            /* QUESTION 04 */
-
-            {
-                title: "Read Input and Display Username",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "Input fields, value, trim(), conditions",
-
-                problem:
-                    "Accept a username from the user and display a welcome message when the button is clicked.",
-
-                htmlTask:
-                    "Create a text input with ID username, a button with ID submitBtn and a paragraph with ID result.",
-
-                cssTask:
-                    "Apply padding and rounded borders to the input. Set the result text to green.",
-
-                jsTask:
-                    "Read the input value and display Welcome followed by the username. If the input is empty, display Enter your name.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Welcome User</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        #username {
-            padding: 10px;
-            border: 1px solid gray;
-            border-radius: 6px;
-            max-width: 100%;
-        }
-
-        #submitBtn {
-            background-color: blue;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        #result {
-            color: green;
-            font-weight: bold;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h2>Welcome User</h2>
-
-    <label for="username">Name</label>
-
-    <br><br>
-
-    <input
-        type="text"
-        id="username"
-        placeholder="Enter your name">
-
-    <button id="submitBtn">Submit</button>
-
-    <p id="result" aria-live="polite"></p>
-
-    <script>
-
-        document.getElementById("submitBtn")
-            .addEventListener("click", function () {
-
-                const name =
-                    document.getElementById("username")
-                        .value.trim();
-
-                const result =
-                    document.getElementById("result");
-
-                if (name === "") {
-
-                    result.textContent = "Enter your name";
-
-                    result.style.color = "red";
-
-                } else {
-
-                    result.textContent = "Welcome " + name;
-
-                    result.style.color = "green";
-
-                }
-
-            });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The value property reads the input text. The trim() method removes leading and trailing spaces. An if-else statement checks whether the username is empty.",
-
-                steps: [
-
-                    "Read the username using value.",
-
-                    "Remove unnecessary spaces using trim().",
-
-                    "Check whether the username is empty.",
-
-                    "Display the corresponding message."
-
-                ],
-
-                tests: [
-
-                    ["Name: Ravi", "Welcome Ravi"],
-
-                    ["Name: Anjali", "Welcome Anjali"],
-
-                    ["Empty input", "Enter your name"]
-
-                ]
-
-            },
-
-            /* QUESTION 05 */
-
-            {
-                title: "Addition of Two Numbers",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "Numeric input, Number(), arithmetic, conditions",
-
-                problem:
-                    "Accept two numbers and display their sum when the Add button is clicked.",
-
-                htmlTask:
-                    "Create two number inputs with IDs num1 and num2, a button with ID addBtn and a paragraph with ID result.",
-
-                cssTask:
-                    "Apply padding and borders to the input fields. Display the result using bold green text.",
-
-                jsTask:
-                    "Convert both input values into numbers, calculate their sum and display the result. Reject empty or invalid input.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Add Two Numbers</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        input {
-            display: block;
-            width: 220px;
-            max-width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid gray;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        #addBtn {
-            background-color: blue;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        #result {
-            color: green;
-            font-weight: bold;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h2>Addition Calculator</h2>
-
-    <input
-        type="number"
-        id="num1"
-        step="any"
-        placeholder="First number"
-        aria-label="First number">
-
-    <input
-        type="number"
-        id="num2"
-        step="any"
-        placeholder="Second number"
-        aria-label="Second number">
-
-    <button id="addBtn">Add</button>
-
-    <p id="result" aria-live="polite"></p>
-
-    <script>
-
-        document.getElementById("addBtn")
-            .addEventListener("click", function () {
-
-                const first =
-                    document.getElementById("num1").value;
-
-                const second =
-                    document.getElementById("num2").value;
-
-                const result =
-                    document.getElementById("result");
-
-                const a = Number(first);
-
-                const b = Number(second);
-
-                if (
-                    first === "" ||
-                    second === "" ||
-                    !Number.isFinite(a) ||
-                    !Number.isFinite(b)
-                ) {
-
-                    result.textContent =
-                        "Enter both valid numbers";
-
-                    result.style.color = "red";
-
-                    return;
-
-                }
-
-                const sum = a + b;
-
-                result.textContent = "Sum: " + sum;
-
-                result.style.color = "green";
-
-            });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "Input values are strings. Number() converts them into numeric values. The addition operator calculates their sum after input validation.",
-
-                steps: [
-
-                    "Read both input values.",
-
-                    "Convert the values using Number().",
-
-                    "Check for empty or invalid values.",
-
-                    "Calculate the sum.",
-
-                    "Display the result."
-
-                ],
-
-                tests: [
-
-                    ["10 and 20", "Sum: 30"],
-
-                    ["-5 and 8", "Sum: 3"],
-
-                    ["One field empty", "Enter both valid numbers"]
-
-                ]
-
-            },
-
-            /* QUESTION 06 */
-
-            {
-                title: "Show and Hide Content",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "display property, conditions, DOM manipulation",
-
-                problem:
-                    "Create a paragraph and two buttons. One button hides the paragraph and the other displays it.",
-
-                htmlTask:
-                    "Create a paragraph with ID content and buttons with IDs showBtn and hideBtn.",
-
-                cssTask:
-                    "Style the paragraph with a lightblue background and 15px padding.",
-
-                jsTask:
-                    "Use the display property to hide and show the paragraph when the corresponding buttons are clicked.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Show and Hide Content</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        #content {
-            background-color: lightblue;
-            padding: 15px;
-            border-radius: 6px;
-        }
-
-        button {
-            padding: 10px 20px;
-            border: none;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        #showBtn {
-            background-color: green;
-        }
-
-        #hideBtn {
-            background-color: crimson;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h2>Content Visibility</h2>
-
-    <button id="showBtn">Show</button>
-
-    <button id="hideBtn">Hide</button>
-
-    <p id="content">
-
-        Welcome to Web UI Development.
-
-    </p>
-
-    <script>
-
-        const content =
-            document.getElementById("content");
-
-        document.getElementById("showBtn")
-            .addEventListener("click", function () {
-
-                content.style.display = "block";
-
-            });
-
-        document.getElementById("hideBtn")
-            .addEventListener("click", function () {
-
-                content.style.display = "none";
-
-            });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The CSS display property controls element layout. Setting display to none removes the element from the layout. Setting it to block displays the paragraph again.",
-
-                steps: [
-
-                    "Select the paragraph.",
-
-                    "Attach a click event to the Show button.",
-
-                    "Attach a click event to the Hide button.",
-
-                    "Update the display property."
-
-                ],
-
-                tests: [
-
-                    ["Initial page", "Paragraph visible"],
-
-                    ["Click Hide", "Paragraph hidden"],
-
-                    ["Click Show", "Paragraph visible"]
-
-                ]
-
-            },
-
-            /* QUESTION 07 */
-
-            {
-                title: "Button Click Counter",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "let variable, increment operator, click event",
-
-                problem:
-                    "Create a counter that increases by one whenever the user clicks a button.",
-
-                htmlTask:
-                    "Create a paragraph with ID count and buttons with IDs incrementBtn and resetBtn.",
-
-                cssTask:
-                    "Set the counter font size to 32px and style the buttons with different background colors.",
-
-                jsTask:
-                    "Initialize the counter to zero. Increase the value on each click and reset it when Reset is clicked.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Click Counter</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 20px;
-        }
-
-        #count {
-            font-size: 32px;
-            font-weight: bold;
-            color: darkblue;
-        }
-
-        button {
-            padding: 10px 20px;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        #incrementBtn {
-            background-color: green;
-        }
-
-        #resetBtn {
-            background-color: crimson;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h2>Click Counter</h2>
-
-    <p id="count" aria-live="polite">0</p>
-
-    <button id="incrementBtn">
-
-        Increment
-
-    </button>
-
-    <button id="resetBtn">
-
-        Reset
-
-    </button>
-
-    <script>
-
-        let counter = 0;
-
-        const count =
-            document.getElementById("count");
-
-        document.getElementById("incrementBtn")
-            .addEventListener("click", function () {
-
-                counter++;
-
-                count.textContent = counter;
-
-            });
-
-        document.getElementById("resetBtn")
-            .addEventListener("click", function () {
-
-                counter = 0;
-
-                count.textContent = counter;
-
-            });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The let keyword declares a variable that can be reassigned. The increment operator increases its value by one. textContent updates the displayed counter.",
-
-                steps: [
-
-                    "Initialize counter to zero.",
-
-                    "Increase counter on each click.",
-
-                    "Update the displayed value.",
-
-                    "Reset counter to zero when required."
-
-                ],
-
-                tests: [
-
-                    ["Initial page", "0"],
-
-                    ["Click Increment three times", "3"],
-
-                    ["Click Reset", "0"]
-
-                ]
-
-            },
-
-            /* QUESTION 08 */
-
-            {
-                title: "Display Selected Dropdown Option",
-
-                difficulty: "EASY",
-
-                concepts:
-                    "select, option, value, change event",
-
-                problem:
-                    "Create a dropdown containing programming languages and display the selected language whenever the selection changes.",
-
-                htmlTask:
-                    "Create a select element with ID language and options HTML, CSS and JavaScript. Add a paragraph with ID result.",
-
-                cssTask:
-                    "Set the dropdown width to 220px, padding to 10px and border radius to 6px.",
-
-                jsTask:
-                    "Use the change event to display the selected language. Display Select a language if no language is selected.",
-
-                code: `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Language Selection</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        #language {
-            width: 220px;
-            max-width: 100%;
-            padding: 10px;
-            border: 1px solid gray;
-            border-radius: 6px;
-        }
-
-        #result {
-            color: green;
-            font-weight: bold;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h2>Select a Language</h2>
-
-    <label for="language">
-
-        Language
-
-    </label>
-
-    <br><br>
-
-    <select id="language">
-
-        <option value="">
-            Choose a language
-        </option>
-
-        <option value="HTML">
-            HTML
-        </option>
-
-        <option value="CSS">
-            CSS
-        </option>
-
-        <option value="JavaScript">
-            JavaScript
-        </option>
-
-    </select>
-
-    <p id="result" aria-live="polite">
-
-        Select a language
-
-    </p>
-
-    <script>
-
-        const language =
-            document.getElementById("language");
-
-        const result =
-            document.getElementById("result");
-
-        language.addEventListener("change", function () {
-
-            if (language.value === "") {
-
-                result.textContent = "Select a language";
-
-            } else {
-
-                result.textContent =
-                    "Selected: " + language.value;
-
-            }
-
-        });
-
-    <\/script>
-
-</body>
-
-</html>`,
-
-                explanation:
-                    "The select element creates a dropdown list. The value property returns the selected option's value. The change event executes when the selection changes.",
-
-                steps: [
-
-                    "Create the dropdown and options.",
-
-                    "Select the dropdown using its ID.",
-
-                    "Attach a change event listener.",
-
-                    "Read and display the selected value."
-
-                ],
-
-                tests: [
-
-                    ["Select HTML", "Selected: HTML"],
-
-                    ["Select JavaScript", "Selected: JavaScript"],
-
-                    ["Choose the empty option", "Select a language"]
-
-                ]
-
-            }
-
-        ];
-
-        /* =========================================
-           HOMEWORK QUESTIONS
-        ========================================= */
-
-        const homework = [
-
-            {
-                title: "Student Information Card",
-
-                level: "BEGINNER",
-
-                html:
-                    "Create a card with an h2 having ID studentName and a paragraph showing the course.",
-
-                css:
-                    "Set background color to lightyellow, padding to 20px and border radius to 10px.",
-
-                js:
-                    "Update the heading to Student Profile using textContent.",
-
-                expected:
-                    "A styled card displaying Student Profile."
-            },
-
-            {
-                title: "Change Heading Color",
-
-                level: "EASY",
-
-                html:
-                    "Create an h2 with ID heading and a button with ID colorBtn.",
-
-                css:
-                    "Set the initial heading color to black.",
-
-                js:
-                    "Change the heading color to red when the button is clicked.",
-
-                expected:
-                    "Button click changes the heading color to red."
-            },
-
-            {
-                title: "Display Full Name",
-
-                level: "EASY",
-
-                html:
-                    "Create firstName and lastName text inputs, a button and a result paragraph.",
-
-                css:
-                    "Apply padding, borders and rounded corners.",
-
-                js:
-                    "Combine both input values with a space. Reject empty fields.",
-
-                expected:
-                    "First name: Ravi, Last name: Kumar → Ravi Kumar"
-            },
-
-            {
-                title: "Multiplication Calculator",
-
-                level: "EASY",
-
-                html:
-                    "Create two number inputs and a Multiply button.",
-
-                css:
-                    "Style the button with a green background and white text.",
-
-                js:
-                    "Convert the input values into numbers and display their product. Reject empty input.",
-
-                expected:
-                    "6 and 5 → Product: 30"
-            },
-
-            {
-                title: "Even or Odd Checker",
-
-                level: "EASY",
-
-                html:
-                    "Create a number input, Check button and result paragraph.",
-
-                css:
-                    "Display the result in bold blue text.",
-
-                js:
-                    "Validate integer input and use the modulus operator to determine whether it is even or odd.",
-
-                expected:
-                    "12 → Even; 7 → Odd"
-            },
-
-            {
-                title: "Increase and Decrease Counter",
-
-                level: "EASY",
-
-                html:
-                    "Create a counter paragraph and Increment and Decrement buttons.",
-
-                css:
-                    "Use green for Increment and red for Decrement.",
-
-                js:
-                    "Increase or decrease the counter by one. Do not allow negative values.",
-
-                expected:
-                    "Initial: 0 → Increment: 1 → Decrement: 0"
-            },
-
-            {
-                title: "Submit Button Alert",
-
-                level: "EASY",
-
-                html:
-                    "Create a button with ID submitBtn.",
-
-                css:
-                    "Set background color to purple, text color to white and padding to 12px.",
-
-                js:
-                    "Attach a click event that displays an alert containing Form Submitted.",
-
-                expected:
-                    "Click Submit → Alert: Form Submitted"
-            },
-
-            {
-                title: "Dynamic Text Size",
-
-                level: "EASY",
-
-                html:
-                    "Create a paragraph with ID content and buttons named Increase and Decrease.",
-
-                css:
-                    "Set the initial paragraph font size to 16px.",
-
-                js:
-                    "Increase or decrease font size by 2px. Restrict the size between 12px and 30px.",
-
-                expected:
-                    "Initial: 16px → Increase: 18px → Decrease: 16px"
-            }
-
-        ];
-
-        /* =========================================
-           REVISION CHECKLIST
-        ========================================= */
-
-        const checklist = [
-
-            "I understand basic HTML document structure.",
-
-            "I can create headings, paragraphs and buttons.",
-
-            "I can use HTML IDs, classes and attributes.",
-
-            "I understand HTML forms and input types.",
-
-            "I can use element, ID and class selectors.",
-
-            "I understand margin, padding and borders.",
-
-            "I can apply basic Flexbox alignment.",
-
-            "I understand let, const and JavaScript operators.",
-
-            "I can write functions and conditional statements.",
-
-            "I can select elements using getElementById().",
-
-            "I can read input values using value.",
-
-            "I can update text using textContent.",
-
-            "I can change CSS using the style property.",
-
-            "I can handle click and change events.",
-
-            "I can convert input strings into numbers."
-
-        ];
-
-        /* =========================================
-           UTILITY FUNCTIONS
-        ========================================= */
-
-        function escapeHTML(value) {
-
-            return String(value)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-
-        }
-
-        function number(value) {
-
-            return String(value).padStart(2, "0");
-
-        }
-
-        function codeBlock(filename, code) {
-
-            return `
-
-                <div class="code-header">
-
-                    <span>${escapeHTML(filename)}</span>
-
-                    <button
-                        class="copy-btn"
-                        onclick="copyCode(this)">
-
-                        Copy Code
-
-                    </button>
-
-                </div>
-
-                <pre><code>${escapeHTML(code)}</code></pre>
-
-            `;
-
-        }
-
-        /* =========================================
-           RENDER HTML ELEMENTS TABLE
-        ========================================= */
-
-        document.getElementById("html-elements").innerHTML =
-            htmlElements.map(element => `
-
-                <tr>
-
-                    <td>
-                        <code>${escapeHTML(element[0])}</code>
-                    </td>
-
-                    <td>
-                        ${escapeHTML(element[1])}
-                    </td>
-
-                    <td>
-                        <code>${escapeHTML(element[2])}</code>
-                    </td>
-
-                </tr>
-
-            `).join("");
-
-        /* =========================================
-           THEORY CODE EXAMPLES
-        ========================================= */
-
-        document.getElementById("variable-code").innerHTML =
-            codeBlock("JavaScript Variables", `var city = "Hyderabad";
-
-let marks = 80;
-
-const college = "MIETW";
-
-marks = 90;
-
-console.log(city);
-console.log(marks);
-console.log(college);`);
-
-        document.getElementById("function-code").innerHTML =
-            codeBlock("Functions and Conditions", `function checkNumber(n) {
-
-    if (n > 0) {
-
-        return "Positive";
-
-    } else if (n < 0) {
-
-        return "Negative";
-
-    } else {
-
-        return "Zero";
-
-    }
-
+<header id="top"><div class="wrap">
+<div class="row"><b class="logo">M</b><div><b>MIETW</b><small>Final Year Learning Hub</small></div><a href="index.html" class="home">← Learning Hub</a></div>
+<strong>UI &amp; AI &nbsp; / &nbsp; DAY 02 &nbsp; / &nbsp; INTERMEDIATE</strong>
+<h1>Interactive Web Components</h1>
+<p>Build a workshop registration form one interaction at a time. Give students instant feedback as they type, choose a session and confirm their details.</p>
+<nav><a href="#notes">Concept notes</a><a href="#roadmap">8 coding questions ↓</a><a href="#homework">Homework</a><a href="#revision">Checklist</a></nav>
+</div></header>
+<main>
+<section id="learning-plan"><h2>Three-day Web UI learning plan</h2>
+<div class="plan">
+<a class="card" href="ui1.html"><span class="tag">DAY 01</span><h3>Web UI Fundamentals</h3><p>Review HTML, CSS, functions, DOM selection and click events.</p><b>← Review Day 1</b></a>
+<div class="card here" aria-current="page"><span class="tag">DAY 02 · CURRENT LESSON</span><h3>Interactive Web Components</h3><p>Validate forms, count characters, handle selections and update styles.</p><a href="#q1">Start the first exercise →</a></div>
+<div class="card"><span class="tag">DAY 03</span><h3>Advanced UI &amp; Mock Assessment</h3><p>Build dynamic lists, image switchers, calculators and search filters.</p><span class="muted">Upcoming lesson · ui3.html</span></div>
+</div></section>
+<section id="notes"><span class="tag">PLACEMENT PRACTICE</span><h2>Which event should you use?</h2>
+<p>Start with the action a student takes. Choose the event that captures it, read the current field values and update the page. These original practice tasks use the same three-part format as Day 1.</p>
+<table><tr><th>Action</th><th>Event</th><th>What to read or change</th></tr>
+<tr><td>Type, paste or delete text</td><td><code>input</code></td><td>Read <code>field.value.length</code> after each edit. A key press alone can miss a paste.</td></tr>
+<tr><td>Select a session or skill</td><td><code>change</code></td><td>Read <code>box.checked</code> or find the selected radio with <code>:checked</code>.</td></tr>
+<tr><td>Show a password</td><td><code>click</code></td><td>Switch the input type between <code>password</code> and <code>text</code>. Keep the value intact.</td></tr>
+<tr><td>Submit by button or Enter</td><td><code>submit</code></td><td>Listen on the form. Call <code>event.preventDefault()</code> to keep this demo on the page.</td></tr></table>
+<div class="pair"><div><h3>HTML · Group related choices</h3>
+<p>Give every control a label. Wrap a set of choices in <code>fieldset</code> and describe the group with <code>legend</code>. Radio buttons with the same name allow one choice. Checkboxes allow several.</p>
+<p>A radio group may start empty. Check for a match before reading its value.</p>
+<pre>const slot = document.querySelector(
+  'input[name="slot"]:checked'
+);
+if (slot) {
+  result.textContent = slot.value;
+}</pre></div>
+<div><h3>CSS · Show the current state</h3>
+<p>Keep the visual rules in CSS. The second argument to <code>classList.toggle()</code> explicitly adds or removes a class. Pair a color change with a written message.</p>
+<pre>/* CSS */
+.error { color: #b42318; }
+
+/* JavaScript */
+const empty = field.value.trim() === "";
+result.classList.toggle("error", empty);
+result.textContent = empty
+  ? "Enter your name"
+  : "Ready";</pre></div></div>
+<h3>JavaScript · Validate in order</h3>
+<ol><li>Use <code>required</code> for mandatory fields and <code>type="email"</code> for basic email syntax. Trim names to catch spaces. Preserve passwords exactly as typed.</li>
+<li>Use <code>novalidate</code> when your submit handler supplies custom messages. The field’s <code>validity</code> flags remain available.</li>
+<li>Report the first error, focus that field and return. Use a live region for feedback. Clear stale success messages when values change.</li>
+<li>Test empty, boundary and valid inputs. Keep the required IDs and output wording unchanged.</li></ol>
+<div class="note"><b>Practice with fictional data.</b> The forms run locally and send nothing. Use a made-up password. A real registration service must validate submitted data on the server too.</div>
+</section>
+<section id="roadmap"><span class="tag">HANDS-ON CODING</span><h2>Day 02 coding questions</h2><p>Try each task in a single HTML file. Compare your output with the live example, then open the solution to check your approach.</p><div class="grid">
+<a class="card" href="#q1"><span class="tag">QUESTION 01</span><h3>Count characters as you type</h3><b>Try exercise →</b></a>
+<a class="card" href="#q2"><span class="tag">QUESTION 02</span><h3>Show or hide a password</h3><b>Try exercise →</b></a>
+<a class="card" href="#q3"><span class="tag">QUESTION 03</span><h3>Choose a workshop session</h3><b>Try exercise →</b></a>
+<a class="card" href="#q4"><span class="tag">QUESTION 04</span><h3>Collect selected skills</h3><b>Try exercise →</b></a>
+<a class="card" href="#q5"><span class="tag">QUESTION 05</span><h3>Enable a button after consent</h3><b>Try exercise →</b></a>
+<a class="card" href="#q6"><span class="tag">QUESTION 06</span><h3>Switch the reading theme</h3><b>Try exercise →</b></a>
+<a class="card" href="#q7"><span class="tag">QUESTION 07</span><h3>Validate a contact form</h3><b>Try exercise →</b></a>
+<a class="card" href="#q8"><span class="tag">QUESTION 08</span><h3>Build a workshop registration preview</h3><b>Try exercise →</b></a>
+</div><p aria-live="polite" id="questions-text"></p><progress aria-label="questions progress" id="questions" value="0" max="8"></progress><small class="muted" id="storage">Progress is saved in this browser.</small></section>
+<article id="q1"><span class="tag">QUESTION 01 · EASY</span>
+<h2>Count characters as you type</h2><p>A workshop application allows a 50-character introduction. Show the remaining space after every edit.</p><div class="req"><p><b>HTML</b> Add a textarea #bio with maxlength=&quot;50&quot; and an output #result.</p><p><b>CSS</b> Use a bold counter and turn it red at the limit.</p><p><b>JavaScript</b> Update on input, including paste and deletion. Show the initial count.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Read the limit from the textarea.</li><li>Subtract the current length on every edit.</li><li>Use the same function on page load.</li></ol><p>The browser enforces maxlength. Both maxlength and string length count UTF-16 code units, so some emoji use two units.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Count characters as you type" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program01.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Count characters as you type&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
 }
-
-console.log(checkNumber(10));
-console.log(checkNumber(-5));
-console.log(checkNumber(0));`);
-
-        document.getElementById("conversion-code").innerHTML =
-            codeBlock("Type Conversion", `let a = "10";
-
-let b = "20";
-
-console.log(a + b); // 1020
-
-console.log(Number(a) + Number(b)); // 30
-
-console.log(parseInt("25", 10)); // 25
-
-console.log(parseFloat("12.5")); // 12.5
-
-console.log(String(100)); // "100"`);
-
-        document.getElementById("dom-tree").innerHTML =
-            codeBlock("DOM Tree Structure", `Document
-    |
-    HTML
-    |
-    +-- HEAD
-    |     |
-    |     +-- TITLE
-    |     +-- STYLE
-    |
-    +-- BODY
-          |
-          +-- H1
-          +-- INPUT
-          +-- BUTTON
-          +-- P
-          +-- SCRIPT`);
-
-        document.getElementById("event-code").innerHTML =
-            codeBlock("Event Handling Example", `<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>Event Handling</title>
-
-    <style>
-
-        button {
-            background-color: blue;
-            color: white;
-            padding: 10px;
-            border: none;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <!-- Method 1: onclick attribute -->
-
-    <button onclick="showMessage()">
-
-        Button 1
-
-    </button>
-
-    <!-- Method 2: addEventListener -->
-
-    <button id="btn">
-
-        Button 2
-
-    </button>
-
-    <p id="result"></p>
-
-    <script>
-
-        function showMessage() {
-
-            document.getElementById("result")
-                .textContent = "Button 1 clicked";
-
-        }
-
-        document.getElementById("btn")
-            .addEventListener("click", function () {
-
-                document.getElementById("result")
-                    .textContent = "Button 2 clicked";
-
-            });
-
-    <\/script>
-
-</body>
-
-</html>`);
-
-        /* =========================================
-           RENDER ROADMAP
-        ========================================= */
-
-        document.getElementById("roadmap-grid").innerHTML =
-            questions.map((question, index) => `
-
-                <a class="card" href="#q${index + 1}">
-
-                    <span class="badge">
-
-                        QUESTION ${number(index + 1)}
-
-                    </span>
-
-                    <h3>
-
-                        ${escapeHTML(question.title)}
-
-                    </h3>
-
-                    <p class="muted">
-
-                        ${escapeHTML(question.concepts)}
-
-                    </p>
-
-                    <strong style="color: #3157d5;">
-
-                        Explore Question →
-
-                    </strong>
-
-                </a>
-
-            `).join("");
-
-        /* =========================================
-           RENDER SOLVED QUESTIONS
-        ========================================= */
-
-        document.getElementById("questions").innerHTML =
-            questions.map((question, index) => `
-
-                <article id="q${index + 1}">
-
-                    <span class="badge">
-
-                        QUESTION ${number(index + 1)}
-                        · ${question.difficulty}
-
-                    </span>
-
-                    <h2>
-
-                        ${escapeHTML(question.title)}
-
-                    </h2>
-
-                    <p class="muted">
-
-                        <strong>Concepts:</strong>
-
-                        ${escapeHTML(question.concepts)}
-
-                    </p>
-
-                    <h3>Problem Statement</h3>
-
-                    <p>
-
-                        ${escapeHTML(question.problem)}
-
-                    </p>
-
-                    <div class="requirements">
-
-                        <h3>Requirements</h3>
-
-                        <p>
-
-                            <strong>HTML Task:</strong>
-
-                            ${escapeHTML(question.htmlTask)}
-
-                        </p>
-
-                        <p>
-
-                            <strong>CSS Task:</strong>
-
-                            ${escapeHTML(question.cssTask)}
-
-                        </p>
-
-                        <p>
-
-                            <strong>JavaScript Task:</strong>
-
-                            ${escapeHTML(question.jsTask)}
-
-                        </p>
-
-                    </div>
-
-                    <h3>Step-by-Step Approach</h3>
-
-                    <ol>
-
-                        ${question.steps.map(step => `
-
-                            <li>${escapeHTML(step)}</li>
-
-                        `).join("")}
-
-                    </ol>
-
-                    <h3>Complete HTML Program</h3>
-
-                    <p>
-
-                        HTML, CSS and JavaScript are combined
-                        into one file. Copy the complete code
-                        and open it in a browser.
-
-                    </p>
-
-                    <details open>
-
-                        <summary>
-
-                            View Complete Solution
-
-                        </summary>
-
-                        ${codeBlock(
-
-                            "program" +
-                            number(index + 1) +
-                            ".html",
-
-                            question.code
-
-                        )}
-
-                    </details>
-
-                    <h3>Live Output Preview</h3>
-
-                    <div class="preview">
-
-                        <div class="preview-header">
-
-                            Interactive Browser Output
-
-                        </div>
-
-                        <iframe
-
-                            id="preview-${index}"
-
-                            title="${escapeHTML(question.title)}"
-
-                            sandbox="allow-scripts">
-
-                        </iframe>
-
-                    </div>
-
-                    <h3>Explanation</h3>
-
-                    <p>
-
-                        ${escapeHTML(question.explanation)}
-
-                    </p>
-
-                    <h3>Expected Test Cases</h3>
-
-                    <div class="table-wrap">
-
-                        <table>
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Test Case</th>
-
-                                    <th>Input / Action</th>
-
-                                    <th>Expected Output</th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody>
-
-                                ${question.tests.map(
-                                    (test, testIndex) => `
-
-                                    <tr>
-
-                                        <td>
-                                            ${testIndex + 1}
-                                        </td>
-
-                                        <td>
-                                            ${escapeHTML(test[0])}
-                                        </td>
-
-                                        <td>
-                                            ${escapeHTML(test[1])}
-                                        </td>
-
-                                    </tr>
-
-                                `).join("")}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <label class="completion">
-
-                        <input
-                            type="checkbox"
-                            class="question-check">
-
-                        I have completed this question
-
-                    </label>
-
-                </article>
-
-            `).join("");
-
-        /* =========================================
-           LOAD INTERACTIVE PREVIEWS
-        ========================================= */
-
-        questions.forEach((question, index) => {
-
-            document.getElementById(
-                "preview-" + index
-            ).srcdoc = question.code;
-
-        });
-
-        /* =========================================
-           RENDER HOMEWORK QUESTIONS
-        ========================================= */
-
-        document.getElementById("homework-grid").innerHTML =
-            homework.map((question, index) => `
-
-                <div class="card">
-
-                    <span class="badge">
-
-                        TASK ${number(index + 1)}
-                        · ${question.level}
-
-                    </span>
-
-                    <h3>
-
-                        ${escapeHTML(question.title)}
-
-                    </h3>
-
-                    <p>
-
-                        <strong>HTML:</strong>
-
-                        ${escapeHTML(question.html)}
-
-                    </p>
-
-                    <p>
-
-                        <strong>CSS:</strong>
-
-                        ${escapeHTML(question.css)}
-
-                    </p>
-
-                    <p>
-
-                        <strong>JavaScript:</strong>
-
-                        ${escapeHTML(question.js)}
-
-                    </p>
-
-                    <div class="requirements">
-
-                        <strong>Expected Output</strong>
-
-                        <p>
-
-                            ${escapeHTML(question.expected)}
-
-                        </p>
-
-                    </div>
-
-                    <label class="completion">
-
-                        <input
-                            type="checkbox"
-                            class="homework-check">
-
-                        Completed
-
-                    </label>
-
-                </div>
-
-            `).join("");
-
-        /* =========================================
-           RENDER REVISION CHECKLIST
-        ========================================= */
-
-        document.getElementById("revision-checklist").innerHTML =
-            checklist.map(item => `
-
-                <label class="completion">
-
-                    <input
-                        type="checkbox"
-                        class="revision-check">
-
-                    ${escapeHTML(item)}
-
-                </label>
-
-            `).join("");
-
-        /* =========================================
-           COPY CODE
-        ========================================= */
-
-        async function copyCode(button) {
-
-            const block =
-                button.parentElement.nextElementSibling;
-
-            const code = block.textContent;
-
-            try {
-
-                await navigator.clipboard.writeText(code);
-
-                button.textContent = "Copied ✓";
-
-                setTimeout(() => {
-
-                    button.textContent = "Copy Code";
-
-                }, 2000);
-
-            } catch (error) {
-
-                const range =
-                    document.createRange();
-
-                range.selectNodeContents(block);
-
-                const selection =
-                    window.getSelection();
-
-                selection.removeAllRanges();
-
-                selection.addRange(range);
-
-                button.textContent =
-                    "Selected — Press Ctrl+C";
-
-            }
-
-        }
-
-        /* =========================================
-           PROGRESS TRACKING
-        ========================================= */
-
-        function setupProgress(
-            selector,
-            storageKey,
-            textId,
-            progressId
-        ) {
-
-            const boxes = [
-
-                ...document.querySelectorAll(selector)
-
-            ];
-
-            try {
-
-                const saved = JSON.parse(
-
-                    localStorage.getItem(storageKey) || "[]"
-
-                );
-
-                boxes.forEach((box, index) => {
-
-                    box.checked = !!saved[index];
-
-                });
-
-            } catch (error) {
-
-                // Continue if storage is unavailable.
-
-            }
-
-            function update() {
-
-                const completed = boxes.filter(
-
-                    box => box.checked
-
-                ).length;
-
-                document.getElementById(textId)
-                    .textContent =
-
-                    "Completed: " +
-                    completed +
-                    " / " +
-                    boxes.length;
-
-                if (progressId) {
-
-                    const progress =
-                        document.getElementById(progressId);
-
-                    progress.max = boxes.length;
-
-                    progress.value = completed;
-
-                }
-
-                try {
-
-                    localStorage.setItem(
-
-                        storageKey,
-
-                        JSON.stringify(
-
-                            boxes.map(box => box.checked)
-
-                        )
-
-                    );
-
-                } catch (error) {
-
-                    // Continue without saved progress.
-
-                }
-
-            }
-
-            boxes.forEach(box => {
-
-                box.addEventListener("change", update);
-
-            });
-
-            update();
-
-        }
-
-        setupProgress(
-
-            ".question-check",
-
-            "mietw-ui1-fundamentals-questions",
-
-            "progress-text",
-
-            "progress"
-
-        );
-
-        setupProgress(
-
-            ".homework-check",
-
-            "mietw-ui1-fundamentals-homework",
-
-            "homework-progress",
-
-            null
-
-        );
-
-        setupProgress(
-
-            ".revision-check",
-
-            "mietw-ui1-fundamentals-revision",
-
-            "revision-progress",
-
-            null
-
-        );
-
-        /* =========================================
-           PRINT NOTES
-        ========================================= */
-
-        function printPage() {
-
-            document.querySelectorAll("details")
-                .forEach(detail => {
-
-                    detail.open = true;
-
-                });
-
-            window.print();
-
-        }
-
-    </script>
-
-</body>
-
-</html>
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+#result { font-weight: bold; }
+.limit { color: #b42318; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;label for="bio"&gt;Short introduction&lt;/label&gt;
+&lt;textarea id="bio" maxlength="50" rows="3"&gt;&lt;/textarea&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const bio = document.querySelector("#bio");
+function count() {
+  const left = bio.maxLength - bio.value.length;
+  result.textContent = left + " remaining";
+  result.classList.toggle("limit", left === 0);
+}
+bio.addEventListener("input", count);
+count();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Open the page</td><td>50 remaining</td></tr><tr><td>Type Hello</td><td>45 remaining</td></tr><tr><td>Paste 60 letters into an empty field</td><td>0 remaining in red</td></tr><tr><td>Delete one letter</td><td>1 remaining</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-1">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q2"><span class="tag">QUESTION 02 · EASY</span>
+<h2>Show or hide a password</h2><p>A student wants to check a typing mistake before submitting a practice form.</p><div class="req"><p><b>HTML</b> Create #pass as a password input and #toggle as a non-submit button.</p><p><b>CSS</b> Give the button a dark blue background and white text.</p><p><b>JavaScript</b> Switch the input type and button label on each click.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Check the current input type.</li><li>Switch the type without replacing the field.</li><li>Update the button to describe the next action.</li></ol><p>The conditional operator chooses one of two values. The password stays in the original field even when the display changes.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Show or hide a password" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program02.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Show or hide a password&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+#toggle { background: navy; color: white; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;label for="pass"&gt;Practice password&lt;/label&gt;
+&lt;input type="password" id="pass" autocomplete="off"&gt;
+&lt;button type="button" id="toggle"&gt;Show password&lt;/button&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const pass = document.querySelector("#pass");
+const toggle = document.querySelector("#toggle");
+toggle.addEventListener("click", () =&gt; {
+  const masked = pass.type === "password";
+  pass.type = masked ? "text" : "password";
+  toggle.textContent = masked ? "Hide password" : "Show password";
+  result.textContent = masked ? "Visible" : "Masked";
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Type demo123</td><td>Characters are masked</td></tr><tr><td>Click Show password</td><td>demo123 is visible</td></tr><tr><td>Click Hide password</td><td>Same value, masked again</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-2">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q3"><span class="tag">QUESTION 03 · EASY</span>
+<h2>Choose a workshop session</h2><p>A participant can attend only one session. Show the current choice immediately.</p><div class="req"><p><b>HTML</b> Group Morning and Evening radio inputs under the name slot.</p><p><b>CSS</b> Give the fieldset a 1px solid steelblue border.</p><p><b>JavaScript</b> Listen for change and display the checked value.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Give both choices the same name.</li><li>Listen on the surrounding fieldset.</li><li>Check for an empty selection before reading value.</li></ol><p>The change event travels from the selected radio to its parent. One listener handles both choices.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Choose a workshop session" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program03.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Choose a workshop session&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+fieldset { border: 1px solid steelblue; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;fieldset id="slots"&gt;
+  &lt;legend&gt;Choose a session&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="slot" value="Morning"&gt; Morning&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="slot" value="Evening"&gt; Evening&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+function showSlot() {
+  const slot = document.querySelector('input[name="slot"]:checked');
+  result.textContent = slot ? "Session: " + slot.value : "Choose a session";
+}
+document.querySelector("#slots").addEventListener("change", showSlot);
+showSlot();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Open the page</td><td>Choose a session</td></tr><tr><td>Pick Morning</td><td>Session: Morning</td></tr><tr><td>Switch to Evening</td><td>Session: Evening</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-3">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q4"><span class="tag">QUESTION 04 · MEDIUM</span>
+<h2>Collect selected skills</h2><p>The workshop mentor needs a list of topics each student wants to practise.</p><div class="req"><p><b>HTML</b> Add HTML, CSS and JavaScript checkboxes inside #skills.</p><p><b>CSS</b> Use a blue accent color and a bold summary.</p><p><b>JavaScript</b> List checked values in page order and handle the empty list.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Find all checked inputs after each change.</li><li>Convert the matches to an array of values.</li><li>Join the values with a comma and space.</li></ol><p>querySelectorAll returns a snapshot. Querying again inside the handler keeps the list accurate when a student clears a choice.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Collect selected skills" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program04.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Collect selected skills&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+input { accent-color: blue; }
+#result { font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;fieldset id="skills"&gt;
+  &lt;legend&gt;Skills to practise&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" value="HTML"&gt; HTML&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" value="CSS"&gt; CSS&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" value="JavaScript"&gt; JavaScript&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+function summarize() {
+  const checked = document.querySelectorAll("#skills input:checked");
+  const names = Array.from(checked, box =&gt; box.value);
+  result.textContent = names.length ? names.join(", ") : "Select a skill";
+}
+document.querySelector("#skills").addEventListener("change", summarize);
+summarize();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Select CSS</td><td>CSS</td></tr><tr><td>Add HTML</td><td>HTML, CSS</td></tr><tr><td>Clear all</td><td>Select a skill</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-4">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q5"><span class="tag">QUESTION 05 · MEDIUM</span>
+<h2>Enable a button after consent</h2><p>Students must acknowledge the lab rules before continuing.</p><div class="req"><p><b>HTML</b> Add a checkbox #agree and an initially disabled button #next.</p><p><b>CSS</b> Set disabled button opacity to 0.55 and use a not-allowed cursor.</p><p><b>JavaScript</b> Enable the button only while checked. Clear the confirmation if unchecked.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Start with Continue disabled.</li><li>Invert checked to set disabled.</li><li>Refresh the message on each change.</li></ol><p>The disabled property takes a Boolean. Assigning the string "false" would still disable the button because a non-empty string is truthy.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Enable a button after consent" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program05.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Enable a button after consent&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;label&gt;&lt;input type="checkbox" id="agree"&gt; I accept the lab rules&lt;/label&gt;
+&lt;button id="next" disabled&gt;Continue&lt;/button&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const agree = document.querySelector("#agree");
+const next = document.querySelector("#next");
+function sync() {
+  next.disabled = !agree.checked;
+  result.textContent = agree.checked ? "Ready" : "Accept the rules first";
+}
+agree.addEventListener("change", sync);
+next.addEventListener("click", () =&gt; {
+  result.textContent = "Confirmed";
+});
+sync();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Open the page</td><td>Continue is disabled</td></tr><tr><td>Check and click Continue</td><td>Confirmed</td></tr><tr><td>Uncheck</td><td>Accept the rules first</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-5">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q6"><span class="tag">QUESTION 06 · MEDIUM</span>
+<h2>Switch the reading theme</h2><p>A student prefers a dark background while reviewing workshop instructions.</p><div class="req"><p><b>HTML</b> Create a #panel with a heading and a #theme button with aria-pressed=&quot;false&quot;.</p><p><b>CSS</b> Use white by default. Apply #142344 and white text in dark mode.</p><p><b>JavaScript</b> Toggle the dark class and keep the button state and status in sync.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Define default and dark styles.</li><li>Toggle the class on the panel.</li><li>Use the returned Boolean to update aria-pressed.</li></ol><p>Without a second argument, toggle reverses the current state. The selector #panel.dark matches a panel that also has the dark class.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Switch the reading theme" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program06.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Switch the reading theme&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+#panel { background: white; padding: 16px; border: 1px solid #ccd5eb; }
+#panel.dark { background: #142344; color: white; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id="panel"&gt;
+  &lt;h3&gt;Workshop instructions&lt;/h3&gt;
+  &lt;p&gt;Bring your laptop and charger.&lt;/p&gt;
+  &lt;button id="theme" aria-pressed="false"&gt;Dark mode&lt;/button&gt;
+&lt;/div&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const panel = document.querySelector("#panel");
+const theme = document.querySelector("#theme");
+theme.addEventListener("click", () =&gt; {
+  const dark = panel.classList.toggle("dark");
+  theme.setAttribute("aria-pressed", String(dark));
+  result.textContent = dark ? "Dark mode on" : "Dark mode off";
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Open the page</td><td>White panel</td></tr><tr><td>Click Dark mode</td><td>Dark mode on</td></tr><tr><td>Click again</td><td>Dark mode off</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-6">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q7"><span class="tag">QUESTION 07 · MEDIUM</span>
+<h2>Validate a contact form</h2><p>A coordinator needs a nonblank name and a correctly formatted email before showing a contact preview.</p><div class="req"><p><b>HTML</b> Create #contact with required #student and #email fields. Use type=&quot;email&quot;.</p><p><b>CSS</b> Make errors red and the successful preview green.</p><p><b>JavaScript</b> Handle submit locally. Reject whitespace-only names and invalid email syntax. Focus the first invalid field.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Cancel normal submission.</li><li>Trim the name and test it first.</li><li>Read email validity and display both values as plain text.</li></ol><p>An empty email fails required. A malformed address fails the email type check. A valid format alone cannot prove the mailbox exists.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Validate a contact form" sandbox="allow-scripts" style="height:320px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program07.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Validate a contact form&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+#result { color: green; }
+#result.error { color: #b42318; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id="contact" novalidate&gt;
+  &lt;label for="student"&gt;Name&lt;/label&gt;
+  &lt;input id="student" required&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email" required&gt;
+  &lt;button&gt;Preview&lt;/button&gt;
+&lt;/form&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const form = document.querySelector("#contact");
+const student = document.querySelector("#student");
+const email = document.querySelector("#email");
+form.addEventListener("input", () =&gt; result.textContent = "");
+form.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  const name = student.value.trim();
+  result.classList.add("error");
+  if (!name) {
+    result.textContent = "Enter your name";
+    student.focus();
+    return;
+  }
+  if (!email.validity.valid) {
+    result.textContent = "Enter a valid email";
+    email.focus();
+    return;
+  }
+  result.classList.remove("error");
+  result.textContent = name + " • " + email.value;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Submit spaces for the name</td><td>Enter your name</td></tr><tr><td>Anu and anu@</td><td>Enter a valid email</td></tr><tr><td>Anu and anu@example.org, then Enter</td><td>Anu • anu@example.org</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-7">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<article id="q8"><span class="tag">QUESTION 08 · CAPSTONE</span>
+<h2>Build a workshop registration preview</h2><p>Combine the earlier components. A student needs a chance to review their name, session and optional topics before registration.</p><div class="req"><p><b>HTML</b> Use #entry, a #person field, two slot radios, topic checkboxes and a #consent checkbox.</p><p><b>CSS</b> Use a flex layout for choices. Show errors in red and a valid summary in green.</p><p><b>JavaScript</b> Require a trimmed name, one slot and consent. Show General if no topics are selected. Clear the result after edits.</p></div>
+<div class="pair"><div><h3>Step-by-step approach</h3><ol><li>Read the trimmed name and current session.</li><li>Stop at the first missing requirement.</li><li>Collect only topic checkboxes and format a single summary.</li></ol><p>The name selector excludes the consent checkbox from the topics. The empty string falls back to General. Editing any field clears the old preview.</p></div>
+<div class="screen"><h3>Live output preview</h3><iframe title="Build a workshop registration preview" sandbox="allow-scripts" style="height:460px"></iframe></div></div>
+<details><summary>View complete HTML solution</summary>
+<div class="bar row">day2-program08.html <button type="button">Copy code</button></div>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Build a workshop registration preview&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 18px auto; width: 90%; max-width: 420px;
+       color: #142344; font: 16px/1.5 Arial, sans-serif; }
+label, output { display: block; margin: 8px 0; }
+textarea, input:not([type=checkbox]):not([type=radio]) {
+  width: 100%; padding: 9px; font: inherit;
+  border: 1px solid #8797b6; border-radius: 6px;
+}
+fieldset { min-width: 0; margin: 10px 0; border: 1px solid #bcc9e1; }
+button { margin-top: 10px; background: #3157d5; color: white;
+  padding: 9px 15px; border-radius: 7px; border: 0;
+  font: inherit; cursor: pointer; }
+output { overflow-wrap: anywhere; }
+fieldset { display: flex; flex-wrap: wrap; gap: 12px; }
+#result { color: #b42318; }
+#result.valid { color: green; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;form id="entry" novalidate&gt;
+  &lt;label for="person"&gt;Student name&lt;/label&gt;
+  &lt;input id="person" required&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Session&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="slot" value="AM" required&gt; AM&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="slot" value="PM"&gt; PM&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Topics (optional)&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="topic" value="CSS"&gt; CSS&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="topic" value="JS"&gt; JS&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;label&gt;&lt;input id="consent" type="checkbox" required&gt; I agree to attend&lt;/label&gt;
+  &lt;button&gt;Review registration&lt;/button&gt;
+&lt;/form&gt;
+&lt;output id="result" aria-live="polite"&gt;&lt;/output&gt;
+&lt;script&gt;
+const result = document.querySelector("#result");
+const form = document.querySelector("#entry");
+const person = document.querySelector("#person");
+const consent = document.querySelector("#consent");
+function fail(field, message) {
+  field.focus();
+  result.textContent = message;
+}
+form.addEventListener("input", () =&gt; result.textContent = "");
+form.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  result.classList.remove("valid");
+  const name = person.value.trim();
+  const slot = form.querySelector('[name="slot"]:checked');
+  if (!name) return fail(person, "Enter your name");
+  if (!slot) return fail(form.querySelector('[name="slot"]'), "Choose a session");
+  if (!consent.checked) return fail(consent, "Confirm attendance");
+  const topics = form.querySelectorAll('[name="topic"]:checked');
+  const list = Array.from(topics, box =&gt; box.value).join(", ");
+  result.classList.add("valid");
+  result.textContent = [name, slot.value, list || "General"].join(" • ");
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<h3>Test cases</h3><table><tr><th>Input or action</th><th>Expected output</th></tr>
+<tr><td>Submit an empty form</td><td>Enter your name</td></tr><tr><td>Enter Tara and submit</td><td>Choose a session</td></tr><tr><td>Choose PM and submit</td><td>Confirm attendance</td></tr><tr><td>Agree and submit</td><td>Tara • PM • General</td></tr><tr><td>Add CSS and JS, then submit</td><td>Tara • PM • CSS, JS</td></tr></table>
+<label><input type="checkbox" data-group="questions" id="questions-8">I tested this exercise</label><a class="screen" href="#roadmap">↑ All questions</a></article>
+<section><span class="tag">QUICK REVISION</span><h2>Common assessment mistakes</h2><table><tr><th>Symptom</th><th>Correction</th></tr>
+<tr><td>Unchecked boxes appear in the list.</td><td>Filter with <code>:checked</code>. A checkbox has a value even when unchecked.</td></tr>
+<tr><td>The page reloads when Show is clicked.</td><td>Inside a form, set <code>type="button"</code> on buttons that only change the display.</td></tr>
+<tr><td>The counter stays at zero after deleting text.</td><td>Recalculate from the current value on every input event.</td></tr>
+<tr><td>A success style remains after an error.</td><td>Set or remove the class on every validation pass.</td></tr></table></section>
+<section id="homework"><span class="tag">INDEPENDENT PRACTICE</span><h2>Homework questions</h2><p>Submit one HTML file for each task. Include your CSS and JavaScript in the same file and check each expected result.</p><div class="pair">
+<div class="card"><span class="tag">TASK 01</span><h3>Feedback limit</h3><div class="req"><p><b>HTML</b> Create #feedback with maxlength=&quot;100&quot; and #used.</p><p><b>CSS</b> Turn the counter orange at 80 and red at 100.</p><p><b>JavaScript</b> Count on input, including spaces.</p></div><b>Expected output</b><p>Hello → 5/100. Clearing → 0/100.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-1">Completed</label></div>
+<div class="card"><span class="tag">TASK 02</span><h3>Confirm a practice password</h3><div class="req"><p><b>HTML</b> Add #pass1 and #pass2 password inputs and a Check button.</p><p><b>CSS</b> Use green for a match and red for errors.</p><p><b>JavaScript</b> Reject empty fields first. Compare the exact values.</p></div><b>Expected output</b><p>demo and Demo → Mismatch. demo and demo → Match.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-2">Completed</label></div>
+<div class="card"><span class="tag">TASK 03</span><h3>Choose an interview mode</h3><div class="req"><p><b>HTML</b> Group Online and Campus under name mode. Add a Confirm button.</p><p><b>CSS</b> Use a navy border around the group.</p><p><b>JavaScript</b> On click, handle missing choices and show the selected mode.</p></div><b>Expected output</b><p>No choice → Choose a mode. Campus → Mode: Campus.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-3">Completed</label></div>
+<div class="card"><span class="tag">TASK 04</span><h3>Limit elective choices</h3><div class="req"><p><b>HTML</b> Create four elective checkboxes in #courses.</p><p><b>CSS</b> Make the selection count bold.</p><p><b>JavaScript</b> At two selections, disable only unchecked boxes. Enable them again after deselection.</p></div><b>Expected output</b><p>Select two → 2/2. Clear one → 1/2 and all choices enabled.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-4">Completed</label></div>
+<div class="card"><span class="tag">TASK 05</span><h3>Unlock a practice test</h3><div class="req"><p><b>HTML</b> Add #rules and #ready checkboxes and a disabled #start button.</p><p><b>CSS</b> Use gray when disabled and green when enabled.</p><p><b>JavaScript</b> Enable Start only if both boxes are checked.</p></div><b>Expected output</b><p>Both checked → enabled. Clear either → disabled.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-5">Completed</label></div>
+<div class="card"><span class="tag">TASK 06</span><h3>Highlight a timetable</h3><div class="req"><p><b>HTML</b> Add #schedule and a Highlight button.</p><p><b>CSS</b> Define .highlight with a pale yellow background and 2px orange border.</p><p><b>JavaScript</b> Toggle the class and switch the label to Remove highlight while active.</p></div><b>Expected output</b><p>Two clicks restore the original appearance and label.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-6">Completed</label></div>
+<div class="card"><span class="tag">TASK 07</span><h3>Validate attendance</h3><div class="req"><p><b>HTML</b> Create a numeric #percent field and a Check button.</p><p><b>CSS</b> Show errors in red and valid results in navy.</p><p><b>JavaScript</b> Accept only whole numbers from 0 to 100. Require at least 75 for eligibility.</p></div><b>Expected output</b><p>74 → Not eligible. 75 → Eligible. Blank or 101 → Invalid.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-7">Completed</label></div>
+<div class="card"><span class="tag">TASK 08</span><h3>Reserve a lab seat</h3><div class="req"><p><b>HTML</b> Create #roll, a lab dropdown with a blank option, a rules checkbox and a form.</p><p><b>CSS</b> Show a green summary or a red error.</p><p><b>JavaScript</b> On submit, require a trimmed roll number, lab and agreement. Clear stale feedback on edits.</p></div><b>Expected output</b><p>23A, Lab 2 and agreement → 23A • Lab 2. Missing agreement → Accept rules.</p><label><input type="checkbox" data-group="homeworkDone" id="homeworkDone-8">Completed</label></div>
+</div><p aria-live="polite" id="homeworkDone-text"></p><progress aria-label="homeworkDone progress" id="homeworkDone" value="0" max="8"></progress></section><section id="revision"><h2>Day 02 learning checklist</h2>
+<label><input type="checkbox" data-group="skills" id="skills-0">I can choose between input, change, click and submit.</label>
+<label><input type="checkbox" data-group="skills" id="skills-1">I can connect form controls to labels.</label>
+<label><input type="checkbox" data-group="skills" id="skills-2">I can count remaining characters after a paste.</label>
+<label><input type="checkbox" data-group="skills" id="skills-3">I can toggle password visibility without losing text.</label>
+<label><input type="checkbox" data-group="skills" id="skills-4">I can handle an empty radio group.</label>
+<label><input type="checkbox" data-group="skills" id="skills-5">I can collect multiple checked values.</label>
+<label><input type="checkbox" data-group="skills" id="skills-6">I can enable a button only when conditions are met.</label>
+<label><input type="checkbox" data-group="skills" id="skills-7">I can synchronise CSS classes with control state.</label>
+<label><input type="checkbox" data-group="skills" id="skills-8">I can validate a form submitted with Enter.</label>
+<label><input type="checkbox" data-group="skills" id="skills-9">I can show error messages and focus the first invalid field.</label>
+<label><input type="checkbox" data-group="skills" id="skills-10">I can display user input with textContent.</label>
+<label><input type="checkbox" data-group="skills" id="skills-11">I can test empty, valid and boundary inputs.</label>
+<p aria-live="polite" id="skills-text"></p><progress aria-label="skills progress" id="skills" value="0" max="8"></progress></section>
+<div class="row screen"><button onclick="window.print()">Print / Save as PDF</button><a href="#top">Back to top ↑</a></div>
+</main><footer>MIETW · UI &amp; AI · Day 02</footer>
+<script>
+for (const article of document.querySelectorAll("article")) {
+  const source = article.querySelector("pre code");
+  article.querySelector("iframe").srcdoc = source.textContent;
+  const button = article.querySelector("button");
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = "Copied ✓";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Selected · Copy manually";
+    }
+    setTimeout(() => button.textContent = "Copy code", 2500);
+  };
+}
+for (const bar of document.querySelectorAll("progress")) {
+  const boxes = [...document.querySelectorAll('[data-group="' + bar.id + '"]')];
+  const key = "mietw-ui2-" + bar.id;
+  const warn = () => document.querySelector("#storage").textContent =
+    "Browser storage is unavailable. Progress may be lost on reload.";
+  bar.max = boxes.length;
+  function update() {
+    bar.value = boxes.filter(box => box.checked).length;
+    document.getElementById(bar.id + "-text").textContent =
+      "Completed " + bar.value + " / " + bar.max;
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "[]");
+    boxes.forEach((box,i) => box.checked = saved[i] === true);
+  } catch { warn(); }
+  boxes.forEach(box => box.onchange = () => {
+    update();
+    try { localStorage.setItem(key, JSON.stringify(boxes.map(b => b.checked))); }
+    catch { warn(); }
+  });
+  update();
+}
+let closed = [];
+window.addEventListener("beforeprint", () => {
+  closed = [...document.querySelectorAll("details:not([open])")];
+  closed.forEach(item => item.open = true);
+});
+window.addEventListener("afterprint", () => closed.forEach(item => item.open = false));
+</script></body></html>
