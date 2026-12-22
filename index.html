@@ -1,1112 +1,1401 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MIETW | Final Year Learning Hub</title>
-
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #3157d5;
-      --dark: #142344;
-      --text: #17213b;
-      --muted: #71809b;
-      --border: #e7ebf3;
-      --bg: #f5f7fc;
-      --white: #ffffff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #101a35, #1b397b, #3157c8);
-      color: white;
-      padding: 55px 20px 85px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border: 1px solid #ffffff25;
-      border-radius: 50%;
-      right: -90px;
-      top: -180px;
-    }
-
-    .hero-inner {
-      max-width: 1120px;
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .brand-logo {
-      background: #ffffff20;
-      border: 1px solid #ffffff30;
-      border-radius: 12px;
-      padding: 12px;
-      font-weight: 800;
-    }
-
-    .hero h1 {
-      font: 800 clamp(34px, 5vw, 52px) 'Manrope', sans-serif;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #d4defb;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .hero-tags {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .hero-tags span {
-      padding: 8px 13px;
-      border: 1px solid #ffffff35;
-      border-radius: 30px;
-      background: #ffffff12;
-      font-size: 12px;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 36px));
-      margin: -30px auto 0;
-      position: relative;
-    }
-
-    .welcome {
-      background: white;
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 12px 35px #192a540c;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .welcome h2 {
-      font: 700 21px 'Manrope', sans-serif;
-      margin-bottom: 8px;
-      color: var(--dark);
-    }
-
-    .welcome p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .welcome-icon {
-      font-size: 28px;
-      background: #eef2ff;
-      padding: 15px;
-      border-radius: 15px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin: 28px 0 35px;
-    }
-
-    .search-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 570px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 18px;
-      color: #8995ad;
-    }
-
-    .search {
-      width: 100%;
-      padding: 15px 15px 15px 45px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: white;
-      outline: none;
-      font-size: 14px;
-      transition: .2s;
-    }
-
-    .search:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px #3157d51a;
-    }
-
-    .result-count {
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .course-section {
-      margin-bottom: 40px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 17px;
-    }
-
-    .section-icon {
-      width: 42px;
-      height: 42px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    .section-heading h2 {
-      font: 700 19px 'Manrope', sans-serif;
-    }
-
-    .section-heading small {
-      display: block;
-      color: var(--muted);
-      margin-top: 3px;
-      font-size: 11px;
-    }
-
-    .day-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: white;
-      padding: 21px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      transition: .25s ease;
-      min-width: 0;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px #192a5412;
-      border-color: #cbd5f4;
-    }
-
-    .day {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: #eef2ff;
-      padding: 6px 10px;
-      border-radius: 7px;
-      width: fit-content;
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      font: 700 17px 'Manrope', sans-serif;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      margin-bottom: 18px;
-      flex-grow: 1;
-    }
-
-    .status {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 30px;
-      background: #fff2d9;
-      color: #a16207;
-      width: fit-content;
-      margin-bottom: 15px;
-    }
-
-    .status.available {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--dark);
-      color: white;
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .2s;
-    }
-
-    .btn:hover {
-      background: var(--primary);
-    }
-
-    .btn.disabled {
-      background: #edf0f6;
-      color: #8b96a9;
-      cursor: default;
-    }
-
-    .no-results {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 35px;
-      border-radius: 15px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 35px 20px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      margin-top: 35px;
-      border-top: 1px solid var(--border);
-    }
-
-    footer strong {
-      color: var(--dark);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 24px;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 90% 5%, #e8edff 0, transparent 30rem),
-        var(--bg);
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 82% 38%, #ffffff12 0 2px, transparent 3px) 0 0 / 28px 28px,
-        linear-gradient(120deg, #101a35, #1b397b 58%, #3157c8);
-      padding-bottom: 90px;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 440px;
-      height: 440px;
-      right: 7%;
-      bottom: -340px;
-      border: 1px solid #ffffff20;
-      border-radius: 50%;
-      box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06;
-    }
-
-    .hero::after {
-      right: -110px;
-      top: -190px;
-      width: 380px;
-      height: 380px;
-    }
-
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      padding: 0;
-      font: 800 24px 'Manrope', sans-serif;
-      box-shadow: inset 0 0 18px #ffffff10;
-    }
-
-    .brand strong {
-      font: 800 16px 'Manrope', sans-serif;
-      letter-spacing: .08em;
-    }
-
-    .brand-caption {
-      color: #d4defb;
-      font-size: 11px;
-      margin-top: 2px;
-    }
-
-    .hero-copy {
-      max-width: 700px;
-    }
-
-    .hero .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 13px;
-      color: #dce5ff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .hero .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #81e6b2;
-      box-shadow: 0 0 0 4px #81e6b220;
-    }
-
-    .hero h1 {
-      letter-spacing: -.045em;
-      line-height: 1.13;
-    }
-
-    .hero-tags span {
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 25px;
-      padding: 12px 17px;
-      border-radius: 10px;
-      background: white;
-      color: var(--dark);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px #08153655;
-    }
-
-    .container {
-      margin-top: -35px;
-    }
-
-    .welcome {
-      position: relative;
-      overflow: hidden;
-      padding: 27px 30px;
-      box-shadow: 0 16px 40px #192a540d;
-    }
-
-    .welcome::after {
-      content: "";
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      right: 54px;
-      top: -120px;
-      background: #eef2ff;
-    }
-
-    .welcome > div {
-      position: relative;
-      z-index: 1;
-    }
-
-    .welcome-icon {
-      font-size: 30px;
-      box-shadow: 0 8px 20px #3157d51a;
-    }
-
-    .toolbar {
-      margin: 30px 0 38px;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .toolbar-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .search-wrap {
-      max-width: 680px;
-    }
-
-    .search {
-      padding-right: 45px;
-      box-shadow: 0 3px 12px #192a5405;
-    }
-
-    .clear-search {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 19px;
-      cursor: pointer;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-button {
-      padding: 8px 13px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: white;
-      color: #596781;
-      font: 600 12px 'DM Sans', sans-serif;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .filter-button:hover,
-    .filter-button[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: #eef2ff;
-      color: var(--primary);
-    }
-
-    .result-count {
-      padding: 8px 11px;
-      border-radius: 9px;
-      background: #eef2ff;
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .course-section {
-      scroll-margin-top: 20px;
-      margin-bottom: 42px;
-    }
-
-    .section-heading {
-      margin-bottom: 19px;
-    }
-
-    .section-icon {
-      width: 46px;
-      height: 46px;
-      box-shadow: 0 4px 12px #192a5408;
-    }
-
-    .day-grid {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      min-height: 278px;
-      padding: 22px;
-      box-shadow: 0 4px 14px #192a5405;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 15px 32px #192a5414;
-    }
-
-    .day {
-      letter-spacing: .04em;
-    }
-
-    .card h3 {
-      letter-spacing: -.02em;
-    }
-
-    .card p {
-      line-height: 1.75;
-    }
-
-    .btn {
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn.disabled {
-      width: 100%;
-      border: 0;
-      font: 600 13px 'DM Sans', sans-serif;
-    }
-
-    .no-results {
-      padding: 50px 25px;
-      box-shadow: 0 8px 24px #192a5408;
-    }
-
-    :focus-visible {
-      outline: 3px solid #7c9bff;
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-
-    @media(max-width: 600px) {
-      .hero {
-        padding: 38px 18px 65px;
-      }
-
-      .hero h1 {
-        font-size: 34px;
-      }
-
-      .container {
-        width: calc(100% - 26px);
-      }
-
-      .welcome {
-        padding: 19px;
-      }
-
-      .welcome h2 {
-        font-size: 18px;
-      }
-
-      .toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .toolbar-top {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .search-wrap {
-        max-width: none;
-      }
-
-      .day-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .welcome {
-        align-items: flex-start;
-      }
-
-      .welcome-icon {
-        font-size: 23px;
-        padding: 11px;
-      }
-    }
-  
-    .overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
-    .metric{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 5px 20px #14234408;display:flex;flex-direction:column;gap:5px}
-    .metric strong{font:800 30px Manrope,sans-serif;color:var(--primary);letter-spacing:-.04em}
-    .metric span{font-size:12px;color:#596781;font-weight:600}
-    .subject-tabs{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-bottom:14px;border-bottom:1px solid var(--border)}
-    .subject-tabs .filter-button{border-radius:10px;padding:11px 15px}
-    .subject-tabs .filter-button[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}
-    .card{border-top:3px solid #a8b8ec}.card:has(.available){border-top-color:#22a06b}
-    .card h3{color:var(--dark)}.card p{color:#596781}.btn{margin-top:auto}
-    .section-heading h2{font-size:22px;color:var(--dark)}
-    @media(max-width:600px){.overview{grid-template-columns:repeat(2,1fr);gap:10px}.metric{padding:15px}.metric strong{font-size:25px}.subject-tabs .filter-button{padding:9px 11px}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="MIETW Final Year Learning Hub: verified Java, Python, SQL, UI development resources and B.Tech placement roadmaps."
+    >
+
+    <title>MIETW | Final Year Learning Hub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* ==============================
+           ROOT VARIABLES
+        ============================== */
+
+        :root {
+            --blue: #3157d5;
+            --navy: #142344;
+            --ink: #17213b;
+            --muted: #65738d;
+            --line: #e7ebf3;
+            --bg: #f5f7fc;
+            --green: #15803d;
+        }
+
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(
+                    ellipse at 90% 5%,
+                    #e8edff 0,
+                    transparent 30rem
+                ),
+                var(--bg);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 32px));
+            margin: auto;
+        }
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 82% 38%,
+                    #ffffff12 0 2px,
+                    transparent 3px
+                ) 0 0 / 28px 28px,
+                linear-gradient(
+                    120deg,
+                    #101a35,
+                    #1b397b 58%,
+                    #3157c8
+                );
+
+            color: white;
+            padding: 45px 20px 78px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            right: -110px;
+            top: -190px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px #ffffff08,
+                0 0 0 70px #ffffff06;
+        }
+
+        .hero .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==============================
+           BRAND
+        ============================== */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #ffffff30;
+            border-radius: 12px;
+            background: #ffffff20;
+            font: 800 24px Manrope;
+        }
+
+        .brand strong {
+            font: 800 16px Manrope;
+            letter-spacing: .08em;
+        }
+
+        .brand small {
+            display: block;
+            color: #d4defb;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* ==============================
+           HERO TEXT
+        ============================== */
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: #dce5ff;
+            margin-bottom: 12px;
+        }
+
+        .eyebrow::before {
+            content: "●";
+            color: #81e6b2;
+            margin-right: 8px;
+        }
+
+        h1 {
+            font: 800 clamp(34px, 5vw, 52px) / 1.12 Manrope;
+            letter-spacing: -.045em;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #d4defb;
+            line-height: 1.7;
+            font-size: 15px;
+            max-width: 720px;
+        }
+
+        .tags,
+        .hero-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tags span {
+            padding: 8px 12px;
+            border: 1px solid #ffffff35;
+            border-radius: 30px;
+            background: #ffffff12;
+            font-size: 12px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: white;
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .hero-btn.alt {
+            background: #ffffff16;
+            color: white;
+            border: 1px solid #ffffff55;
+        }
+
+        /* ==============================
+           MAIN CONTENT
+        ============================== */
+
+        main {
+            margin-top: -30px;
+            position: relative;
+        }
+
+        .welcome,
+        .metric,
+        .card,
+        .roadmap-card {
+            background: white;
+            border: 1px solid var(--line);
+            box-shadow: 0 6px 22px #192a5408;
+        }
+
+        /* ==============================
+           WELCOME SECTION
+        ============================== */
+
+        .welcome {
+            border-radius: 18px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .welcome h2 {
+            font: 700 20px Manrope;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 800px;
+        }
+
+        .welcome-icon {
+            font-size: 28px;
+            background: #eef2ff;
+            padding: 14px;
+            border-radius: 14px;
+        }
+
+        /* ==============================
+           RESOURCE METRICS
+        ============================== */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .metric {
+            padding: 16px;
+            border-radius: 14px;
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--blue);
+            font: 800 27px Manrope;
+        }
+
+        .metric span {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        /* ==============================
+           PLACEMENT ROADMAP
+        ============================== */
+
+        .roadmap-card {
+            margin-top: 16px;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .roadmap-card h2 {
+            font: 700 18px Manrope;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .roadmap-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .roadmap-link {
+            white-space: nowrap;
+            text-decoration: none;
+            background: var(--navy);
+            color: white;
+            padding: 11px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           TOOLBAR AND FILTERS
+        ============================== */
+
+        .toolbar {
+            margin: 28px 0 32px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .tabs,
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tabs {
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: white;
+            color: #596781;
+            padding: 9px 13px;
+            font: 600 12px "DM Sans";
+            cursor: pointer;
+        }
+
+        .tabs .pill {
+            border-radius: 10px;
+            padding: 11px 14px;
+        }
+
+        .pill[aria-pressed="true"],
+        .pill:hover {
+            background: #eef2ff;
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .tabs .pill[aria-pressed="true"] {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        /* ==============================
+           SEARCH
+        ============================== */
+
+        .searchrow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .search {
+            width: min(680px, 100%);
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: white;
+            font: 14px "DM Sans";
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px #3157d51a;
+        }
+
+        .count {
+            background: #eef2ff;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px 11px;
+            border-radius: 9px;
+            white-space: nowrap;
+        }
+
+        /* ==============================
+           COURSE SECTIONS
+        ============================== */
+
+        .section {
+            margin: 0 0 38px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: white;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .section-head h2 {
+            font: 700 21px Manrope;
+            color: var(--navy);
+        }
+
+        .section-head small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* ==============================
+           RESOURCE GRID
+        ============================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 250px), 1fr)
+            );
+            gap: 15px;
+        }
+
+        .card {
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 245px;
+            display: flex;
+            flex-direction: column;
+            border-top: 3px solid #a8b8ec;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px #192a5414;
+        }
+
+        .card.available {
+            border-top-color: #22a06b;
+        }
+
+        .day {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--blue);
+            background: #eef2ff;
+            padding: 6px 9px;
+            border-radius: 7px;
+            width: max-content;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font: 700 16px / 1.4 Manrope;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #596781;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        /* ==============================
+           RESOURCE STATUS
+        ============================== */
+
+        .status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 30px;
+            background: #fff2d9;
+            color: #a16207;
+            width: max-content;
+            margin-bottom: 12px;
+        }
+
+        .status.ok {
+            background: #dcfce7;
+            color: var(--green);
+        }
+
+        /* ==============================
+           VIEW MATERIALS BUTTON
+        ============================== */
+
+        .open {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: var(--navy);
+            color: white;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .open:hover {
+            background: var(--blue);
+        }
+
+        /* ==============================
+           EMPTY SEARCH RESULT
+        ============================== */
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: var(--muted);
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        .empty[hidden] {
+            display: none;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 35px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            line-height: 1.9;
+            color: var(--muted);
+        }
+
+        footer strong {
+            color: var(--navy);
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 650px) {
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .roadmap-card,
+            .searchrow {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .roadmap-link {
+                white-space: normal;
+            }
+
+            .welcome {
+                padding: 19px;
+            }
+
+            .welcome-icon {
+                font-size: 22px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==============================
+           REDUCED MOTION
+        ============================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
-  <div id="root"></div><noscript>Please enable JavaScript to access learning materials.</noscript>
 
-  <script type="text/babel">
-    const { useState } = React;
+    <!-- ==============================
+         HERO SECTION
+    ============================== -->
 
-    // Course data: existing topics, links and statuses are preserved.
+    <header class="hero">
 
-    const courses = [
-      {
-        title: "Java Programming",
-        icon: "☕",
-        subtitle: "Programming and problem-solving",
-        cards: [
-          {
-            day: "DAY 01",
-            title: "Java Fundamentals & Searching",
-            description: "Even/Odd, Prime, Largest of Three, Factorial, Fibonacci, Arrays, Linear Search and Binary Search.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day1.html"
-          },
-          {
-            day: "DAY 02",
-            title: "Sorting, Arrays & Data Structures",
-            description: "Bubble Sort, Maximum, Minimum, Array Sum, String Palindrome, Matrix Addition, Matrix Multiplication and Stack.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day2.html"
-          },
-          {
-            day: "DAY 03",
-            title: "2D Arrays, Matrix & String Problems",
-            description: "Row-wise maximum, matrix sums, diagonal, transpose, missing number, strings and subarrays.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day3.html"
-          },
-          {
-            day: "DAY 04",
-            title: "Advanced Array Problems",
-            description: "Second and third largest elements, repeating and non-repeating elements, duplicate frequencies, moving zeros, array rotation, intersection and Two Sum.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day4.html"
-          },
-          {
-            day: "DAY 05",
-            title: "Java Collections Framework",
-            description: "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and 10 Cognizant-style coding problems.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day5.html"
-          },
-          {
-            day: "DAY 06",
-            title: "OOP Concepts",
-            description: "Classes, objects, inheritance and polymorphism.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day6.html"
-          },
-          {
-            day: "DAY 07",
-            title: "Exception Handling, Multithreading & Date-Time API",
-            description: "Java Exception Handling, Threads, Synchronization and Date-Time API.",
-            status: "Available",
-            link: "https://akhil4738.github.io/MEGHA2027BATCH/day7.html"
-          },
-          {
-            day: "DAY 08",
-            title: "Java Revision & Practice",
-            description: "Important coding questions and interview practice.",
-            status: "Coming Soon"
-          }
-        ]
-      },
-      // PYTHON: enter each link and change status to Available.
-      {
-    title: "Python Programming",
-    icon: "🐍",
-    subtitle: "Core Python and coding practice",
+        <div class="wrap">
 
-    cards: [
-        {
-            day: "PYTHON – DAY 01",
-            title: "Python Fundamentals",
-            description: "Variables, data types, input/output, operators and type conversion.",
-            status: "Coming Soon",
-            link: "pyday1.html"
-        },
-        {
-            day: "PYTHON – DAY 02",
-            title: "Control Flow & Number Programs",
-            description: "If-elif-else, loops, prime numbers, factorial, Fibonacci and patterns.",
-            status: "Coming Soon",
-            link: "pyday2.html"
-        },
-        {
-            day: "PYTHON – DAY 03",
-            title: "Number Logic, Arrays, Strings & Problem Solving",
-            description: "10 placement-oriented coding problems covering number logic, arrays, strings, dictionaries, sets and sliding window techniques with algorithms, Python solutions, detailed dry runs and coding assessment.",
-            status: "Available",
-            link: "pyday3.html"
-        },
-        {
-            day: "PYTHON – DAY 04",
-            title: "Python Coding Patterns & Problem Solving",
-            description: "10 placement-oriented coding problems covering functions, recursion, GCD and LCM, arrays, strings, character frequency, binary search, two pointers, prefix sums and stacks with Python solutions, 20 sample test cases, detailed dry runs, complexity analysis and 8 homework questions.",
-            status: "Available",
-            link: "pyday4.html"
-        },
-        {
-            day: "PYTHON – DAY 05",
-            title: "Functions & Recursion",
-            description: "Parameters, return values, lambda, *args, **kwargs and recursion.",
-            status: "Coming Soon",
-            link: "pyday5.html"
-        },
-        {
-            day: "PYTHON – DAY 06",
-            title: "Object-Oriented Programming",
-            description: "Classes, objects, constructors, inheritance, polymorphism and encapsulation.",
-            status: "Coming Soon",
-            link: "pyday6.html"
-        },
-        {
-            day: "PYTHON – DAY 07",
-            title: "Exceptions, Files & Modules",
-            description: "Try-except, file handling, imports, built-in modules and packages.",
-            status: "Coming Soon",
-            link: "pyday7.html"
-        },
-        {
-            day: "PYTHON – DAY 08",
-            title: "Python Revision & Coding Practice",
-            description: "Arrays, strings, dictionaries, problem solving and placement-style exercises.",
-            status: "Coming Soon",
-            link: "pyday8.html"
-        }
-    ]
-},
-      {
-        title: "SQL & Database",
-        icon: "🗄️",
-        subtitle: "Database concepts and query practice",
-        cards: [
-          {
-            day: "SQL – DAY 01",
-            title: "SQL Fundamentals & CRUD",
-            description: "DBMS, RDBMS, DDL, DML, DQL, CRUD operations, constraints, filtering and company-based SQL practice questions.",
-            status: "Available",
-            link: "day9.html"
-          },
-          {
-            day: "SQL – DAY 02",
-            title: "Advanced SQL Queries & Joins",
-            description: "Advanced filtering, operators, sorting, aliases, NULL handling, CASE, INNER JOIN, LEFT JOIN, RIGHT JOIN and CROSS JOIN.",
-            status: "Available",
-            link: "day10.html"
-          },
-          {
-                     day: "SQL – DAY 03",
-            title: "SET, Views, Procedures & Functions",
-            description: "UNION, UNION ALL, INTERSECT, EXCEPT, Views, Stored Procedures, IN, OUT, INOUT parameters and Stored Functions.",
-            status: "Available",
-            link: "day11.html"
-                  },
-          {
-            day: "SQL – DAY 04",
-            title: "SQL Practice",
-            description: "Important SQL interview questions and exercises.",
-            status: "Available",
-             link: "day12.html"
-          }
-        ]
-      },
-      {
-        title: "UI Development & Generative AI",
-        icon: "🤖",
-        subtitle: "Frontend development and AI productivity",
-        cards: [
-          {
-                day: "UI & AI – DAY 01",
-    title: "HTML, CSS & JavaScript – Placement Coding",
-    description: "6 placement-oriented Web UI coding problems covering DOM manipulation, event handling, form validation, radio buttons, dynamic image updates and password visibility with separate HTML, CSS and JavaScript solutions, interactive live previews, 18 test cases and 6 homework questions.",
-    status: "Available",
-    link: "ui1.html"
+            <div class="brand">
 
-          },
-          {
-            day: "UI & AI – DAY 02",
-            title: "JavaScript",
-            description: "JavaScript fundamentals and DOM manipulation.",
-            status: "Coming Soon"
-          },
-          {
-            day: "UI & AI – DAY 03",
-            title: "Generative AI Tools",
-            description: "AI tools, prompting and productivity.",
-            status: "Coming Soon"
-          },
-          {
-            day: "UI & AI – DAY 04",
-            title: "AI-Assisted Development",
-            description: "Building and improving applications using AI.",
-            status: "Coming Soon"
-          }
-        ]
-      }
-    ];
+                <div class="logo">M</div>
 
-    function CourseCard({ card }) {
-      const available = card.status === "Available" && Boolean(card.link);
-
-      return (
-        <article className="card">
-          <div className="day">{card.day}</div>
-          <h3>{card.title}</h3>
-          <p>{card.description}</p>
-
-          <span className={`status ${available ? "available" : ""}`}>
-            {card.status}
-          </span>
-
-          {available ? (
-            <a className="btn" href={card.link}>
-              View Materials →
-            </a>
-          ) : (
-            <button
-              className="btn disabled"
-              type="button"
-              disabled
-            >
-              Coming Soon
-            </button>
-          )}
-        </article>
-      );
-    }
-
-    function CourseSection({ course, search, filter }) {
-      const filteredCards = course.cards.filter(card => {
-        const content = [
-          course.title,
-          card.day,
-          card.title,
-          card.description,
-          card.status
-        ].join(" ").toLowerCase();
-
-        const matchesSearch = content.includes(search.toLowerCase().trim());
-        const matchesFilter = filter === "All" || card.status === filter;
-
-        return matchesSearch && matchesFilter;
-      });
-
-      if (filteredCards.length === 0) return null;
-
-      return (
-        <section className="course-section">
-          <div className="section-heading">
-            <div className="section-icon">{course.icon}</div>
-            <div>
-              <h2>{course.title}</h2>
-              <small>{course.subtitle} · {filteredCards.length} of {course.cards.length} lessons</small>
-            </div>
-          </div>
-
-          <div className="day-grid">
-            {filteredCards.map(card => (
-              <CourseCard key={card.day} card={card} />
-            ))}
-          </div>
-        </section>
-      );
-    }
-
-    function App() {
-      const [search, setSearch] = useState("");
-      const [filter, setFilter] = useState("All");
-      const [subject, setSubject] = useState("All");
-      const visibleCourses = courses.filter(c => subject === "All" || c.title === subject);
-      const availableCount = courses.flatMap(c => c.cards).filter(c => c.status === "Available" && c.link).length;
-
-      const totalCards = courses.reduce(
-        (total, course) => total + course.cards.length,
-        0
-      );
-
-      const matchingCards = visibleCourses.reduce(
-        (total, course) =>
-          total + course.cards.filter(card => {
-            const content = [
-              course.title,
-          card.day,
-              card.title,
-              card.description,
-              card.status
-            ].join(" ").toLowerCase();
-
-            const matchesSearch = content.includes(search.toLowerCase().trim());
-            const matchesFilter = filter === "All" || card.status === filter;
-
-            return matchesSearch && matchesFilter;
-          }).length,
-        0
-      );
-
-      return (
-        <>
-          <header className="hero">
-            <div className="hero-inner">
-              <div className="brand">
-                <div className="brand-logo">M</div>
                 <div>
-                  <strong>MIETW</strong>
-                  <div className="brand-caption">Learning Hub</div>
-                </div>
-              </div>
+                    <strong>MIETW</strong>
 
-              <div className="hero-copy">
-                <div className="eyebrow">Your classroom, online</div>
-                <h1>Learn. Practice. Succeed.</h1>
-                <p>Final Year Students | Learning & Resource Hub</p>
-
-                <div className="hero-tags">
-                  <span>☕ Java</span><span>🐍 Python</span><span>🗄️ SQL</span><span>📘 Notes</span>
-                  <span>💻 Programs</span>
-                  <span>📝 Assignments</span>
-                  <span>🎯 Study Materials</span>
+                    <small>
+                        Final Year Learning Hub · 2027 Batch
+                    </small>
                 </div>
 
-                <a className="hero-cta" href="#courses">
-                  Explore learning materials <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </header>
-
-          <main className="container">
-            <section className="welcome">
-              <div>
-                <h2>Welcome, Students! 👋</h2>
-                <p>
-                  Access your daily classroom notes, programming materials,
-                  practice questions and assignments from this page.
-                  Learning resources will be updated day-wise.
-                </p>
-              </div>
-
-              <div className="welcome-icon">🎓</div>
-            </section>
-
-            <div className="toolbar" id="courses">
-              <div className="subject-tabs" role="group" aria-label="Choose subject">
-                {["All", ...courses.map(c=>c.title)].map(name => <button type="button" key={name} className="filter-button" aria-pressed={subject===name} onClick={()=>setSubject(name)}>{name === "All" ? "All subjects" : name}</button>)}
-              </div>
-              <div className="toolbar-top">
-                <div className="search-wrap">
-                  <span className="search-icon" aria-hidden="true">⌕</span>
-                  <input
-                    className="search"
-                    type="search"
-                    aria-label="Search learning materials"
-                    placeholder="Search by day, subject or topic..."
-                    value={search}
-                    onChange={event => setSearch(event.target.value)}
-                  />
-
-                  {search && (
-                    <button
-                      className="clear-search"
-                      type="button"
-                      aria-label="Clear search"
-                      onClick={() => setSearch("")}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-
-                <span className="result-count" aria-live="polite">
-                  {matchingCards} of {totalCards} materials
-                </span>
-              </div>
-
-              <div className="filter-row" role="group" aria-label="Filter materials">
-                {["All", "Available", "Coming Soon"].map(option => (
-                  <button
-                    className="filter-button"
-                    key={option}
-                    type="button"
-                    aria-pressed={filter === option}
-                    onClick={() => setFilter(option)}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {visibleCourses.map(course => (
-              <CourseSection
-                key={course.title}
-                course={course}
-                search={search}
-                filter={filter}
-              />
-            ))}
+            <div class="eyebrow">
+                Your classroom, online
+            </div>
 
-            {matchingCards === 0 && (
-              <div className="no-results">
-                <h3>🔍 No materials found</h3>
-                <p style={{ marginTop: "8px" }}>
-                  Try searching with another topic or day.
-                </p>
-              </div>
-            )}
-          </main>
+            <h1>
+                Learn. Practice. Succeed.
+            </h1>
 
-          <footer>
             <p>
-              Developed for <strong>MIETW Final Year Students</strong>
+                One place for classroom lessons, coding practice,
+                database training, frontend development and placement
+                preparation. All lesson links below are matched to
+                files currently present in this repository.
             </p>
-            <p>Learn • Practice • Improve • Succeed</p>
-          </footer>
-        </>
-      );
-    }
 
-    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
-  </script>
+            <div class="tags">
+
+                <span>☕ Java</span>
+                <span>🐍 Python</span>
+                <span>🗄️ SQL</span>
+                <span>💻 UI Development</span>
+                <span>🤖 Generative AI</span>
+                <span>🎯 Placement Roadmaps</span>
+
+            </div>
+
+            <div class="hero-actions">
+
+                <a class="hero-btn" href="#materials">
+                    Explore learning materials ↓
+                </a>
+
+                <a class="hero-btn alt" href="roadmap.html">
+                    Open Placement Atlas ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    ============================== -->
+
+    <main class="wrap">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome">
+
+            <div>
+
+                <h2>
+                    Welcome, Students! 👋
+                </h2>
+
+                <p>
+                    Use the subject filters or search box to find a
+                    lesson. Select “View Materials” to open the
+                    original HTML lesson in this repository. The
+                    placement atlas is available separately and
+                    includes the broader career and preparation roadmap.
+                </p>
+
+            </div>
+
+            <div class="welcome-icon">
+                🎓
+            </div>
+
+        </section>
+
+
+        <!-- Resource Statistics -->
+
+        <section
+            class="metrics"
+            aria-label="Repository resource summary"
+        >
+
+            <div class="metric">
+                <strong id="available">15</strong>
+                <span>Available learning pages</span>
+            </div>
+
+            <div class="metric">
+                <strong id="listed">15</strong>
+                <span>Listed lesson resources</span>
+            </div>
+
+            <div class="metric">
+                <strong>4</strong>
+                <span>Learning tracks</span>
+            </div>
+
+            <div class="metric">
+                <strong>1</strong>
+                <span>Placement roadmap</span>
+            </div>
+
+        </section>
+
+
+        <!-- Placement Roadmap -->
+
+        <section class="roadmap-card">
+
+            <div>
+
+                <h2>
+                    🎯 B.Tech 2027 Placement Atlas
+                </h2>
+
+                <p>
+                    Explore the dedicated placement roadmap,
+                    career tracks, preparation resources and
+                    job-readiness guidance.
+                </p>
+
+            </div>
+
+            <a class="roadmap-link" href="roadmap.html">
+                Explore Roadmap →
+            </a>
+
+        </section>
+
+
+        <!-- ==============================
+             SEARCH AND FILTERS
+        ============================== -->
+
+        <section class="toolbar" id="materials">
+
+            <!-- Subject Filters -->
+
+            <div class="tabs" aria-label="Filter by subject">
+
+                <button
+                    class="pill"
+                    data-subject="All"
+                    aria-pressed="true"
+                >
+                    All subjects
+                </button>
+
+                <button
+                    class="pill"
+                    data-subject="Java Programming"
+                    aria-pressed="false"
+                >
+                    Java
+                </button>
+
+                <button
+                    class="pill"
+                    data-subject="Python Programming"
+                    aria-pressed="false"
+                >
+                    Python
+                </button>
+
+                <button
+                    class="pill"
+                    data-subject="SQL & Database"
+                    aria-pressed="false"
+                >
+                    SQL & Database
+                </button>
+
+                <button
+                    class="pill"
+                    data-subject="UI Development"
+                    aria-pressed="false"
+                >
+                    UI Development & AI
+                </button>
+
+            </div>
+
+
+            <!-- Search Box -->
+
+            <div class="searchrow">
+
+                <input
+                    id="search"
+                    class="search"
+                    type="search"
+                    placeholder="Search lessons, days or topics..."
+                    aria-label="Search lessons"
+                >
+
+                <span class="count" id="count">
+                    15 resources
+                </span>
+
+            </div>
+
+
+            <!-- Availability Filters -->
+
+            <div
+                class="filters"
+                aria-label="Filter by availability"
+            >
+
+                <button
+                    class="pill"
+                    data-status="All"
+                    aria-pressed="true"
+                >
+                    All
+                </button>
+
+                <button
+                    class="pill"
+                    data-status="Available"
+                    aria-pressed="false"
+                >
+                    Available
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dynamic Course Sections -->
+
+        <div id="sections"></div>
+
+        <!-- Empty Search Result -->
+
+        <div id="empty" class="empty" hidden>
+            No matching materials. Try another search.
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
+    <footer>
+
+        <p>
+            Developed for
+            <strong>MIETW Final Year Students</strong>
+        </p>
+
+        <p>
+            Learn • Practice • Improve • Succeed
+        </p>
+
+        <p>
+
+            <a href="roadmap.html">
+                Placement Atlas
+            </a>
+
+            ·
+
+            <a
+                href="https://github.com/akhil4738/MEGHA2027BATCH"
+                target="_blank"
+                rel="noopener"
+            >
+                GitHub Repository
+            </a>
+
+        </p>
+
+    </footer>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
+    <script>
+
+        /* ==============================
+           BASE CONFIGURATION
+        ============================== */
+
+        const BASE = "";
+        // Relative links work on GitHub Pages and in a local repository copy.
+
+
+        /* ==============================
+           COURSE DATA
+        ============================== */
+
+        const courses = [
+
+            /* --------------------------------
+               JAVA PROGRAMMING
+            -------------------------------- */
+
+            {
+                name: "Java Programming",
+                icon: "☕",
+                subtitle:
+                    "Programming, problem-solving and Cognizant-oriented coding",
+
+                items: [
+
+                    [
+                        "DAY 01",
+                        "Java Fundamentals & Searching",
+                        "Even/Odd, prime, largest of three, factorial, Fibonacci, arrays, linear search and binary search.",
+                        "day1.html"
+                    ],
+
+                    [
+                        "DAY 02",
+                        "Sorting, Arrays & Data Structures",
+                        "Sorting, array operations, palindrome, matrix operations and stack practice.",
+                        "day2.html"
+                    ],
+
+                    [
+                        "DAY 03",
+                        "2D Arrays, Matrix & String Problems",
+                        "Row-wise maximum, matrix sums, diagonals, transpose, missing number, strings and subarrays.",
+                        "day3.html"
+                    ],
+
+                    [
+                        "DAY 04",
+                        "Advanced Array Problems",
+                        "Second and third largest, duplicates, frequencies, moving zeros, rotation, intersection and Two Sum.",
+                        "day4.html"
+                    ],
+
+                    [
+                        "DAY 05",
+                        "Java Collections Framework",
+                        "ArrayList, HashSet, LinkedHashSet, HashMap, Stack, Comparator and Cognizant-style coding problems.",
+                        "day5.html"
+                    ],
+
+                    [
+                        "DAY 06",
+                        "Java OOP Coding",
+                        "Object-oriented programming concepts through coding-oriented placement practice.",
+                        "day6.html"
+                    ],
+
+                    [
+                        "DAY 07",
+                        "Exception Handling, Multithreading & Date-Time API",
+                        "Exception handling, threads, synchronization and Java Date-Time API.",
+                        "day7.html"
+                    ]
+
+                ]
+            },
+
+
+            /* --------------------------------
+               PYTHON PROGRAMMING
+            -------------------------------- */
+
+            {
+                name: "Python Programming",
+                icon: "🐍",
+                subtitle:
+                    "Python programming and placement-oriented problem solving",
+
+                items: [
+
+                    [
+                        "PYTHON RESOURCE 01",
+                        "Python Problem Solving – Cluster 2",
+                        "Repository file pyday3.html; its page heading identifies this as Cluster 2 – Python Day 2. Number logic, arrays, strings and coding problems.",
+                        "pyday3.html"
+                    ],
+
+                    [
+                        "PYTHON RESOURCE 02",
+                        "Python Coding Patterns & Problem Solving",
+                        "Functions, recursion, GCD/LCM, arrays, strings, binary search, two pointers, prefix sums, stacks, dry runs and test cases.",
+                        "pyday4.html"
+                    ]
+
+                ]
+            },
+
+
+            /* --------------------------------
+               SQL & DATABASE
+            -------------------------------- */
+
+            {
+                name: "SQL & Database",
+                icon: "🗄️",
+                subtitle:
+                    "Database fundamentals, queries, joins and revision",
+
+                items: [
+
+                    [
+                        "SQL – DAY 01",
+                        "SQL Fundamentals & CRUD",
+                        "DBMS, RDBMS, DDL, DML, DQL, CRUD, constraints, filtering and company-based SQL practice.",
+                        "day9.html"
+                    ],
+
+                    [
+                        "SQL – DAY 02",
+                        "Advanced SQL Queries & Joins",
+                        "Filtering, operators, sorting, aliases, NULL handling, CASE and SQL joins.",
+                        "day10.html"
+                    ],
+
+                    [
+                        "SQL – DAY 03",
+                        "SET Operations, Views, Procedures & Functions",
+                        "UNION, UNION ALL, INTERSECT, EXCEPT, views, stored procedures, parameters and stored functions.",
+                        "day11.html"
+                    ],
+
+                    [
+                        "SQL – DAY 04",
+                        "SQL Complete Revision",
+                        "SQL interview and practice revision material.",
+                        "day12.html"
+                    ]
+
+                ]
+            },
+
+
+            /* --------------------------------
+               UI DEVELOPMENT
+            -------------------------------- */
+
+            {
+                name: "UI Development",
+                icon: "💻",
+                subtitle:
+                    "HTML, CSS, JavaScript and interactive web development",
+
+                items: [
+
+                    [
+                        "UI & AI – DAY 01",
+                        "HTML, CSS & JavaScript – Placement Coding",
+                        "DOM manipulation, event handling, form validation, radio buttons, dynamic image updates and password visibility; includes practice and live examples.",
+                        "ui1.html"
+                    ],
+
+                    [
+                        "UI & AI – DAY 02",
+                        "Interactive Web Components",
+                        "Interactive frontend components and JavaScript practice.",
+                        "ui2.html"
+                    ]
+
+                ]
+            }
+
+        ];
+
+
+        /* ==============================
+           HTML ESCAPE FUNCTION
+        ============================== */
+
+        const esc = s => {
+
+            return String(s).replace(
+                /[&<>"']/g,
+
+                c => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[c])
+
+            );
+
+        };
+
+
+        /* ==============================
+           FILTER STATE
+        ============================== */
+
+        let subject = "All";
+        let status = "All";
+        let query = "";
+
+
+        /* ==============================
+           RENDER COURSE MATERIALS
+        ============================== */
+
+        function render() {
+
+            let count = 0;
+
+            let total = courses.reduce(
+                (n, c) => n + c.items.length,
+                0
+            );
+
+
+            const html = courses
+
+                .filter(c =>
+                    subject === "All" || c.name === subject
+                )
+
+                .map(c => {
+
+                    const items = c.items.filter(x => {
+
+                        const matchesSearch = [
+                            c.name,
+                            ...x
+                        ]
+                            .join(" ")
+                            .toLowerCase()
+                            .includes(query);
+
+                        const matchesStatus =
+                            status === "All" ||
+                            status === "Available";
+
+                        return matchesSearch && matchesStatus;
+
+                    });
+
+
+                    count += items.length;
+
+
+                    if (!items.length) {
+                        return "";
+                    }
+
+
+                    return `
+
+                        <section class="section">
+
+                            <div class="section-head">
+
+                                <div class="section-icon">
+                                    ${c.icon}
+                                </div>
+
+                                <div>
+
+                                    <h2>
+                                        ${esc(c.name)}
+                                    </h2>
+
+                                    <small>
+                                        ${esc(c.subtitle)}
+                                        ·
+                                        ${items.length} resources
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="grid">
+
+                                ${items.map(x => `
+
+                                    <article class="card available">
+
+                                        <span class="day">
+                                            ${esc(x[0])}
+                                        </span>
+
+                                        <h3>
+                                            ${esc(x[1])}
+                                        </h3>
+
+                                        <p>
+                                            ${esc(x[2])}
+                                        </p>
+
+                                        <span class="status ok">
+                                            Available in repository
+                                        </span>
+
+                                        <a
+                                            class="open"
+                                            href="${BASE + esc(x[3])}"
+                                        >
+                                            View Materials →
+                                        </a>
+
+                                    </article>
+
+                                `).join("")}
+
+                            </div>
+
+                        </section>
+
+                    `;
+
+                })
+
+                .join("");
+
+
+            /* Update HTML */
+
+            document.getElementById("sections").innerHTML = html;
+
+
+            /* Empty Result */
+
+            document.getElementById("empty").hidden =
+                count !== 0;
+
+
+            /* Resource Counter */
+
+            document.getElementById("count").textContent =
+                `${count} of ${total} resources`;
+
+
+            /* Statistics */
+
+            document.getElementById("available").textContent =
+                total;
+
+            document.getElementById("listed").textContent =
+                total;
+
+        }
+
+
+        /* ==============================
+           SEARCH EVENT
+        ============================== */
+
+        document
+            .getElementById("search")
+            .addEventListener("input", e => {
+
+                query = e.target.value
+                    .trim()
+                    .toLowerCase();
+
+                render();
+
+            });
+
+
+        /* ==============================
+           SUBJECT FILTER EVENT
+        ============================== */
+
+        document
+            .querySelectorAll("[data-subject]")
+            .forEach(b => {
+
+                b.addEventListener("click", () => {
+
+                    subject = b.dataset.subject;
+
+                    document
+                        .querySelectorAll("[data-subject]")
+                        .forEach(x => {
+
+                            x.setAttribute(
+                                "aria-pressed",
+                                String(x === b)
+                            );
+
+                        });
+
+                    render();
+
+                });
+
+            });
+
+
+        /* ==============================
+           AVAILABILITY FILTER EVENT
+        ============================== */
+
+        document
+            .querySelectorAll("[data-status]")
+            .forEach(b => {
+
+                b.addEventListener("click", () => {
+
+                    status = b.dataset.status;
+
+                    document
+                        .querySelectorAll("[data-status]")
+                        .forEach(x => {
+
+                            x.setAttribute(
+                                "aria-pressed",
+                                String(x === b)
+                            );
+
+                        });
+
+                    render();
+
+                });
+
+            });
+
+
+        /* ==============================
+           INITIAL PAGE RENDER
+        ============================== */
+
+        render();
+
+    </script>
+
 </body>
+
 </html>
